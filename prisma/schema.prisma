@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Channel {
+  id              String   @id // YouTube channel ID
+  title           String
+  thumbnailUrl    String?
+  subscriberCount BigInt   @default(0)
+  videoCount      Int      @default(0)
+  totalViews      BigInt   @default(0)
+  lastFetchedAt   DateTime @default(now())
+  createdAt       DateTime @default(now())
+
+  videos Video[]
+
+  @@index([lastFetchedAt])
+}
+
+model Video {
+  id              String   @id // YouTube video ID
+  title           String
+  thumbnailUrl    String?
+  channelId       String
+  channel         Channel  @relation(fields: [channelId], references: [id])
+  publishedAt     DateTime
+  viewCount       BigInt   @default(0)
+  likeCount       BigInt   @default(0)
+  commentCount    BigInt   @default(0)
+  duration        String?  // ISO 8601 e.g. "PT12M34S"
+  durationSeconds Int      @default(0)
+  categoryId      String?
+  tags            String[] // PostgreSQL array
+  description     String?  @db.Text
+  outlierScore    Float?
+  outlierBadge    String?  // "MEGA" | "HIGH" | "GOOD" | "AVG"
+  engagementGrade String?  // "S" | "A+" | "A" | "B" | "C"
+  engagementRate  Float?
+  lastFetchedAt   DateTime @default(now())
+  createdAt       DateTime @default(now())
+
+  @@index([outlierScore(sort: Desc)])
+  @@index([publishedAt(sort: Desc)])
+  @@index([channelId])
+  @@index([categoryId])
+}

@@ -1,14 +1,468 @@
-export default function Home() {
+"use client";
+
+import { useReducer, useState, useRef, useCallback, useMemo } from "react";
+import { MainLayout } from "@/components/layout/main-layout";
+import { SearchBar } from "@/components/search/search-bar";
+import { CategoryQuickSelect } from "@/components/search/category-quick-select";
+import { FilterBar } from "@/components/search/filter-bar";
+import { VideoGrid } from "@/components/video/video-grid";
+import { VideoDetailModal } from "@/components/video/video-detail-modal";
+import { ScoreInfo } from "@/components/search/score-info";
+import type {
+  Video,
+  SearchResult,
+  SortOption,
+  PeriodOption,
+  DurationOption,
+  RegionOption,
+} from "@/types";
+import { ITEMS_PER_PAGE, MIN_SUBSCRIBER_COUNT, MIN_VIEW_COUNT } from "@/lib/constants";
+
+// --- State ---
+interface FilterState {
+  q: string;
+  category: string;
+  sort: SortOption;
+  minScore: number;
+  minSubs: number;  // subscriber step index
+  maxSubs: number;  // subscriber step index
+  period: PeriodOption;
+  duration: DurationOption;
+  region: RegionOption;
+}
+
+type FilterAction =
+  | { type: "SET_QUERY"; payload: string }
+  | { type: "SET_CATEGORY"; payload: string }
+  | { type: "SET_SORT"; payload: SortOption }
+  | { type: "SET_MIN_SCORE"; payload: number }
+  | { type: "SET_MIN_SUBS"; payload: number }
+  | { type: "SET_MAX_SUBS"; payload: number }
+  | { type: "SET_PERIOD"; payload: PeriodOption }
+  | { type: "SET_DURATION"; payload: DurationOption }
+  | { type: "SET_REGION"; payload: RegionOption }
+  | { type: "RESET" };
+
+// Subscriber step values (actual numbers)
+const SUB_STEPS = [0, 1000, 5000, 10000, 50000, 100000, 1000000, Infinity];
+
+const initialFilters: FilterState = {
+  q: "",
+  category: "all",
+  sort: "outlier",
+  minScore: 0,
+  minSubs: 1,  // index 1 = 1K
+  maxSubs: 5,  // index 5 = 100K (10만)
+  period: "7d",
+  duration: "no-shorts",
+  region: "KR",
+};
+
+function filterReducer(state: FilterState, action: FilterAction): FilterState {
+  switch (action.type) {
+    case "SET_QUERY":
+      return { ...state, q: action.payload };
+    case "SET_CATEGORY":
+      return { ...state, category: action.payload };
+    case "SET_SORT":
+      return { ...state, sort: action.payload };
+    case "SET_MIN_SCORE":
+      return { ...state, minScore: action.payload };
+    case "SET_MIN_SUBS":
+      return { ...state, minSubs: action.payload, maxSubs: Math.max(action.payload, state.maxSubs) };
+    case "SET_MAX_SUBS":
+      return { ...state, maxSubs: action.payload, minSubs: Math.min(action.payload, state.minSubs) };
+    case "SET_PERIOD":
+      return { ...state, period: action.payload };
+    case "SET_DURATION":
+      return { ...state, duration: action.payload };
+    case "SET_REGION":
+      return { ...state, region: action.payload };
+    case "RESET":
+      return { ...initialFilters, q: state.q };
+    default:
+      return state;
+  }
+}
+
+// --- Client-side filters ---
+function applyClientFilters(videos: Video[], filters: FilterState): Video[] {
+  let result = [...videos];
+
+  // Noise removal: exclude meaningless channels/videos
+  result = result.filter(
+    (v) => v.channel.subscriberCount >= MIN_SUBSCRIBER_COUNT && v.viewCount >= MIN_VIEW_COUNT
+  );
+
+  // Exclude suspected ad/promoted videos
+  result = result.filter((v) => !v.isSuspectedAd);
+
+  // Upload period filter (client-side for immediate response)
+  if (filters.period !== "all") {
+    const periodDays: Record<string, number> = {
+      "7d": 7,
+      "30d": 30,
+      "90d": 90,
+      "365d": 365,
+    };
+    const maxDays = periodDays[filters.period];
+    if (maxDays) {
+      const cutoff = Date.now() - maxDays * 86400000;
+      result = result.filter((v) => new Date(v.publishedAt).getTime() >= cutoff);
+    }
+  }
+
+  if (filters.minScore > 0) {
+    result = result.filter((v) => v.outlierScore >= filters.minScore);
+  }
+
+  // Subscriber range (min ~ max using step indices)
+  const minSubVal = SUB_STEPS[filters.minSubs] ?? 0;
+  const maxSubVal = SUB_STEPS[filters.maxSubs] ?? Infinity;
+  result = result.filter((v) => {
+    const s = v.channel.subscriberCount;
+    return s >= minSubVal && (maxSubVal === Infinity || s < maxSubVal);
+  });
+
+  if (filters.duration !== "any") {
+    result = result.filter((v) => {
+      const d = v.durationSeconds;
+      switch (filters.duration) {
+        case "no-shorts": return d >= 60;
+        case "shorts": return d < 60;
+        case "short": return d >= 60 && d < 480;
+        case "medium": return d >= 480 && d < 1200;
+        case "long": return d >= 1200;
+        default: return true;
+      }
+    });
+  }
+
+  switch (filters.sort) {
+    case "outlier":
+      result.sort((a, b) => b.outlierScore - a.outlierScore);
+      break;
+    case "views":
+      result.sort((a, b) => b.viewCount - a.viewCount);
+      break;
+    case "engagement":
+      result.sort((a, b) => b.engagementRate - a.engagementRate);
+      break;
+    case "recent":
+      result.sort(
+        (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+      );
+      break;
+  }
+
+  return result;
+}
+
+const MAX_API_PAGES = 3; // 최대 3페이지 (150개) 제한
+
+function buildSearchUrl(q: string, category: string, region: string, pageToken?: string): string {
+  const sp = new URLSearchParams();
+  if (q) sp.set("q", q);
+  if (category !== "all") sp.set("category", category);
+  sp.set("region", region);
+  sp.set("sort", "outlier");
+  sp.set("page", "1");
+  if (pageToken) sp.set("pageToken", pageToken);
+  return `/api/videos/search?${sp}`;
+}
+
+// --- Trending keywords ---
+const TRENDING_KEYWORDS = [
+  { label: "먹방", emoji: "🍜" },
+  { label: "코딩", emoji: "💻" },
+  { label: "여행", emoji: "✈️" },
+  { label: "K-POP", emoji: "🎵" },
+  { label: "게임", emoji: "🎮" },
+  { label: "뷰티", emoji: "💄" },
+  { label: "운동", emoji: "💪" },
+  { label: "브이로그", emoji: "📹" },
+  { label: "주식", emoji: "📈" },
+  { label: "요리", emoji: "🍳" },
+];
+
+// --- Page ---
+export default function DiscoverPage() {
+  const [filters, dispatch] = useReducer(filterReducer, initialFilters);
+  const [rawVideos, setRawVideos] = useState<Video[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [hasSearched, setHasSearched] = useState(false);
+  const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
+  const [displayCount, setDisplayCount] = useState(ITEMS_PER_PAGE);
+  const [nextPageToken, setNextPageToken] = useState<string | undefined>();
+  const [apiPageCount, setApiPageCount] = useState(1);
+  const abortRef = useRef<AbortController | null>(null);
+
+  // Sync with initialFilters defaults
+  const searchParamsRef = useRef({
+    q: initialFilters.q,
+    category: initialFilters.category,
+    period: initialFilters.period,
+    region: initialFilters.region,
+  });
+
+  const doSearch = useCallback(() => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setLoading(true);
+    setHasSearched(true);
+    setDisplayCount(ITEMS_PER_PAGE);
+    setNextPageToken(undefined);
+    setApiPageCount(1);
+
+    const { q, category, region } = searchParamsRef.current;
+    const url = buildSearchUrl(q, category, region);
+
+    fetch(url, { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error("Search failed");
+        return res.json() as Promise<SearchResult>;
+      })
+      .then((data) => {
+        if (!controller.signal.aborted) {
+          setRawVideos(data.videos);
+          setNextPageToken(data.nextPageToken);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        console.error("Fetch error:", err);
+        setLoading(false);
+      });
+  }, []);
+
+  // Fetch next page from YouTube API (merge with existing results)
+  const doLoadMoreFromAPI = useCallback(() => {
+    if (!nextPageToken || loadingMore || apiPageCount >= MAX_API_PAGES) return;
+
+    const controller = new AbortController();
+    setLoadingMore(true);
+
+    const { q, category, region } = searchParamsRef.current;
+    const url = buildSearchUrl(q, category, region, nextPageToken);
+
+    fetch(url, { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error("Search failed");
+        return res.json() as Promise<SearchResult>;
+      })
+      .then((data) => {
+        // Merge & deduplicate by video ID
+        setRawVideos((prev) => {
+          const existingIds = new Set(prev.map((v) => v.id));
+          const newVideos = data.videos.filter((v) => !existingIds.has(v.id));
+          return [...prev, ...newVideos];
+        });
+        setNextPageToken(data.nextPageToken);
+        setApiPageCount((n) => n + 1);
+        setLoadingMore(false);
+        // Show all results including new ones
+        setDisplayCount((n) => n + ITEMS_PER_PAGE);
+      })
+      .catch((err) => {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        console.error("Fetch more error:", err);
+        setLoadingMore(false);
+      });
+  }, [nextPageToken, loadingMore, apiPageCount]);
+
+  const handleSearch = useCallback(
+    (query: string) => {
+      searchParamsRef.current.q = query;
+      doSearch();
+    },
+    [doSearch]
+  );
+
+  const handleKeywordClick = useCallback(
+    (keyword: string) => {
+      dispatch({ type: "SET_QUERY", payload: keyword });
+      searchParamsRef.current.q = keyword;
+      doSearch();
+    },
+    [doSearch]
+  );
+
+  const handleCategoryChange = useCallback(
+    (id: string) => {
+      dispatch({ type: "SET_CATEGORY", payload: id });
+      searchParamsRef.current.category = id;
+      if (hasSearched) doSearch();
+    },
+    [doSearch, hasSearched]
+  );
+
+  // Region changes require re-search (different API params)
+  const handleRegionChange = useCallback(
+    (value: RegionOption) => {
+      dispatch({ type: "SET_REGION", payload: value });
+      searchParamsRef.current.region = value;
+      if (hasSearched) doSearch();
+    },
+    [doSearch, hasSearched]
+  );
+
+  // Period is now client-side only — no API call needed
+  const handlePeriodChange = useCallback(
+    (value: PeriodOption) => {
+      dispatch({ type: "SET_PERIOD", payload: value });
+      searchParamsRef.current.period = value;
+      setDisplayCount(ITEMS_PER_PAGE);
+    },
+    []
+  );
+
+  // Client-side filtered results
+  const filteredVideos = useMemo(
+    () => applyClientFilters(rawVideos, filters),
+    [rawVideos, filters]
+  );
+
+  const displayedVideos = filteredVideos.slice(0, displayCount);
+  const hasMore = displayCount < filteredVideos.length;
+
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="text-center">
-        <h1 className="text-4xl font-extrabold tracking-tight">
-          Outlier<span className="text-accent-red">Scope</span>
-        </h1>
-        <p className="mt-3 text-text-secondary text-lg">
-          구독자 대비 폭발적 성과를 기록한 영상을 찾아보세요
-        </p>
+    <MainLayout>
+      <div className="space-y-5">
+        {/* Hero */}
+        <div className="text-center">
+          <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+            Discover Outlier Videos
+          </h1>
+          <p className="mt-1.5 text-sm text-[rgba(255,255,255,0.35)]">
+            Find YouTube videos with extraordinary performance relative to their channel size
+          </p>
+        </div>
+
+        {/* Search */}
+        <SearchBar
+          value={filters.q}
+          onChange={(v) => dispatch({ type: "SET_QUERY", payload: v })}
+          onSearch={handleSearch}
+        />
+
+        {/* Categories */}
+        <CategoryQuickSelect
+          selected={filters.category}
+          onSelect={handleCategoryChange}
+        />
+
+        {/* Filters */}
+        <FilterBar
+          sort={filters.sort}
+          minScore={filters.minScore}
+          minSubs={filters.minSubs}
+          maxSubs={filters.maxSubs}
+          period={filters.period}
+          duration={filters.duration}
+          region={filters.region}
+          onSortChange={(v) => dispatch({ type: "SET_SORT", payload: v })}
+          onMinScoreChange={(v) => dispatch({ type: "SET_MIN_SCORE", payload: v })}
+          onMinSubsChange={(v) => dispatch({ type: "SET_MIN_SUBS", payload: v })}
+          onMaxSubsChange={(v) => dispatch({ type: "SET_MAX_SUBS", payload: v })}
+          onPeriodChange={handlePeriodChange}
+          onDurationChange={(v) => dispatch({ type: "SET_DURATION", payload: v })}
+          onRegionChange={handleRegionChange}
+          onReset={() => dispatch({ type: "RESET" })}
+        />
+
+        {/* Score explanation */}
+        <ScoreInfo />
+
+        {/* Empty state: trending keywords */}
+        {!hasSearched && !loading && (
+          <div className="py-8 text-center">
+            <p className="mb-5 text-sm text-[rgba(255,255,255,0.4)]">
+              인기 키워드로 아웃라이어 영상을 탐색해보세요
+            </p>
+            <div className="flex flex-wrap justify-center gap-2.5">
+              {TRENDING_KEYWORDS.map((kw) => (
+                <button
+                  key={kw.label}
+                  onClick={() => handleKeywordClick(kw.label)}
+                  className="rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.03)] px-4 py-2.5 text-sm text-[rgba(255,255,255,0.6)] transition-all hover:scale-105 hover:border-accent-red/30 hover:bg-[rgba(255,255,255,0.06)] hover:text-white"
+                >
+                  <span className="mr-1.5">{kw.emoji}</span>
+                  {kw.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Search results */}
+        {hasSearched && (
+          <>
+            {/* Result count */}
+            {!loading && (
+              <div className="text-xs text-[rgba(255,255,255,0.25)]">
+                {filteredVideos.length} videos found
+                {filteredVideos.length !== rawVideos.length && (
+                  <span className="ml-1">
+                    (filtered from {rawVideos.length})
+                  </span>
+                )}
+              </div>
+            )}
+
+            {/* Video Grid */}
+            <VideoGrid
+              videos={displayedVideos}
+              loading={loading}
+              onVideoClick={setSelectedVideo}
+            />
+
+            {/* Load More (client-side pagination) */}
+            {hasMore && !loading && (
+              <div className="flex justify-center pt-4">
+                <button
+                  onClick={() => setDisplayCount((n) => n + ITEMS_PER_PAGE)}
+                  className="rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.03)] px-8 py-3 text-sm font-medium text-[rgba(255,255,255,0.6)] transition-colors hover:bg-[rgba(255,255,255,0.06)] hover:text-white"
+                >
+                  Load More
+                </button>
+              </div>
+            )}
+
+            {/* Fetch More from YouTube API */}
+            {!hasMore && !loading && nextPageToken && apiPageCount < MAX_API_PAGES && (
+              <div className="flex flex-col items-center gap-2 pt-6">
+                <button
+                  onClick={doLoadMoreFromAPI}
+                  disabled={loadingMore}
+                  className="rounded-xl border border-accent-red/20 bg-accent-red/5 px-8 py-3 text-sm font-medium text-accent-red transition-all hover:border-accent-red/40 hover:bg-accent-red/10 disabled:opacity-50"
+                >
+                  {loadingMore ? (
+                    <span className="flex items-center gap-2">
+                      <span className="inline-block size-4 animate-spin rounded-full border-2 border-accent-red/30 border-t-accent-red" />
+                      검색 중...
+                    </span>
+                  ) : (
+                    "YouTube에서 추가 50개 검색"
+                  )}
+                </button>
+                <span className="text-[10px] text-[rgba(255,255,255,0.2)]">
+                  API 할당량을 사용합니다 ({apiPageCount}/{MAX_API_PAGES} 페이지)
+                </span>
+              </div>
+            )}
+          </>
+        )}
       </div>
-    </div>
+
+      {/* Detail Modal */}
+      <VideoDetailModal
+        video={selectedVideo}
+        open={!!selectedVideo}
+        onClose={() => setSelectedVideo(null)}
+      />
+    </MainLayout>
   );
 }

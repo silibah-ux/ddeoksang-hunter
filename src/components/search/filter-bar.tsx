@@ -1,0 +1,164 @@
+"use client";
+
+import { Slider } from "@/components/ui/slider";
+import {
+  SORT_OPTIONS,
+  PERIOD_OPTIONS,
+  DURATION_OPTIONS,
+  REGION_OPTIONS,
+} from "@/lib/constants";
+import type { SortOption, PeriodOption, DurationOption, RegionOption } from "@/types";
+
+interface FilterBarProps {
+  sort: SortOption;
+  minScore: number;
+  minSubs: number;
+  maxSubs: number;
+  period: PeriodOption;
+  duration: DurationOption;
+  region: RegionOption;
+  onSortChange: (value: SortOption) => void;
+  onMinScoreChange: (value: number) => void;
+  onMinSubsChange: (value: number) => void;
+  onMaxSubsChange: (value: number) => void;
+  onPeriodChange: (value: PeriodOption) => void;
+  onDurationChange: (value: DurationOption) => void;
+  onRegionChange: (value: RegionOption) => void;
+  onReset: () => void;
+}
+
+const selectClass =
+  "h-9 rounded-lg border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.03)] px-2.5 text-sm text-white outline-none cursor-pointer appearance-none focus:border-accent-red/40";
+
+// Subscriber snap labels (index-based)
+const SUB_LABELS = ["0", "1K", "5K", "1만", "5만", "10만", "100만", "All"];
+const SUB_MAX_IDX = SUB_LABELS.length - 1;
+
+export function FilterBar({
+  sort,
+  minScore,
+  minSubs,
+  maxSubs,
+  period,
+  duration,
+  region,
+  onSortChange,
+  onMinScoreChange,
+  onMinSubsChange,
+  onMaxSubsChange,
+  onPeriodChange,
+  onDurationChange,
+  onRegionChange,
+  onReset,
+}: FilterBarProps) {
+  return (
+    <div className="flex flex-col gap-4">
+      {/* Row 1: Dropdowns */}
+      <div className="flex flex-wrap items-center gap-3">
+        <select
+          value={region}
+          onChange={(e) => onRegionChange(e.target.value as RegionOption)}
+          className={selectClass}
+        >
+          {REGION_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>{opt.flag} {opt.label}</option>
+          ))}
+        </select>
+
+        <select
+          value={sort}
+          onChange={(e) => onSortChange(e.target.value as SortOption)}
+          className={selectClass}
+        >
+          {SORT_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>{opt.label}</option>
+          ))}
+        </select>
+
+        <select
+          value={period}
+          onChange={(e) => onPeriodChange(e.target.value as PeriodOption)}
+          className={selectClass}
+        >
+          {PERIOD_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>{opt.label}</option>
+          ))}
+        </select>
+
+        <select
+          value={duration}
+          onChange={(e) => onDurationChange(e.target.value as DurationOption)}
+          className={selectClass}
+        >
+          {DURATION_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>{opt.label}</option>
+          ))}
+        </select>
+
+        <button
+          onClick={onReset}
+          className="h-9 rounded-lg px-3 text-xs text-[rgba(255,255,255,0.35)] transition-colors hover:bg-[rgba(255,255,255,0.05)] hover:text-white"
+        >
+          Reset
+        </button>
+      </div>
+
+      {/* Row 2: Sliders */}
+      <div className="flex flex-wrap items-start gap-x-8 gap-y-3">
+        {/* Min Outlier Score */}
+        <div className="flex items-center gap-2.5">
+          <span className="w-[70px] text-xs text-[rgba(255,255,255,0.4)]">Min Score</span>
+          <Slider
+            value={[minScore]}
+            onValueChange={(val) => onMinScoreChange(Array.isArray(val) ? val[0] : val)}
+            min={0}
+            max={200}
+            step={5}
+            className="w-28"
+          />
+          <span className="w-[40px] text-right text-xs font-bold text-accent-red">
+            {minScore}x
+          </span>
+        </div>
+
+        {/* Min Subscribers */}
+        <div className="flex items-center gap-2.5">
+          <span className="w-[70px] text-xs text-[rgba(255,255,255,0.4)]">Min Subs</span>
+          <Slider
+            value={[minSubs]}
+            onValueChange={(val) => {
+              const v = Array.isArray(val) ? val[0] : val;
+              onMinSubsChange(v);
+            }}
+            min={0}
+            max={SUB_MAX_IDX}
+            step={1}
+            className="w-28"
+          />
+          <span className="w-[40px] text-right text-xs font-bold text-accent-orange">
+            {SUB_LABELS[minSubs]}
+          </span>
+        </div>
+
+        {/* Max Subscribers */}
+        <div className="flex items-center gap-2.5">
+          <span className="w-[70px] text-xs text-[rgba(255,255,255,0.4)]">Max Subs</span>
+          <Slider
+            value={[maxSubs]}
+            onValueChange={(val) => {
+              const v = Array.isArray(val) ? val[0] : val;
+              onMaxSubsChange(v);
+            }}
+            min={0}
+            max={SUB_MAX_IDX}
+            step={1}
+            className="w-28"
+          />
+          <span className="w-[40px] text-right text-xs font-bold text-accent-orange">
+            {SUB_LABELS[maxSubs]}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
