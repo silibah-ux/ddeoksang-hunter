@@ -14,12 +14,12 @@ export function VideoGrid({ videos, loading, onVideoClick }: VideoGridProps) {
   if (!loading && videos.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20">
-        <div className="text-4xl">🔍</div>
+        <div className="text-4xl">🎯</div>
         <p className="mt-3 text-lg font-medium text-[rgba(255,255,255,0.45)]">
-          No outlier videos found
+          사냥한 떡상 영상이 없습니다
         </p>
         <p className="mt-1 text-sm text-[rgba(255,255,255,0.25)]">
-          Try adjusting your filters or search query
+          필터를 완화하거나 다른 키워드로 시도해보세요
         </p>
       </div>
     );

@@ -34,7 +34,7 @@ export function SearchBar({ value, onChange, onSearch }: SearchBarProps) {
       </button>
       <Input
         type="text"
-        placeholder="키워드 입력 후 Enter (빈 칸이면 전체 탐색)"
+        placeholder="키워드 입력 후 Enter (빈 칸이면 전체 떡상 사냥)"
         value={localValue}
         onChange={(e) => setLocalValue(e.target.value)}
         onKeyDown={(e) => {

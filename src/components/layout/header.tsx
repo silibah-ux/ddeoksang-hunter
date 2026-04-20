@@ -12,8 +12,9 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-[rgba(255,255,255,0.06)] bg-[#0a0a0e]/80 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-7xl items-center px-4">
         <Link href="/" className="flex items-center gap-1.5">
+          <span className="text-xl">🎯</span>
           <span className="text-xl font-extrabold tracking-tight text-white">
-            Outlier<span className="text-accent-red">Scope</span>
+            떡상<span className="text-accent-red">헌터</span>
           </span>
           <span className="ml-1.5 rounded-full bg-accent-red/15 px-2 py-0.5 text-[10px] font-bold text-accent-red">
             BETA

@@ -74,10 +74,10 @@ export default function CuratedPage() {
         {/* Hero */}
         <div className="text-center">
           <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-            큐레이션 아웃라이어
+            오늘의 떡상 🔥
           </h1>
           <p className="mt-1.5 text-sm text-[rgba(255,255,255,0.35)]">
-            매일 자동 수집된 고품질 아웃라이어 영상 (API 소모 없음)
+            매일 자동 수집되는 고품질 떡상 영상 모음
           </p>
         </div>
 

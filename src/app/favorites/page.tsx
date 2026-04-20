@@ -51,10 +51,10 @@ export default function FavoritesPage() {
         {/* Header */}
         <div className="text-center">
           <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-            즐겨찾기
+            내 사냥 노트 📝
           </h1>
           <p className="mt-1.5 text-sm text-[rgba(255,255,255,0.35)]">
-            저장한 아웃라이어 영상 {count}개
+            저장한 떡상 영상 {count}개
           </p>
         </div>
 
@@ -84,18 +84,18 @@ export default function FavoritesPage() {
         {/* Empty state */}
         {count === 0 ? (
           <div className="flex flex-col items-center justify-center py-20">
-            <div className="text-5xl">💝</div>
+            <div className="text-5xl">🎯</div>
             <p className="mt-4 text-lg font-medium text-[rgba(255,255,255,0.45)]">
-              저장한 영상이 없습니다
+              아직 잡은 떡상이 없어요
             </p>
             <p className="mt-2 text-sm text-[rgba(255,255,255,0.25)]">
-              영상 카드의 하트 아이콘을 눌러 저장해보세요
+              영상 카드의 하트 아이콘으로 사냥감을 저장해보세요
             </p>
             <a
               href="/"
               className="mt-6 rounded-xl border border-accent-red/30 bg-accent-red/5 px-6 py-2.5 text-sm font-medium text-accent-red transition-colors hover:bg-accent-red/10"
             >
-              영상 탐색하러 가기
+              떡상 사냥 시작
             </a>
           </div>
         ) : (

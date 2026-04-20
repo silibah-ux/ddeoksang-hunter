@@ -2,16 +2,25 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "OutlierScope — YouTube Outlier Video Discovery",
+  title: "떡상헌터 — 유튜브 떡상 영상 발굴기",
   description:
-    "구독자 대비 비정상적으로 높은 성과를 기록한 유튜브 아웃라이어 영상을 발견하세요. 데이터 기반 콘텐츠 인사이트.",
+    "구독자 대비 폭발한 유튜브 영상을 찾아드립니다. 소규모 채널의 숨은 떡상부터 대형 채널의 히트작까지, 아웃라이어 점수 기반 데이터 분석.",
   keywords: [
+    "떡상",
+    "떡상헌터",
     "유튜브",
-    "아웃라이어",
     "바이럴",
+    "아웃라이어",
     "콘텐츠 분석",
+    "크리에이터 도구",
     "YouTube analytics",
   ],
+  openGraph: {
+    title: "떡상헌터",
+    description: "구독자 대비 폭발한 유튜브 영상을 찾아드립니다",
+    locale: "ko_KR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

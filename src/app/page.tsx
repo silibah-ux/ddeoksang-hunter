@@ -342,10 +342,10 @@ export default function DiscoverPage() {
         {/* Hero */}
         <div className="text-center">
           <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-            Discover Outlier Videos
+            떡상 영상을 사냥하세요 🎯
           </h1>
           <p className="mt-1.5 text-sm text-[rgba(255,255,255,0.35)]">
-            Find YouTube videos with extraordinary performance relative to their channel size
+            채널 규모 대비 폭발한 영상을 찾아드립니다 · 숨은 떡상부터 메가 히트까지
           </p>
         </div>
 
@@ -388,7 +388,7 @@ export default function DiscoverPage() {
         {!hasSearched && !loading && (
           <div className="py-8 text-center">
             <p className="mb-5 text-sm text-[rgba(255,255,255,0.4)]">
-              인기 키워드로 아웃라이어 영상을 탐색해보세요
+              인기 키워드로 떡상 사냥을 시작하세요
             </p>
             <div className="flex flex-wrap justify-center gap-2.5">
               {TRENDING_KEYWORDS.map((kw) => (
@@ -429,10 +429,10 @@ export default function DiscoverPage() {
             {/* Result count */}
             {!loading && (
               <div className="text-xs text-[rgba(255,255,255,0.25)]">
-                {filteredVideos.length} videos found
+                떡상 {filteredVideos.length}개 포착
                 {filteredVideos.length !== rawVideos.length && (
                   <span className="ml-1">
-                    (filtered from {rawVideos.length})
+                    ({rawVideos.length}개 중 필터링)
                   </span>
                 )}
               </div>
