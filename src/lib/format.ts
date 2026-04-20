@@ -35,7 +35,8 @@ export function formatDuration(seconds: number): string {
 export function formatRelativeTime(dateStr: string): string {
   const now = Date.now();
   const then = new Date(dateStr).getTime();
-  const diff = now - then;
+  if (isNaN(then)) return "";
+  const diff = Math.max(0, now - then); // Guard against future dates
 
   const seconds = Math.floor(diff / 1000);
   const minutes = Math.floor(seconds / 60);

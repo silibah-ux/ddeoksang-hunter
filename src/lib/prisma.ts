@@ -1,28 +1,44 @@
-// Prisma client - only available when DATABASE_URL is configured
-// and `npx prisma generate` has been run.
-// In MVP mock mode, this module is not used.
+/**
+ * Prisma Client singleton for OutlierScope.
+ *
+ * Prisma 7 requires a driver adapter (e.g. @prisma/adapter-pg) but for Phase 2
+ * we use direct `postgresql` adapter via the generated client. If DATABASE_URL
+ * is missing we throw — this file must only be imported from server-side code
+ * paths that require DB access (e.g. /api/cron/collect).
+ */
 
-let prisma: unknown = null;
+import type { PrismaClient as PrismaClientType } from "@prisma/client";
 
-export function getPrisma() {
+// Global singleton to avoid creating multiple clients during hot-reload
+const globalForPrisma = globalThis as unknown as {
+  prisma?: PrismaClientType;
+};
+
+export function getPrisma(): PrismaClientType {
   if (!process.env.DATABASE_URL) {
     throw new Error("DATABASE_URL is not configured");
   }
 
-  if (!prisma) {
-    // Dynamic import to avoid build errors when Prisma client isn't generated
-    try {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const { PrismaClient } = require("@prisma/client");
-      prisma = new PrismaClient();
-    } catch {
-      throw new Error(
-        "Prisma client not generated. Run: npx prisma generate"
-      );
-    }
-  }
+  if (globalForPrisma.prisma) return globalForPrisma.prisma;
 
-  return prisma;
+  try {
+    // Dynamic require to avoid build-time crash if client isn't generated yet.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { PrismaClient } = require("@prisma/client");
+    const client = new PrismaClient({
+      datasourceUrl: process.env.DATABASE_URL,
+    });
+    if (process.env.NODE_ENV !== "production") {
+      globalForPrisma.prisma = client;
+    }
+    return client;
+  } catch (err) {
+    throw new Error(
+      `Prisma client not available. Run: npx prisma generate (${
+        err instanceof Error ? err.message : String(err)
+      })`
+    );
+  }
 }
 
 /** Convert BigInt fields to Number for JSON serialization */

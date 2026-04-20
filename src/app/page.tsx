@@ -192,6 +192,7 @@ export default function DiscoverPage() {
   const [loading, setLoading] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
   const [displayCount, setDisplayCount] = useState(ITEMS_PER_PAGE);
   const [nextPageToken, setNextPageToken] = useState<string | undefined>();
@@ -212,6 +213,7 @@ export default function DiscoverPage() {
     abortRef.current = controller;
     setLoading(true);
     setHasSearched(true);
+    setError(null);
     setDisplayCount(ITEMS_PER_PAGE);
     setNextPageToken(undefined);
     setApiPageCount(1);
@@ -221,7 +223,11 @@ export default function DiscoverPage() {
 
     fetch(url, { signal: controller.signal })
       .then((res) => {
-        if (!res.ok) throw new Error("Search failed");
+        if (!res.ok) {
+          if (res.status === 429) throw new Error("요청이 너무 많습니다. 잠시 후 다시 시도해주세요.");
+          if (res.status === 403) throw new Error("YouTube API 할당량을 초과했습니다. 내일 다시 시도해주세요.");
+          throw new Error(`검색 실패 (${res.status})`);
+        }
         return res.json() as Promise<SearchResult>;
       })
       .then((data) => {
@@ -234,6 +240,8 @@ export default function DiscoverPage() {
       .catch((err) => {
         if (err instanceof DOMException && err.name === "AbortError") return;
         console.error("Fetch error:", err);
+        setError(err instanceof Error ? err.message : "알 수 없는 오류가 발생했습니다");
+        setRawVideos([]);
         setLoading(false);
       });
   }, []);
@@ -397,8 +405,26 @@ export default function DiscoverPage() {
           </div>
         )}
 
+        {/* Error banner */}
+        {error && !loading && (
+          <div className="rounded-xl border border-accent-red/30 bg-accent-red/10 p-4 text-sm text-accent-red">
+            <div className="flex items-start gap-2">
+              <span>⚠️</span>
+              <div className="flex-1">
+                <p className="font-medium">{error}</p>
+                <button
+                  onClick={() => { setError(null); doSearch(); }}
+                  className="mt-2 text-xs underline hover:no-underline"
+                >
+                  다시 시도
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Search results */}
-        {hasSearched && (
+        {hasSearched && !error && (
           <>
             {/* Result count */}
             {!loading && (

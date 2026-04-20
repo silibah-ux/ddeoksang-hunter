@@ -32,6 +32,17 @@ export function Header() {
             탐색
           </Link>
           <Link
+            href="/curated"
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition-colors ${
+              pathname === "/curated"
+                ? "bg-[rgba(255,255,255,0.06)] text-white"
+                : "text-[rgba(255,255,255,0.5)] hover:bg-[rgba(255,255,255,0.04)] hover:text-white"
+            }`}
+          >
+            <SparkleIcon />
+            큐레이션
+          </Link>
+          <Link
             href="/favorites"
             className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition-colors ${
               pathname === "/favorites"
@@ -57,6 +68,14 @@ function HeartIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" strokeWidth="0">
       <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+    </svg>
+  );
+}
+
+function SparkleIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" strokeWidth="0">
+      <path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6L12 2z" />
     </svg>
   );
 }
