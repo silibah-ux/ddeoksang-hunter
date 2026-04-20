@@ -191,6 +191,7 @@ export default function DiscoverPage() {
   const [rawVideos, setRawVideos] = useState<Video[]>([]);
   const [loading, setLoading] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [autoRetryPage, setAutoRetryPage] = useState(0); // 자동 재시도 중인 페이지 번호
   const [hasSearched, setHasSearched] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
@@ -207,7 +208,16 @@ export default function DiscoverPage() {
     region: initialFilters.region,
   });
 
-  const doSearch = useCallback(() => {
+  // Keep latest filters in a ref so doSearch can evaluate client filters without re-creating itself
+  const filtersRef = useRef(filters);
+  filtersRef.current = filters;
+
+  /**
+   * 검색 실행 (자동 재시도 포함).
+   * 1차 결과가 필터링 후 0개이면 다음 페이지를 자동으로 가져옴 (최대 MAX_API_PAGES까지).
+   * 유저는 quota 소모 없이 1페이지로 끝나는 게 이상적이지만, 결과 공백 방지를 위해 자동 확장.
+   */
+  const doSearch = useCallback(async () => {
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -216,34 +226,63 @@ export default function DiscoverPage() {
     setError(null);
     setDisplayCount(ITEMS_PER_PAGE);
     setNextPageToken(undefined);
-    setApiPageCount(1);
+    setApiPageCount(0);
+    setAutoRetryPage(0);
 
     const { q, category, region } = searchParamsRef.current;
-    const url = buildSearchUrl(q, category, region);
+    let pageToken: string | undefined;
+    let accumulated: Video[] = [];
+    let pageIdx = 0;
 
-    fetch(url, { signal: controller.signal })
-      .then((res) => {
+    try {
+      while (pageIdx < MAX_API_PAGES) {
+        setAutoRetryPage(pageIdx + 1);
+        const url = buildSearchUrl(q, category, region, pageToken);
+        const res = await fetch(url, { signal: controller.signal });
+
         if (!res.ok) {
           if (res.status === 429) throw new Error("요청이 너무 많습니다. 잠시 후 다시 시도해주세요.");
           if (res.status === 403) throw new Error("YouTube API 할당량을 초과했습니다. 내일 다시 시도해주세요.");
           throw new Error(`검색 실패 (${res.status})`);
         }
-        return res.json() as Promise<SearchResult>;
-      })
-      .then((data) => {
-        if (!controller.signal.aborted) {
-          setRawVideos(data.videos);
+
+        const data = (await res.json()) as SearchResult;
+        if (controller.signal.aborted) return;
+
+        // 병합 + 중복 제거
+        const existingIds = new Set(accumulated.map((v) => v.id));
+        accumulated = [...accumulated, ...data.videos.filter((v) => !existingIds.has(v.id))];
+        pageIdx++;
+
+        // 현재까지 누적한 영상을 필터링해서 결과 수 판단
+        const filteredCount = applyClientFilters(accumulated, filtersRef.current).length;
+
+        // 마지막 페이지였거나, 필터 후 결과가 있거나, 3페이지까지 도달한 경우 종료
+        const reachedMax = pageIdx >= MAX_API_PAGES;
+        const hasResults = filteredCount > 0;
+        const noMorePages = !data.nextPageToken;
+
+        if (reachedMax || hasResults || noMorePages) {
+          setRawVideos(accumulated);
           setNextPageToken(data.nextPageToken);
-          setLoading(false);
+          setApiPageCount(pageIdx);
+          break;
         }
-      })
-      .catch((err) => {
-        if (err instanceof DOMException && err.name === "AbortError") return;
-        console.error("Fetch error:", err);
-        setError(err instanceof Error ? err.message : "알 수 없는 오류가 발생했습니다");
-        setRawVideos([]);
+
+        // 다음 페이지로 자동 재시도 — UI는 중간 누적 상태 미표시 (깜빡임 방지)
+        pageToken = data.nextPageToken;
+      }
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      console.error("Search error:", err);
+      setError(err instanceof Error ? err.message : "알 수 없는 오류가 발생했습니다");
+      setRawVideos([]);
+    } finally {
+      if (!controller.signal.aborted) {
         setLoading(false);
-      });
+        setAutoRetryPage(0);
+      }
+    }
   }, []);
 
   // Fetch next page from YouTube API (merge with existing results)
@@ -426,6 +465,14 @@ export default function DiscoverPage() {
         {/* Search results */}
         {hasSearched && !error && (
           <>
+            {/* Auto-retry status banner (검색 중 2페이지 이상 fetching 시) */}
+            {loading && autoRetryPage > 1 && (
+              <div className="flex items-center gap-2 rounded-lg border border-accent-red/20 bg-accent-red/5 px-3 py-2 text-xs text-accent-red">
+                <span className="inline-block size-3 animate-spin rounded-full border-2 border-accent-red/30 border-t-accent-red" />
+                1페이지에서 결과를 못 찾아 {autoRetryPage}페이지 자동 검색 중...
+              </div>
+            )}
+
             {/* Result count */}
             {!loading && (
               <div className="text-xs text-[rgba(255,255,255,0.25)]">
@@ -433,6 +480,11 @@ export default function DiscoverPage() {
                 {filteredVideos.length !== rawVideos.length && (
                   <span className="ml-1">
                     ({rawVideos.length}개 중 필터링)
+                  </span>
+                )}
+                {apiPageCount > 1 && (
+                  <span className="ml-1 text-accent-red">
+                    · {apiPageCount}페이지 검색됨
                   </span>
                 )}
               </div>
