@@ -60,7 +60,11 @@ export async function runCollection(): Promise<CollectionReport> {
 
       const result = await searchVideos(params);
       const highScore = result.videos.filter(
-        (v) => v.outlierScore >= COLLECTION_MIN_SCORE && !v.isSuspectedAd
+        (v) =>
+          v.outlierScore >= COLLECTION_MIN_SCORE &&
+          !v.isSuspectedAd &&
+          v.channel.subscriberCount >= 100 && // 노이즈 채널 제외
+          v.viewCount >= 500 // 초저조회 제외
       );
 
       report.totalVideosFound += result.videos.length;

@@ -25,9 +25,7 @@ export function getPrisma(): PrismaClientType {
     // Dynamic require to avoid build-time crash if client isn't generated yet.
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { PrismaClient } = require("@prisma/client");
-    const client = new PrismaClient({
-      datasourceUrl: process.env.DATABASE_URL,
-    });
+    const client = new PrismaClient();
     if (process.env.NODE_ENV !== "production") {
       globalForPrisma.prisma = client;
     }
