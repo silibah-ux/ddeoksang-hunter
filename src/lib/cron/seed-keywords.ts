@@ -22,7 +22,7 @@ export const SEED_KEYWORDS: SeedKeyword[] = [
 ];
 
 /** 수집 기준: Outlier Score가 이 값 이상인 영상만 저장 */
-export const COLLECTION_MIN_SCORE = 25;
+export const COLLECTION_MIN_SCORE = 20;
 
 /** 수집 대상 국가 (Phase 2에서는 한국만) */
 export const COLLECTION_REGION = "KR";
