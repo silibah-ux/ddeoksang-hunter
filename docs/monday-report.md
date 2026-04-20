@@ -1,6 +1,6 @@
-# 📋 월요일 아침 보고 — OutlierScope Phase 2
+# 📋 OutlierScope Phase 2 운영 노트
 
-> 주말 동안 자체 검증 + Phase 2 A안 구현 완료. 이 문서는 출근 후 확인해야 할 사항 정리입니다.
+> Phase 2 구현 + 배포 트러블슈팅 전체 과정 기록
 
 ---
 
