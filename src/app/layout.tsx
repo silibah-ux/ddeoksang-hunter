@@ -20,7 +20,14 @@ export const metadata: Metadata = {
     description: "구독자 대비 폭발한 유튜브 영상을 찾아드립니다",
     locale: "ko_KR",
     type: "website",
+    siteName: "떡상헌터",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "떡상헌터",
+    description: "구독자 대비 폭발한 유튜브 영상을 찾아드립니다",
+  },
+  themeColor: "#0a0a0e",
 };
 
 export default function RootLayout({

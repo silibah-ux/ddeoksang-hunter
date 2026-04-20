@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useFavorites } from "@/hooks/use-favorites";
+import { Logo } from "./logo";
 
 export function Header() {
   const pathname = usePathname();
@@ -11,8 +12,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[rgba(255,255,255,0.06)] bg-[#0a0a0e]/80 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-7xl items-center px-4">
-        <Link href="/" className="flex items-center gap-1.5">
-          <span className="text-xl">🎯</span>
+        <Link href="/" className="flex items-center gap-2">
+          <Logo size={28} />
           <span className="text-xl font-extrabold tracking-tight text-white">
             떡상<span className="text-accent-red">헌터</span>
           </span>
