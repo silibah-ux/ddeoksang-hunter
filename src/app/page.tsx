@@ -52,8 +52,8 @@ const initialFilters: FilterState = {
   sort: "outlier",
   minScore: 0,
   minSubs: 1,  // index 1 = 1K
-  maxSubs: 5,  // index 5 = 100K (10만)
-  period: "7d",
+  maxSubs: 6,  // index 6 = 100만 (메가 채널까지 포함, 결과 공백 방지)
+  period: "30d",  // 7일은 너무 타이트 — 30일로 완화
   duration: "no-shorts",
   region: "KR",
 };
