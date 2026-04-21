@@ -31,13 +31,13 @@ export const metadata: Metadata = {
     title: "떡상헌터",
     description: "구독자 대비 폭발한 유튜브 영상을 찾아드립니다",
   },
-  themeColor: "#0a0a0e",
 };
 
 export const viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  themeColor: "#0a0a0e",
 };
 
 export default function RootLayout({
