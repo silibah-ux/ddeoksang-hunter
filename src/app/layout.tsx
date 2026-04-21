@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const SITE_URL = "https://ddeoksang-hunter.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "떡상헌터 — 유튜브 떡상 영상 발굴기",
   description:
     "구독자 대비 폭발한 유튜브 영상을 찾아드립니다. 소규모 채널의 숨은 떡상부터 대형 채널의 히트작까지, 아웃라이어 점수 기반 데이터 분석.",
@@ -21,6 +24,7 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     type: "website",
     siteName: "떡상헌터",
+    url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
@@ -28,6 +32,12 @@ export const metadata: Metadata = {
     description: "구독자 대비 폭발한 유튜브 영상을 찾아드립니다",
   },
   themeColor: "#0a0a0e",
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
 };
 
 export default function RootLayout({
