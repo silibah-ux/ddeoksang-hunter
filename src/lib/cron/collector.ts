@@ -21,7 +21,18 @@ export interface CollectionReport {
     found: number;
     saved: number;
   }[];
+  cleanup?: CleanupReport;
 }
+
+export interface CleanupReport {
+  videosDeleted: number;
+  channelsDeleted: number;
+  cutoffDate: string;
+  retentionDays: number;
+}
+
+/** 데이터 보관 정책: 90일 이상 미갱신 데이터 자동 삭제 (Google 심사 답변과 일치) */
+export const RETENTION_DAYS = 90;
 
 /**
  * 시드 키워드 전체 수집 실행
@@ -153,11 +164,65 @@ export async function runCollection(): Promise<CollectionReport> {
     }
   }
 
+  // 3. 수집 후 오래된 데이터 정리 (보관 정책 이행)
+  try {
+    report.cleanup = await cleanupOldData();
+  } catch (err) {
+    // cleanup 실패는 수집 실패가 아니므로 에러만 기록하고 진행
+    report.errors.push({
+      keyword: "[cleanup]",
+      message: err instanceof Error ? err.message : String(err),
+    });
+  }
+
   const finishedAt = new Date();
   report.finishedAt = finishedAt.toISOString();
   report.durationMs = finishedAt.getTime() - startedAt.getTime();
 
   return report;
+}
+
+/**
+ * 데이터 보관 정책 실행: 오래된 영상/고아 채널 정리
+ *
+ * 정책:
+ * 1. lastFetchedAt이 RETENTION_DAYS(90일) 이전인 영상 삭제
+ *    → YouTube 검색에 계속 노출되는 영상은 cron에서 계속 refresh되므로 살아남음
+ *    → 트렌드 지난 영상만 자연스레 정리됨
+ * 2. 영상이 0개 남은 채널(고아 채널) 삭제
+ */
+export async function cleanupOldData(): Promise<CleanupReport> {
+  const prisma = getPrisma();
+  const cutoffDate = new Date(Date.now() - RETENTION_DAYS * 86400000);
+
+  // 1. 오래된 영상 삭제
+  const videosDeleted = await prisma.video.deleteMany({
+    where: {
+      lastFetchedAt: { lt: cutoffDate },
+    },
+  });
+
+  // 2. 고아 채널 삭제 (영상이 0개인 채널)
+  //    Prisma에서 relation count 기반 삭제는 raw query가 깔끔함
+  const orphanChannels = await prisma.channel.findMany({
+    where: { videos: { none: {} } },
+    select: { id: true },
+  });
+
+  let channelsDeleted = 0;
+  if (orphanChannels.length > 0) {
+    const result = await prisma.channel.deleteMany({
+      where: { id: { in: orphanChannels.map((c: { id: string }) => c.id) } },
+    });
+    channelsDeleted = result.count;
+  }
+
+  return {
+    videosDeleted: videosDeleted.count,
+    channelsDeleted,
+    cutoffDate: cutoffDate.toISOString(),
+    retentionDays: RETENTION_DAYS,
+  };
 }
 
 /**
