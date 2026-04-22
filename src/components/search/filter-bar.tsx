@@ -31,7 +31,7 @@ const selectClass =
   "h-9 rounded-lg border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.03)] px-2.5 text-sm text-white outline-none cursor-pointer appearance-none focus:border-accent-red/40";
 
 // Subscriber snap labels (index-based)
-const SUB_LABELS = ["0", "1K", "5K", "1만", "5만", "10만", "100만", "All"];
+const SUB_LABELS = ["0", "1K", "5K", "1만", "5만", "10만", "100만", "전체"];
 const SUB_MAX_IDX = SUB_LABELS.length - 1;
 
 export function FilterBar({
@@ -99,7 +99,7 @@ export function FilterBar({
           onClick={onReset}
           className="h-9 rounded-lg px-3 text-xs text-[rgba(255,255,255,0.35)] transition-colors hover:bg-[rgba(255,255,255,0.05)] hover:text-white"
         >
-          Reset
+          초기화
         </button>
       </div>
 
@@ -107,7 +107,7 @@ export function FilterBar({
       <div className="flex flex-wrap items-start gap-x-8 gap-y-3">
         {/* Min Outlier Score */}
         <div className="flex items-center gap-2.5">
-          <span className="w-[70px] text-xs text-[rgba(255,255,255,0.4)]">Min Score</span>
+          <span className="w-[70px] text-xs text-[rgba(255,255,255,0.4)]">최소 점수</span>
           <Slider
             value={[minScore]}
             onValueChange={(val) => onMinScoreChange(Array.isArray(val) ? val[0] : val)}
@@ -123,7 +123,7 @@ export function FilterBar({
 
         {/* Min Subscribers */}
         <div className="flex items-center gap-2.5">
-          <span className="w-[70px] text-xs text-[rgba(255,255,255,0.4)]">Min Subs</span>
+          <span className="w-[70px] text-xs text-[rgba(255,255,255,0.4)]">최소 구독</span>
           <Slider
             value={[minSubs]}
             onValueChange={(val) => {
@@ -142,7 +142,7 @@ export function FilterBar({
 
         {/* Max Subscribers */}
         <div className="flex items-center gap-2.5">
-          <span className="w-[70px] text-xs text-[rgba(255,255,255,0.4)]">Max Subs</span>
+          <span className="w-[70px] text-xs text-[rgba(255,255,255,0.4)]">최대 구독</span>
           <Slider
             value={[maxSubs]}
             onValueChange={(val) => {

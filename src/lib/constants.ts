@@ -22,29 +22,29 @@ export const ENGAGEMENT_GRADES: Record<
 };
 
 export const CATEGORIES = [
-  { id: "all", label: "All" },
-  { id: "20", label: "Gaming" },
-  { id: "10", label: "Music" },
-  { id: "24", label: "Entertainment" },
-  { id: "27", label: "Education" },
-  { id: "28", label: "Tech" },
-  { id: "17", label: "Sports" },
-  { id: "25", label: "News" },
-  { id: "23", label: "Comedy" },
-  { id: "26", label: "How-to" },
-  { id: "22", label: "Vlog" },
-  { id: "1", label: "Film" },
+  { id: "all", label: "전체" },
+  { id: "20", label: "게임" },
+  { id: "10", label: "음악" },
+  { id: "24", label: "엔터테인먼트" },
+  { id: "27", label: "교육" },
+  { id: "28", label: "기술/IT" },
+  { id: "17", label: "스포츠" },
+  { id: "25", label: "뉴스" },
+  { id: "23", label: "코미디" },
+  { id: "26", label: "하우투" },
+  { id: "22", label: "브이로그" },
+  { id: "1", label: "영화" },
 ] as const;
 
 export const SORT_OPTIONS: { value: SortOption; label: string }[] = [
-  { value: "outlier", label: "Outlier Score" },
-  { value: "views", label: "Views" },
-  { value: "engagement", label: "Engagement" },
-  { value: "recent", label: "Recent" },
+  { value: "outlier", label: "아웃라이어 점수" },
+  { value: "views", label: "조회수" },
+  { value: "engagement", label: "참여도" },
+  { value: "recent", label: "최신순" },
 ];
 
 export const SUBSCRIBER_RANGES: { value: SubscriberRange; label: string }[] = [
-  { value: "any", label: "Any" },
+  { value: "any", label: "전체" },
   { value: "0-5K", label: "~ 5K" },
   { value: "0-10K", label: "~ 1만" },
   { value: "0-50K", label: "~ 5만" },
@@ -57,20 +57,20 @@ export const SUBSCRIBER_RANGES: { value: SubscriberRange; label: string }[] = [
 ];
 
 export const PERIOD_OPTIONS: { value: PeriodOption; label: string }[] = [
-  { value: "7d", label: "7 Days" },
-  { value: "30d", label: "30 Days" },
-  { value: "90d", label: "90 Days" },
-  { value: "365d", label: "1 Year" },
-  { value: "all", label: "All" },
+  { value: "7d", label: "최근 7일" },
+  { value: "30d", label: "최근 30일" },
+  { value: "90d", label: "최근 90일" },
+  { value: "365d", label: "최근 1년" },
+  { value: "all", label: "모든 날짜" },
 ];
 
 export const DURATION_OPTIONS: { value: DurationOption; label: string }[] = [
-  { value: "any", label: "Any" },
-  { value: "no-shorts", label: "No Shorts" },
-  { value: "shorts", label: "Shorts Only" },
-  { value: "short", label: "< 8 min" },
-  { value: "medium", label: "8~20 min" },
-  { value: "long", label: "20+ min" },
+  { value: "any", label: "길이 전체" },
+  { value: "no-shorts", label: "숏츠 제외" },
+  { value: "shorts", label: "숏츠만" },
+  { value: "short", label: "8분 미만" },
+  { value: "medium", label: "8~20분" },
+  { value: "long", label: "20분 이상" },
 ];
 
 export const REGION_OPTIONS: { value: RegionOption; label: string; flag: string; lang: string }[] = [

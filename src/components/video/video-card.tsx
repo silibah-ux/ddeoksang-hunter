@@ -13,8 +13,8 @@ interface VideoCardProps {
 }
 
 function getDurationLabel(seconds: number): { label: string; color: string } | null {
-  if (seconds < 60) return { label: "SHORT", color: "bg-accent-purple" };
-  if (seconds >= 1200) return { label: "LONG", color: "bg-accent-blue" };
+  if (seconds < 60) return { label: "숏츠", color: "bg-accent-purple" };
+  if (seconds >= 1200) return { label: "롱폼", color: "bg-accent-blue" };
   return null;
 }
 
@@ -85,7 +85,7 @@ export function VideoCard({ video, onClick }: VideoCardProps) {
         <p className="mt-1.5 text-xs text-[rgba(255,255,255,0.45)]">
           {video.channel.title}
           <span className="mx-1 text-[rgba(255,255,255,0.15)]">&middot;</span>
-          {formatNumber(video.channel.subscriberCount)} subs
+          구독자 {formatNumber(video.channel.subscriberCount)}
         </p>
 
         {/* Stats row */}

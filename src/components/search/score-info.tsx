@@ -33,7 +33,7 @@ export function ScoreInfo() {
       {open && (
         <div className="mt-3 grid gap-3 rounded-lg bg-[rgba(255,255,255,0.03)] p-4 text-[rgba(255,255,255,0.5)] sm:grid-cols-2">
           <div>
-            <h4 className="mb-1 font-semibold text-white">Outlier Score</h4>
+            <h4 className="mb-1 font-semibold text-white">아웃라이어 점수</h4>
             <p className="leading-relaxed">
               채널 평균 조회수 대비 해당 영상의 성과 배수.
               <span className="text-accent-red"> 좋아요와 댓글</span>이 높을수록 보정 점수가 올라감.
@@ -47,7 +47,7 @@ export function ScoreInfo() {
             </div>
           </div>
           <div>
-            <h4 className="mb-1 font-semibold text-white">Engagement Rate</h4>
+            <h4 className="mb-1 font-semibold text-white">참여율</h4>
             <p className="leading-relaxed">
               시청자 반응도. (좋아요 + 댓글×2) / 조회수.
               <span className="text-accent-red"> 광고 영상</span>은 조회수 대비 참여율이 0.3% 미만으로 자동 제외됨.

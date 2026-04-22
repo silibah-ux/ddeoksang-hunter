@@ -57,9 +57,9 @@ export function VideoDetailModal({ video, open, onClose }: VideoDetailModalProps
           <div>
             <p className="font-semibold text-white">{video.channel.title}</p>
             <p className="text-xs text-[rgba(255,255,255,0.45)]">
-              {formatNumber(video.channel.subscriberCount)} subscribers
+              구독자 {formatNumber(video.channel.subscriberCount)}
               <span className="mx-1">&middot;</span>
-              {video.channel.videoCount} videos
+              영상 {video.channel.videoCount}개
             </p>
           </div>
           <button
@@ -81,7 +81,7 @@ export function VideoDetailModal({ video, open, onClose }: VideoDetailModalProps
             rel="noopener noreferrer"
             className="rounded-lg bg-accent-red px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-red/80"
           >
-            Watch on YouTube
+            YouTube에서 보기
           </a>
         </div>
 
@@ -96,33 +96,33 @@ export function VideoDetailModal({ video, open, onClose }: VideoDetailModalProps
 
         {/* Stats Grid */}
         <div className="grid grid-cols-3 gap-3">
-          <StatCard label="Views" value={formatNumber(video.viewCount)} />
-          <StatCard label="Likes" value={formatNumber(video.likeCount)} />
-          <StatCard label="Comments" value={formatNumber(video.commentCount)} />
+          <StatCard label="조회수" value={formatNumber(video.viewCount)} />
+          <StatCard label="좋아요" value={formatNumber(video.likeCount)} />
+          <StatCard label="댓글" value={formatNumber(video.commentCount)} />
         </div>
 
         {/* Outlier Analysis */}
         <div className="rounded-lg bg-[rgba(255,255,255,0.03)] p-4">
           <h4 className="mb-3 text-sm font-semibold text-[rgba(255,255,255,0.6)]">
-            Outlier Analysis
+            아웃라이어 분석
           </h4>
           <div className="space-y-2">
             <AnalysisRow
-              label="Avg Views / Video"
+              label="영상당 평균 조회수"
               value={formatNumber(Math.round(avgViews))}
             />
             <AnalysisRow
-              label="Views / Subscribers"
+              label="조회수 / 구독자"
               value={`${viewSubRatio}%`}
               highlight
             />
             <AnalysisRow
-              label="Outlier Score"
+              label="아웃라이어 점수"
               value={`${Math.round(video.outlierScore)}x`}
               highlight
             />
             <AnalysisRow
-              label="Engagement Rate"
+              label="참여율"
               value={`${video.engagementRate.toFixed(2)}%`}
             />
           </div>

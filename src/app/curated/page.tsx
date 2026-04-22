@@ -138,7 +138,7 @@ export default function CuratedPage() {
                   onClick={() => setDisplayCount((n) => n + ITEMS_PER_PAGE)}
                   className="rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.03)] px-8 py-3 text-sm font-medium text-[rgba(255,255,255,0.6)] transition-colors hover:bg-[rgba(255,255,255,0.06)] hover:text-white"
                 >
-                  Load More
+                  더 보기
                 </button>
               </div>
             )}
