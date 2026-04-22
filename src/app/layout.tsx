@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s | 떡상헌터",
   },
   description:
-    "구독자 대비 폭발한 유튜브 영상을 찾아드립니다. 소규모 채널의 숨은 떡상부터 대형 채널의 히트작까지, 아웃라이어 점수 기반 데이터 분석.",
+    "구독자 대비 폭발한 유튜브 영상을 찾아드립니다. 소규모 채널의 숨은 떡상부터 대형 채널의 히트작까지, 떡상 점수 기반 데이터 분석.",
   alternates: { canonical: "/" },
   keywords: [
     "떡상",

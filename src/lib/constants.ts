@@ -37,7 +37,7 @@ export const CATEGORIES = [
 ] as const;
 
 export const SORT_OPTIONS: { value: SortOption; label: string }[] = [
-  { value: "outlier", label: "아웃라이어 점수" },
+  { value: "outlier", label: "떡상 점수" },
   { value: "views", label: "조회수" },
   { value: "engagement", label: "참여도" },
   { value: "recent", label: "최신순" },

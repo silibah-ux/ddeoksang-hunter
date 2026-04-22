@@ -21,7 +21,7 @@ export default function TermsPage() {
         </header>
 
         <Section title="제1조 (목적)">
-          본 약관은 떡상헌터(이하 &quot;서비스&quot;)가 제공하는 유튜브 아웃라이어 영상 탐색
+          본 약관은 떡상헌터(이하 &quot;서비스&quot;)가 제공하는 유튜브 떡상 영상 탐색
           서비스의 이용과 관련하여 서비스와 이용자의 권리·의무 및 책임사항을 규정함을 목적으로
           합니다.
         </Section>
@@ -43,7 +43,7 @@ export default function TermsPage() {
               제공되는 공개 영상 메타데이터 (조회수, 좋아요, 채널 정보 등)
             </li>
             <li>
-              <strong className="text-white">아웃라이어 점수</strong>: 서비스의 자체 알고리즘으로
+              <strong className="text-white">떡상 점수</strong>: 서비스의 자체 알고리즘으로
               산출한 채널 규모 대비 영상 성과 지표
             </li>
           </ul>
@@ -67,7 +67,7 @@ export default function TermsPage() {
           <ol className="list-decimal space-y-1 pl-5 text-sm">
             <li>서비스는 다음 기능을 제공합니다.
               <ul className="mt-1 list-disc space-y-0.5 pl-5">
-                <li>YouTube 영상 검색 및 아웃라이어 점수 표시</li>
+                <li>YouTube 영상 검색 및 떡상 점수 표시</li>
                 <li>큐레이션 영상 피드 (&quot;오늘의 떡상&quot;)</li>
                 <li>영상 즐겨찾기 (브라우저 저장)</li>
                 <li>다국가/다언어 필터</li>
@@ -128,7 +128,7 @@ export default function TermsPage() {
               의 적용을 받습니다.
             </li>
             <li>
-              아웃라이어 점수, 참여율 등 서비스가 산출한 파생 지표는 참고용이며, 정확성·
+              떡상 점수, 참여율 등 서비스가 산출한 파생 지표는 참고용이며, 정확성·
               완전성을 보증하지 않습니다.
             </li>
           </ol>
@@ -159,7 +159,7 @@ export default function TermsPage() {
             </li>
             <li>
               서비스는 이용자가 서비스를 통해 얻은 정보·자료로부터 발생한 손해에 대해 직접적
-              책임을 지지 않습니다. 아웃라이어 점수 등은 참고 지표일 뿐, 콘텐츠 제작의 성공을
+              책임을 지지 않습니다. 떡상 점수 등은 참고 지표일 뿐, 콘텐츠 제작의 성공을
               보장하지 않습니다.
             </li>
             <li>

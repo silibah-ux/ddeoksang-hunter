@@ -104,7 +104,7 @@ export function VideoDetailModal({ video, open, onClose }: VideoDetailModalProps
         {/* Outlier Analysis */}
         <div className="rounded-lg bg-[rgba(255,255,255,0.03)] p-4">
           <h4 className="mb-3 text-sm font-semibold text-[rgba(255,255,255,0.6)]">
-            아웃라이어 분석
+            떡상 분석
           </h4>
           <div className="space-y-2">
             <AnalysisRow
@@ -117,7 +117,7 @@ export function VideoDetailModal({ video, open, onClose }: VideoDetailModalProps
               highlight
             />
             <AnalysisRow
-              label="아웃라이어 점수"
+              label="떡상 점수"
               value={`${Math.round(video.outlierScore)}x`}
               highlight
             />
