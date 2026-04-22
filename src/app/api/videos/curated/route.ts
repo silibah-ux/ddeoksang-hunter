@@ -7,14 +7,37 @@ export const dynamic = "force-dynamic";
 /**
  * Cron으로 수집된 큐레이션 영상 조회 (YouTube API 소모 없음)
  */
+/** 쿼리 파라미터를 안전하게 숫자로 변환. 기본값 또는 검증 실패 시 null 반환 */
+function parseIntParam(
+  value: string | null,
+  defaultValue: number,
+  min = 0,
+  max = Number.MAX_SAFE_INTEGER
+): number | null {
+  if (value === null) return defaultValue;
+  const n = Number(value);
+  if (!Number.isFinite(n) || n < min || n > max) return null;
+  return Math.floor(n);
+}
+
 export async function GET(request: Request) {
   try {
     const { searchParams: sp } = new URL(request.url);
-    const minScore = Number(sp.get("minScore") || "30");
-    const limit = Math.min(Number(sp.get("limit") || "50"), 200);
-    const offset = Number(sp.get("offset") || "0");
+
+    const minScore = parseIntParam(sp.get("minScore"), 30, 0, 10000);
+    const limit = parseIntParam(sp.get("limit"), 50, 1, 200);
+    const offset = parseIntParam(sp.get("offset"), 0, 0, 10000);
+    const maxAgeDays = parseIntParam(sp.get("maxAgeDays"), 30, 1, 3650);
+
+    // 400: 잘못된 파라미터
+    if (minScore === null || limit === null || offset === null || maxAgeDays === null) {
+      return NextResponse.json(
+        { error: "잘못된 파라미터입니다. minScore/limit/offset/maxAgeDays는 양수여야 합니다." },
+        { status: 400 }
+      );
+    }
+
     const categoryId = sp.get("category") || undefined;
-    const maxAgeDays = Number(sp.get("maxAgeDays") || "30");
 
     const videos = await getCuratedVideos({
       minScore,
