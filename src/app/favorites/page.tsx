@@ -37,26 +37,26 @@ export default function FavoritesPage() {
     }
   };
 
-  if (!hydrated) {
-    return (
-      <MainLayout>
-        <div className="py-20 text-center text-[rgba(255,255,255,0.3)]">Loading...</div>
-      </MainLayout>
-    );
-  }
-
   return (
     <MainLayout>
       <div className="space-y-5">
-        {/* Header */}
+        {/* Header — SSR에서도 렌더링되도록 hydrated 체크 제거 */}
         <div className="text-center">
           <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
             내 사냥 노트 📝
           </h1>
           <p className="mt-1.5 text-sm text-[rgba(255,255,255,0.35)]">
-            저장한 떡상 영상 {count}개
+            {hydrated ? `저장한 떡상 영상 ${count}개` : "로딩 중..."}
           </p>
         </div>
+
+        {!hydrated && (
+          <div className="py-20 text-center text-[rgba(255,255,255,0.3)]">
+            저장된 영상을 불러오는 중입니다...
+          </div>
+        )}
+        {hydrated && (<>
+
 
         {/* Controls */}
         {count > 0 && (
@@ -105,6 +105,7 @@ export default function FavoritesPage() {
             onVideoClick={setSelectedVideo}
           />
         )}
+        </>)}
       </div>
 
       <VideoDetailModal

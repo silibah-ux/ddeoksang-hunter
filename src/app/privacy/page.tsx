@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { MainLayout } from "@/components/layout/main-layout";
 
 export const metadata: Metadata = {
-  title: "개인정보처리방침 | 떡상헌터",
+  title: "개인정보처리방침",
   description: "떡상헌터의 개인정보 수집·이용·보관 정책",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
