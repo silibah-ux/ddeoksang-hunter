@@ -115,8 +115,8 @@ export default function TermsPage() {
                 className="text-accent-red hover:underline"
               >
                 서비스 약관
-              </a>{" "}
-              및{" "}
+              </a>
+              ,{" "}
               <a
                 href="https://developers.google.com/youtube/terms/api-services-terms-of-service"
                 target="_blank"
@@ -125,7 +125,17 @@ export default function TermsPage() {
               >
                 YouTube API Services Terms
               </a>
-              의 적용을 받습니다.
+              , 그리고{" "}
+              <a
+                href="https://policies.google.com/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent-red hover:underline"
+              >
+                Google 개인정보처리방침
+              </a>
+              의 적용을 받습니다. 이용자가 이 서비스를 통해 조회·이용하는 모든 YouTube 콘텐츠
+              및 개인정보는 위 Google/YouTube 정책의 대상이 됩니다.
             </li>
             <li>
               떡상 점수, 참여율 등 서비스가 산출한 파생 지표는 참고용이며, 정확성·

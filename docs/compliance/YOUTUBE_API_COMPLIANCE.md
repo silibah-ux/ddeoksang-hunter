@@ -1,83 +1,181 @@
 # YouTube Data API v3 — Compliance Walkthrough
 
-**Project:** 떡상헌터 (DdeoksangHunter / OutlierScope)
+**Project:** 떡상헌터 (*DdeoksangHunter* / OutlierScope)
 **Public URL:** https://ddeoksang-hunter.vercel.app
 **Repository:** https://github.com/silibah-ux/ddeoksang-hunter
 **Contact:** silibah@gmail.com
-**Last updated:** 2026-04-22
+**Last updated:** 2026-04-23
 
-> This document explains, in English, how the application uses YouTube Data API v3. The user-facing UI is in Korean. Each screenshot includes an English caption describing the feature.
+> This document is a direct response to the YouTube API Services team's compliance-review request. The production user interface is **in Korean** because the service targets Korean content creators; every Korean UI element shown in screenshots is translated to English beneath the image. Sample API requests, responses, UI-field mappings, and the Outlier-Score math are included so the reviewer can evaluate the full chain from API call to rendered result.
+
+## Table of Contents
+
+1. What the App Does
+2. YouTube API Endpoints Used
+3. Sample API Request / Response (redacted)
+4. End-to-End User Flow (screenshots + translations)
+5. API Field → UI Element Mapping
+6. Quota Management & Why We Are Requesting an Increase
+7. Daily Cron Job (automatic collection)
+8. Content & Safety Filtering
+9. Outlier Score Algorithm (with worked example)
+10. Rate Limiting & Abuse Prevention
+11. Data Storage & Privacy
+12. Attribution & ToS / Privacy-Policy Compliance
+13. Reviewer Checklist
+14. Appendix — Key source files
 
 ---
 
-## 1. What the App Does (in one paragraph)
+## 1. What the App Does (one paragraph)
 
-DdeoksangHunter helps Korean content creators discover *outlier videos* — videos whose view counts vastly exceed their channel's average. The app accepts a keyword, calls YouTube Data API v3 to fetch **public** video/channel metadata, computes an "Outlier Score" (view ratio vs. channel average, with engagement/recency/channel-size bonuses), and renders a sortable grid of results. A daily cron job pre-collects 10 fixed keywords into a database for a "Today's Outliers" curated feed. The app stores **no user PII**, has **no authentication**, and accesses **only public** YouTube metadata.
+DdeoksangHunter helps Korean content creators and media teams discover *outlier videos* — videos whose view counts dramatically exceed their channel's normal average. The user enters a keyword; the app calls YouTube Data API v3 to fetch **only public** video and channel metadata, computes an "Outlier Score" (view-ratio vs. channel average, weighted by likes + comments with recency and channel-size adjustments), and renders a sortable grid of results. A small daily cron job pre-collects ten fixed seed keywords into a database so users can browse a curated "Today's Outliers" feed without spending API quota. The app has **no user authentication, no PII collection, no storage of user behavior**, and touches **only public** YouTube metadata.
 
 ---
 
 ## 2. YouTube API Endpoints Used
 
-| Endpoint | Purpose | Parts Requested | Quota Cost | Call Frequency |
+| Endpoint | Purpose | `part` requested | Quota cost | Trigger |
 |---|---|---|---|---|
-| `search.list` | Resolve keyword → list of video IDs | `snippet` | **100** | Per user search (and per cron keyword) |
-| `videos.list` | Fetch statistics / duration for those IDs | `snippet,statistics,contentDetails` | **1** | Batched (50 IDs per call) |
-| `channels.list` | Fetch subscriber/totalViews/videoCount for channel IDs | `snippet,statistics` | **1** | Batched + deduplicated per search |
+| `search.list` | Resolve keyword → list of video IDs | `snippet` | **100** | Per user search + per cron keyword |
+| `videos.list` | Pull statistics / duration for those IDs | `snippet,statistics,contentDetails` | **1** | Once per search, batched up to 50 IDs |
+| `channels.list` | Pull subscribers / totalViews / videoCount | `snippet,statistics` | **1** | Once per search, deduplicated by channel ID |
 
 **Typical quota per user search:** `100 + 1 + 1 = 102 units`.
-**Source files:** `src/lib/youtube/service.ts`, `src/lib/youtube/api.ts`.
+**Source:** `src/lib/youtube/service.ts`, `src/lib/youtube/client.ts`.
 
-All three endpoints return **public** metadata that YouTube itself exposes on youtube.com. We never request private analytics, payment data, viewer identity, or creator dashboards.
+The three endpoints together return only what YouTube itself exposes publicly on youtube.com. We never call analytics, liveStreaming, members, or any endpoint that requires OAuth.
 
 ---
 
-## 3. End-to-End User Flow (with screenshots)
+## 3. Sample API Request / Response (redacted)
 
-### Step 1 — Home screen
+### 3a. `search.list` — resolve keyword
+
+```
+GET https://www.googleapis.com/youtube/v3/search
+  ?part=snippet
+  &type=video
+  &q=K-POP
+  &maxResults=50
+  &regionCode=KR
+  &relevanceLanguage=ko
+  &order=relevance
+  &publishedAfter=2026-03-24T00:00:00.000Z     ← optional, when a date filter is active
+  &key=<YOUTUBE_API_KEY>
+```
+
+Sample response (truncated, field names are YouTube's):
+
+```json
+{
+  "kind": "youtube#searchListResponse",
+  "nextPageToken": "CDIQAA",
+  "items": [
+    {
+      "id": { "kind": "youtube#video", "videoId": "abc123xyz" },
+      "snippet": {
+        "publishedAt": "2026-04-18T09:12:00Z",
+        "channelId": "UCxxxxxx",
+        "title": "K-POP DEMON HUNTERS PLAYLIST OST",
+        "thumbnails": { "high": { "url": "https://i.ytimg.com/..." } },
+        "channelTitle": "..."
+      }
+    }
+  ]
+}
+```
+
+### 3b. `videos.list` — get per-video stats
+
+```
+GET https://www.googleapis.com/youtube/v3/videos
+  ?part=snippet,statistics,contentDetails
+  &id=abc123xyz,def456uvw,...   (up to 50 IDs, comma-separated)
+  &key=<YOUTUBE_API_KEY>
+```
+
+Response fields we use: `id`, `snippet.title`, `snippet.thumbnails.*`, `snippet.publishedAt`, `snippet.channelId`, `snippet.categoryId`, `snippet.tags`, `snippet.description`, `statistics.viewCount`, `statistics.likeCount`, `statistics.commentCount`, `contentDetails.duration`.
+
+### 3c. `channels.list` — channel context
+
+```
+GET https://www.googleapis.com/youtube/v3/channels
+  ?part=snippet,statistics
+  &id=UCxxxxxx,UCyyyyyy,...     (deduplicated channel IDs)
+  &key=<YOUTUBE_API_KEY>
+```
+
+Response fields we use: `id`, `snippet.title`, `snippet.thumbnails.*`, `statistics.subscriberCount`, `statistics.videoCount`, `statistics.viewCount`.
+
+**No field that is not publicly accessible on youtube.com is ever requested or stored.**
+
+---
+
+## 4. End-to-End User Flow (screenshots + English translations)
+
+Every UI element shown below is translated from Korean to English in the table that follows each screenshot.
+
+### Step 1 — Home screen (no API call yet)
 
 ![Home screen](screenshots/01-home-search.png)
 
-The user lands on the home screen and sees:
-- A **search input** (placeholder: *"Enter keyword and press Enter (blank = search all trending outliers)"*)
-- **Category chips** (All / Gaming / Music / Entertainment / Education / Tech / Sports / News / Comedy / How-to / Vlog / Film) — these map to YouTube's standard category IDs (20, 10, 24, 27, 28, 17, 25, 23, 26, 22, 1).
-- **Filters**: Region, Sort (Outlier Score / Views / Engagement / Recent), Date range (7d / 30d / 90d / 1y / All), Duration (Shorts Only / No Shorts / Short / Medium / Long).
-- **Sliders**: Minimum Outlier Score (0x–200x), Minimum Subscribers, Maximum Subscribers.
-- **Trending keyword chips** (popular pre-filled search terms).
+| Korean UI element | English translation |
+|---|---|
+| 떡상헌터 (logo) | *DdeoksangHunter* — "Outlier Hunter" |
+| 탐색 / 큐레이션 / 즐겨찾기 | Discover / Curated / Favorites (nav tabs) |
+| 떡상 영상을 사냥하세요 🎯 | "Hunt outlier videos" (hero headline) |
+| 채널 규모 대비 폭발한 영상을 찾아드립니다 … | "We find videos that exploded relative to the channel's size" |
+| 키워드 입력 후 Enter | "Enter a keyword and press Enter" (search placeholder) |
+| 전체 / 게임 / 음악 / … / 영화 | Category chips: All, Gaming, Music, Entertainment, Education, Tech, Sports, News, Comedy, How-to, Vlog, Film (these map to YouTube category IDs: 20, 10, 24, 27, 28, 17, 25, 23, 26, 22, 1) |
+| 🇰🇷 한국 | Region: South Korea |
+| 떡상 점수 | Sort: Outlier Score |
+| 모든 날짜 | Date range: All |
+| 숏츠 제외 | Duration: Exclude Shorts |
+| 초기화 | Reset filters |
+| 최소 점수 / 최소 구독 / 최대 구독 | Minimum Score / Minimum Subscribers / Maximum Subscribers (sliders) |
+| 점수 계산 방식 | "How the score is calculated" (expandable panel — see Step 2) |
 
-No API call is made until the user submits a search. The home screen is purely static.
+**No YouTube API calls happen on this screen** — it is a pure client-side form.
 
 ---
 
-### Step 2 — Outlier Score formula (transparency panel)
+### Step 2 — Outlier Score transparency panel
 
 ![Score formula explanation](screenshots/02-score-formula-panel.png)
 
-Clicking **"점수 계산 방식"** (*"How the Score is Calculated"*) expands a panel explaining:
+The user can click **"점수 계산 방식"** (How the score is calculated) to see exactly how the algorithm works. Full translation:
 
-- **Outlier Score** = channel-average-multiple of views, weighted by likes + comments (comments count 2× vs likes). Badges: `MEGA 100x+`, `HIGH 50x+`, `GOOD 25x+`, `AVG <25x`.
-- **Engagement Rate** = `(likes + comments × 2) / views`. Grades: S ≥15%, A+ ≥10%, A ≥5%, B ≥2%, C <2%.
-- **Auto-exclusions**: channels with <100 subscribers, videos with <500 views, engagement rate <0.3% (suspected ads).
+| Korean text | English translation |
+|---|---|
+| 떡상 점수 | **Outlier Score** |
+| 채널 평균 조회수 대비 해당 영상의 성과 배수. 좋아요와 댓글이 높을수록 보정 점수가 올라감. 댓글은 좋아요보다 2배 가중치. | "The multiple by which this video's view count exceeds the channel's average. Likes and comments act as multipliers — comments weighted 2× vs. likes." |
+| MEGA 100x+ / HIGH 50x+ / GOOD 25x+ / AVG <25x | Score badges (megahit / high / good / average) |
+| 참여율 | **Engagement Rate** |
+| 시청자 반응도. (좋아요 + 댓글×2) / 조회수. 광고 영상은 조회수 대비 참여율이 0.3% 미만으로 자동 제외됨. | "Viewer-engagement rate = (likes + comments×2) / views. Suspected ad/promoted videos are auto-excluded when engagement falls below 0.3%." |
+| S 15%+ / A+ 10%+ / A 5%+ / B 2%+ / C <2% | Engagement grades |
+| 자동 제외: 구독자 100명 미만 · 조회수 500 미만 · 참여율 0.3% 미만 (광고 의심) | "Auto-excluded: channels < 100 subscribers · videos < 500 views · engagement rate < 0.3% (suspected ads)" |
 
-This is a transparent, deterministic algorithm running purely on public metrics.
+The formula is fully deterministic and runs on public metrics only (see §9 for the math).
 
 ---
 
-### Step 3 — Search results
+### Step 3 — Search results (real YouTube API call)
 
 ![Search results for "K-POP"](screenshots/03-search-results-kpop.png)
 
-When the user enters a keyword (here, *"K-POP"*) and submits:
+User entered *"K-POP"* and pressed Enter. This triggered the three API calls described in §3 (real production YouTube API — the thumbnails shown are the actual videos returned). Card elements:
 
-1. Frontend sends `GET /api/videos/search?q=K-POP&region=KR&sort=outlier&page=1`.
-2. Backend (`src/app/api/videos/search/route.ts`) validates params and delegates to `src/lib/youtube/service.ts`.
-3. `service.ts` makes three YouTube API calls:
-   - `search.list` with `type=video`, `q=K-POP`, `regionCode=KR`, `relevanceLanguage=ko`, `order=relevance`, `maxResults=50`
-   - `videos.list` with the 50 IDs, `part=snippet,statistics,contentDetails`
-   - `channels.list` with the unique channel IDs, `part=snippet,statistics`
-4. Outlier Score and Engagement Rate are computed **client-side in our Node server** — no YouTube API call for scoring.
-5. Result is cached in Redis for 1 hour (keyed by query+filters).
+| Korean UI | English translation |
+|---|---|
+| 떡상 22개 포착 | "22 outliers detected" (count) |
+| (50개 중 필터링) | "(filtered from 50)" |
+| MEGA / HIGH / GOOD / AVG | Outlier badge |
+| 구독자 N | Subscriber count |
+| 숏츠 | "Shorts" badge (appears on videos < 60s) |
+| 롱폼 | "Long-form" badge (appears on videos ≥ 20min) |
 
-Each card shows: thumbnail, title, channel, subscriber count, views, likes, comments, Outlier badge, Engagement grade, relative age. Cards are clickable.
+Thumbnails, titles, view/like/comment counts, channel names, publish dates, and tags shown on the cards are **all direct values from the YouTube API response** (see §5 for the field-by-field mapping).
 
 ---
 
@@ -85,173 +183,248 @@ Each card shows: thumbnail, title, channel, subscriber count, views, likes, comm
 
 ![Video detail modal](screenshots/04-video-detail-modal.png)
 
-Clicking a card opens a modal with:
-- Full thumbnail, channel info (subscribers, total video count)
-- **"YouTube에서 보기" (Watch on YouTube)** button → `https://www.youtube.com/watch?v={videoId}` (the canonical YouTube page, opens in new tab)
-- Stats: Views, Likes, Comments
-- **떡상 분석 (Outlier Analysis)** section:
-  - Average Views / Video (channel baseline)
-  - Views / Subscribers ratio
-  - Outlier Score (with badge)
-  - Engagement Rate (with grade)
-- Progress bar visualizing the score (0x → 25x → 50x → 100x+)
-- Tag pills (original YouTube tags from `snippet.tags`)
+Clicking a card opens a detail view. Translation:
 
-**No additional API calls are made when opening the modal** — all data is already in the search result payload.
+| Korean UI | English translation |
+|---|---|
+| YouTube에서 보기 | **"Watch on YouTube"** — direct link to `https://www.youtube.com/watch?v={videoId}`, opens in new tab |
+| 조회수 / 좋아요 / 댓글 | Views / Likes / Comments (stat tiles) |
+| 떡상 분석 | **"Outlier Analysis"** |
+| 영상당 평균 조회수 | "Average views per video" (channel baseline) |
+| 조회수 / 구독자 | "Views / Subscribers" ratio |
+| 떡상 점수 | Outlier Score (with badge) |
+| 참여율 | Engagement Rate (with grade) |
+| 0x / 25x / 50x / 100x+ | Progress-bar tick labels |
 
----
-
-### Step 5 — Curated feed ("Today's Outliers")
-
-![Curated feed](screenshots/05-curated-feed.png)
-
-A separate page `/curated` reads pre-collected videos from our PostgreSQL database. **This page makes zero YouTube API calls** — it only queries our own DB. The data is populated by a daily cron job (see Section 5).
-
-The user can sort by Outlier Score / Views / Engagement / Recent, and set a minimum score threshold (30+ / 50+ (HIGH) / 100+ (MEGA)).
+**No additional YouTube API calls are made when opening the modal** — the data is already in the search-result payload. Clicking "Watch on YouTube" sends the user to the canonical YouTube page — we never attempt to host or embed the video on our domain.
 
 ---
 
-## 4. Quota Management
+### Step 5 — Curated feed (`/curated`, zero API cost to the user)
 
-**Source:** `src/lib/redis.ts` (`trackQuotaUsage`, `getRemainingQuota`)
+![Curated feed](screenshots/05-curated-feed.png) *(production screenshot with real cron-collected YouTube thumbnails)*
 
-- **Daily cap assumption:** 10,000 units (default YouTube API quota).
-- **Cron budget:** ≤ 1,020 units/day (10% safety margin).
-- **User search budget:** ~8,980 units/day remaining = ~88 searches/day at current allocation.
-- **Tracking:** every YouTube API call increments a counter in Upstash Redis with key `quota:YYYY-MM-DD` (TTL 25h). This is observational, not enforced.
-- **Key rotation:** if the primary API key returns HTTP 403 (quota exceeded), the backend automatically retries with `YOUTUBE_API_KEY_BACKUP`.
-- **Caching (Redis, 1h TTL):** first-page user search results are cached keyed by `search:v2:{q}:{category}:{period}:{region}`. Pagination pages bypass cache (pageToken is ephemeral).
+Translation of this page:
 
-### Why we are requesting a quota increase
+| Korean UI | English translation |
+|---|---|
+| 오늘의 떡상 🔥 | **"Today's Outliers"** (page heading) |
+| 매일 자동 수집되는 고품질 떡상 영상 모음 | "Automatically collected daily — a curated outlier feed" |
+| 떡상 점수 (sort dropdown) | Sort by: Outlier Score |
+| 점수 30+ | Filter: Score ≥ 30 |
+| N개 수집됨 | "N collected" |
 
-With traffic growth, the default 10,000 units/day translates to roughly **~80 user searches per day** before the cron budget is exhausted — far below expected demand. A quota increase would let us serve more users without aggressive rate limiting or degrading UX via forced caching.
-
----
-
-## 5. Daily Cron Job — `/api/cron/collect`
-
-**Source:** `src/lib/cron/collector.ts`, `src/app/api/cron/collect/route.ts`
-**Schedule:** `0 18 * * *` UTC (03:00 KST), via Vercel Cron (`vercel.json`).
-**Auth:** Bearer token check against `CRON_SECRET` (prevents unauthorized invocation).
-
-**Execution (~1,020 quota units total):**
-1. Iterates through 10 fixed Korean-language seed keywords: 먹방 (mukbang), 코딩 (coding), 여행 (travel), K-POP, 게임 (gaming), 뷰티 (beauty), 운동 (exercise), 브이로그 (vlog), 주식 (stocks), 요리 (cooking).
-2. For each keyword: `search.list` + `videos.list` + `channels.list` = 102 units.
-3. Filters out: suspected ads (engagement <0.3%), channels <100 subs, videos <500 views, channels <3 videos (noise).
-4. Upserts surviving videos (Outlier Score ≥20) into Postgres.
-5. Auto-cleans videos not refreshed in >90 days (see `/api/cron/cleanup`).
+**This page queries our own PostgreSQL database — it makes zero YouTube API calls.** It is populated by the daily cron job described in §7.
 
 ---
 
-## 6. Content & Safety Filtering
+## 5. API Field → UI Element Mapping
 
-**Source:** `src/lib/scoring.ts` → `isSuspectedAd()`
+This table shows exactly which YouTube response fields drive which UI elements. There is no transformation other than formatting (e.g. 1000 → "1K") and our score computation.
+
+| UI element | YouTube API field |
+|---|---|
+| Video title | `videos.list → items[].snippet.title` |
+| Thumbnail | `videos.list → items[].snippet.thumbnails.maxres.url` (fallback: `high.url`) |
+| Publish date | `videos.list → items[].snippet.publishedAt` |
+| Views | `videos.list → items[].statistics.viewCount` |
+| Likes | `videos.list → items[].statistics.likeCount` |
+| Comments | `videos.list → items[].statistics.commentCount` |
+| Duration (displayed as mm:ss) | `videos.list → items[].contentDetails.duration` (parsed from ISO 8601) |
+| Tags | `videos.list → items[].snippet.tags` |
+| Description | `videos.list → items[].snippet.description` |
+| Category | `videos.list → items[].snippet.categoryId` |
+| Channel title | `channels.list → items[].snippet.title` |
+| Channel thumbnail | `channels.list → items[].snippet.thumbnails.default.url` |
+| Subscriber count | `channels.list → items[].statistics.subscriberCount` |
+| Total channel views | `channels.list → items[].statistics.viewCount` |
+| Total channel video count | `channels.list → items[].statistics.videoCount` |
+| "Watch on YouTube" link | `https://www.youtube.com/watch?v={id}` (id from `videos.list`) |
+| Outlier Score | Derived (see §9) from views + channel totalViews + videoCount + likes + comments + subscriberCount + publishedAt |
+| Engagement Rate | Derived: `(likes + comments×2) / views` |
+| Outlier badge & engagement grade | Derived from Score / Rate thresholds |
+
+---
+
+## 6. Quota Management & Why We Are Requesting an Increase
+
+Source: `src/lib/redis.ts` — `trackQuotaUsage()`, `getRemainingQuota()`.
+
+- **Assumed daily cap:** 10,000 units (default YouTube API quota).
+- **Cron budget:** ≤ 1,020 units/day (10 keywords × 102 units) = ~10% of cap.
+- **User-search budget:** remaining ~8,980 units/day → **~88 searches per day** before we hit the wall. Each user typically runs 2–3 searches, so today we can serve only ~30 unique users per day.
+- **Tracking:** every call to the `client.ts` wrapper increments a counter in Upstash Redis keyed `quota:YYYY-MM-DD` (TTL 25h). This is observational — we do not hard-block users when the counter is high; we fall back to the backup API key first, then surface a friendly "quota exceeded" message.
+- **Key rotation:** if the primary `YOUTUBE_API_KEY` returns HTTP 403, the client transparently retries once with `YOUTUBE_API_KEY_BACKUP` (same project — this is strictly a second key for the *same* Google Cloud project).
+- **Caching (Redis, 1h TTL):** the first page of a user search is cached by `search:v2:{q}:{category}:{period}:{region}`. Pagination pages bypass cache because `pageToken` is server-side and ephemeral. Curated data is read from Postgres, not YouTube.
+
+**Why we need more quota:** Organic traffic is growing (Korean-creator communities are sharing the app), and the default quota caps usable searches at ~88/day. With a higher quota we can serve more users without degrading UX via over-aggressive caching or locking features behind artificial limits.
+
+---
+
+## 7. Daily Cron Job — `/api/cron/collect`
+
+Sources: `src/lib/cron/collector.ts`, `src/app/api/cron/collect/route.ts`, `vercel.json`.
+**Schedule:** `0 18 * * *` UTC (= 03:00 Korea Standard Time), via Vercel Cron.
+**Auth:** Bearer check against `CRON_SECRET` — only Vercel's signed invocation (and our manual test using the same secret) can trigger it.
+
+**Execution (budgeted to ~1,020 quota units):**
+
+1. Iterate 10 fixed Korean seed keywords: 먹방 (mukbang), 코딩 (coding), 여행 (travel), K-POP, 게임 (gaming), 뷰티 (beauty), 운동 (exercise), 브이로그 (vlog), 주식 (stocks), 요리 (cooking).
+2. For each keyword, in Korea region with a 30-day freshness window: `search.list` (100) + `videos.list` (1) + `channels.list` (1) = 102 units.
+3. Filter out: suspected ads (`isSuspectedAd`), channels < 100 subscribers, channels < 3 published videos, videos < 500 views.
+4. Upsert surviving videos (Outlier Score ≥ 20) into Postgres. `upsert` ensures no duplicate rows.
+5. Daily cleanup cron (`/api/cron/cleanup`) removes videos not refreshed in > 90 days.
+
+**Vercel serverless timeout:** 60 s (Hobby plan limit) — the job fits well inside this ceiling.
+
+---
+
+## 8. Content & Safety Filtering
+
+Source: `src/lib/scoring.ts` — `isSuspectedAd()`.
 
 ```
 isSuspectedAd(views, likes, comments) =
-    views ≥ 1000 AND
-    ((likes + comments × 2) / views) × 100 < 0.3
+    views >= 1000  AND
+    ((likes + comments × 2) / views) × 100  <  0.3
 ```
 
-Videos matching this pattern (high views, near-zero organic engagement) are flagged as likely promoted/ad content and excluded from both live search results and cron-collected data. This keeps the curated feed focused on organic viral content.
+Videos matching this pattern (high views + near-zero organic engagement) are flagged as likely promoted/ad content and excluded from both live search results and the curated feed. This keeps the feed focused on organic viral content.
 
-Additional baseline filters (both live and cron):
-- Subscriber count < 100 → excluded (noise / empty channels)
-- View count < 500 → excluded
+Additional baseline filters applied at both live and cron paths:
+
+- Subscriber count < 100 → excluded (empty / spam-like channels).
+- View count < 500 → excluded.
+
+We do **not** store or display anything beyond standard public metadata; there is no user-generated-content layer to moderate.
 
 ---
 
-## 7. Outlier Score Algorithm
+## 9. Outlier Score Algorithm (worked example)
 
-**Source:** `src/lib/scoring.ts` → `calculateOutlierScore()`
+Source: `src/lib/scoring.ts` — `calculateOutlierScore()`.
 
 ```
-avgViewsPerVideo    = channelTotalViews / channelVideoCount
-outlierRatio        = views / avgViewsPerVideo
+avgViewsPerVideo      = channelTotalViews / channelVideoCount
+outlierRatio          = videoViewCount / avgViewsPerVideo
 
-likeRate            = likes / views
-commentRate         = comments / views
-engagementMultiplier = ln(1 + likeRate × 15) + ln(1 + commentRate × 30)
-                     (log scale suppresses extremes; typical range 0–1.5)
+likeRate              = likes / views
+commentRate           = comments / views
+engagementMultiplier  = ln(1 + likeRate × 15) + ln(1 + commentRate × 30)
+                        (log-scale suppresses extremes; typical range 0–1.5)
 
 recencyBonus:
-    daysOld ≤ 7    → 1.30
-    daysOld ≤ 30   → 1.15
-    daysOld ≤ 90   → 1.05
-    daysOld > 365  → 0.85
-    else           → 1.00
+    daysOld ≤ 7     → 1.30
+    daysOld ≤ 30    → 1.15
+    daysOld ≤ 90    → 1.05
+    daysOld > 365   → 0.85
+    otherwise       → 1.00
 
 channelBonus (small-channel discovery boost):
-    subs < 1,000     → 1.30
-    subs < 10,000    → 1.15
-    subs < 100,000   → 1.05
-    subs ≥ 100,000   → 1.00
+    subs < 1,000      → 1.30
+    subs < 10,000     → 1.15
+    subs < 100,000    → 1.05
+    subs ≥ 100,000    → 1.00
 
-rawScore  = outlierRatio × (1 + engagementMultiplier) × recencyBonus × channelBonus
+rawScore   = outlierRatio × (1 + engagementMultiplier) × recencyBonus × channelBonus
 finalScore = round(rawScore × 10) / 10
 ```
 
-**Example:** a 3-day-old video with 500k views on a 10k-subscriber channel whose average video gets 10k views:
-- outlierRatio = 500,000 / 10,000 = 50
-- engagement (10% likes, 1% comments) → ~ln(2.5) + ln(1.3) ≈ 1.17
-- recencyBonus = 1.30
-- channelBonus = 1.05
-- Score ≈ 50 × 2.17 × 1.30 × 1.05 ≈ **148.1** → "MEGA" badge
+**Worked example** (using round numbers):
+- A 3-day-old video on a 10,000-subscriber channel whose average video gets 10,000 views has just hit 500,000 views.
+- `outlierRatio = 500,000 / 10,000 = 50`
+- Engagement: 10% likes, 1% comments → `ln(1 + 1.5) + ln(1 + 0.3) ≈ 0.92 + 0.26 = 1.18`
+- `recencyBonus = 1.30` (3 days old)
+- `channelBonus = 1.05` (10K subs)
+- `rawScore = 50 × 2.18 × 1.30 × 1.05 ≈ 148.8`
+- Badge: **MEGA** (≥ 100).
+
+**Badge thresholds:** MEGA ≥ 100 · HIGH 50–99 · GOOD 25–49 · AVG < 25.
 
 ---
 
-## 8. Data Storage & Privacy
+## 10. Rate Limiting & Abuse Prevention
 
-**Stored in PostgreSQL (Supabase):**
-
-| Table | Fields | Retention |
-|---|---|---|
-| `Channel` | YouTube channel ID, title, thumbnail URL, subscriberCount, videoCount, totalViews, lastFetchedAt | Orphaned rows auto-cleaned |
-| `Video` | YouTube video ID, title, thumbnail URL, channelId, publishedAt, viewCount, likeCount, commentCount, duration, categoryId, tags, outlierScore, outlierBadge, engagementGrade, engagementRate | Auto-deleted after 90 days without refresh |
-
-**Ephemeral (Redis only):**
-- Daily quota counters (TTL 25h)
-- Search result cache (TTL 1h)
-
-**Not stored at all:** any user information. The app has **no user accounts, no login, no cookies carrying identity**. Favorites are stored client-side in `localStorage` only — never sent to our backend.
-
----
-
-## 9. Attribution & Compliance
-
-- **Footer on every page:** *"© 2026 DdeoksangHunter · Not an official YouTube partner · All videos are owned by YouTube"*
-- **Every "Watch" link** points back to the canonical YouTube URL (`https://www.youtube.com/watch?v={videoId}`)
-- **Terms of Service page** (`/terms`) explicitly acknowledges: YouTube API Services Terms, the public-metadata nature of displayed data, and YouTube's ownership of the underlying content.
-- **Privacy page** (`/privacy`) clarifies we collect no personal data.
-- **robots.txt / sitemap.xml** properly configured; SEO keywords include YouTube but never imply official endorsement.
-
----
-
-## 10. Reviewer Checklist
-
-| Requirement | Where to verify |
+| Layer | Control |
 |---|---|
-| API usage is public metadata only | §2, §3 Step 3 |
-| No PII collected | §8 |
-| Quota tracked & budgeted | §4 |
-| Scheduled jobs have quota ceilings | §5 |
-| Algorithms are transparent/deterministic | §2 (Step 2) + §7 |
-| Ad/promotional content excluded | §6 |
-| Clear YouTube attribution | §9 |
-| Traffic back to YouTube | §3 Step 4 ("Watch on YouTube") |
+| Input validation | Every request parameter (region, period, category, minScore, limit, offset) is validated server-side against an allow-list or numeric bounds. Invalid input → HTTP 400 with a safe error message. |
+| Cron auth | `/api/cron/collect` refuses any request whose `Authorization: Bearer <...>` does not match `CRON_SECRET`. |
+| Backend cache | First-page searches are cached 1h in Redis, so repeated identical queries cost 0 quota. |
+| Key rotation | Backup YouTube API key kicks in on HTTP 403, preventing a single user from draining the primary key. |
+| Platform | Vercel's edge network provides DDoS mitigation and IP-based anomaly detection for all incoming traffic. |
+| HTTPS | All traffic is HTTPS-only with standard security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) — verified in production response headers. |
+| No auth surface | The app has no login, so there is no credential-stuffing or session-hijacking attack surface. |
+
+We do not currently throttle per-IP at the application layer; the combination of 1h Redis cache + quota-observing key rotation has been sufficient so far. If the reviewer expects explicit per-IP throttling as a precondition, we can add Upstash Ratelimit in front of `/api/videos/search` within a single deploy.
 
 ---
 
-## Appendix A — Key source files
+## 11. Data Storage & Privacy
+
+**Stored in PostgreSQL (Supabase), via Prisma:**
+
+| Table | Fields | Retention | User-specific? |
+|---|---|---|---|
+| `Channel` | YouTube channel ID, title, thumbnail URL, subscriberCount, videoCount, totalViews, lastFetchedAt | Orphaned rows auto-cleaned after their videos age out | No |
+| `Video` | YouTube video ID, title, thumbnail URL, channelId, publishedAt, viewCount, likeCount, commentCount, duration, categoryId, tags, description, outlierScore, outlierBadge, engagementGrade, engagementRate, lastFetchedAt | Auto-deleted after 90 days without refresh | No |
+
+**Ephemeral (Redis only):** daily quota counter (TTL 25h), search result cache (TTL 1h).
+
+**Not stored anywhere:** user accounts, emails, logins, device fingerprints, favorites (favorites live in the user's browser `localStorage` only and are never transmitted to our backend).
+
+**No Children's data:** per our Privacy Policy, the service is not targeted at users under 14 and does not knowingly collect their data.
+
+---
+
+## 12. Attribution & ToS / Privacy-Policy Compliance
+
+Required by the YouTube API Services Terms of Service:
+
+| Obligation | Where it is satisfied |
+|---|---|
+| Link to **YouTube Terms of Service** | `/terms` page (https://ddeoksang-hunter.vercel.app/terms), §6 "YouTube data-related provisions" |
+| Link to **YouTube API Services Terms** | Same section of `/terms` |
+| Link to **Google Privacy Policy** | Same section of `/terms` (added 2026-04-23 in response to review) |
+| Clear attribution that content belongs to YouTube / creators | Footer on every page: *"© 2026 DdeoksangHunter · Not an official YouTube partner · All videos are owned by YouTube"* |
+| Always send viewers back to canonical YouTube URLs | "Watch on YouTube" button in the detail modal opens `https://www.youtube.com/watch?v={id}` (no embedded player, no scraping of full video payload) |
+| Do not imply endorsement | Metadata/title never implies we are YouTube or a YouTube partner. "BETA" badge signals unofficial status. |
+
+---
+
+## 13. Reviewer Checklist
+
+| Concern | Section / evidence |
+|---|---|
+| API usage is public metadata only | §2, §3, §5 |
+| No PII collected or stored | §11 + `/privacy` page |
+| Quota tracked & budgeted | §6 |
+| Scheduled jobs have quota ceilings | §7 |
+| Scoring algorithm is transparent & deterministic | §2 step 2 + §9 |
+| Ad / promoted content excluded | §8 |
+| Rate limiting / abuse prevention | §10 |
+| Attribution back to YouTube | §12 |
+| Traffic routed back to YouTube canonical URL | §4 step 4 |
+| Privacy-policy / ToS links present | §12 + `/terms` page |
+
+---
+
+## 14. Appendix — Key source files
 
 ```
-src/lib/youtube/service.ts      // YouTube API orchestration (search → videos → channels)
-src/lib/youtube/api.ts          // thin fetch wrapper with key rotation
-src/lib/scoring.ts              // Outlier Score + Engagement Rate + isSuspectedAd
-src/lib/redis.ts                // Quota tracking + cache
-src/lib/cron/collector.ts       // Daily keyword collection
-src/app/api/videos/search/route.ts   // Live search endpoint
-src/app/api/videos/curated/route.ts  // DB-only curated feed endpoint
-src/app/api/cron/collect/route.ts    // Cron invocation target
-prisma/schema.prisma            // Channel + Video tables (no user tables)
+src/lib/youtube/service.ts          // YouTube API orchestration (search → videos → channels)
+src/lib/youtube/client.ts           // fetch wrapper + key rotation on HTTP 403
+src/lib/youtube/types.ts            // response type definitions (snippet / statistics / contentDetails)
+src/lib/scoring.ts                  // Outlier Score, Engagement Rate, isSuspectedAd
+src/lib/redis.ts                    // quota counter + search cache
+src/lib/cron/collector.ts           // daily keyword collection
+src/app/api/videos/search/route.ts  // live search endpoint (consumer of service.ts)
+src/app/api/videos/curated/route.ts // curated endpoint (DB-only, no YouTube API)
+src/app/api/cron/collect/route.ts   // Vercel Cron target
+src/app/terms/page.tsx              // user-facing Terms page (ToS / Privacy links)
+src/app/privacy/page.tsx            // user-facing Privacy Policy
+prisma/schema.prisma                // Channel + Video tables (no user tables)
 ```
+
+---
+
+**If the reviewer would prefer a live screen-cast instead of this document + screenshots**, we can record one against the production URL (https://ddeoksang-hunter.vercel.app) on request. The document above reflects the same flow the screen-cast would show.
