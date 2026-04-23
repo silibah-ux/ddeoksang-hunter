@@ -231,9 +231,8 @@ This table shows exactly which YouTube response fields drive which UI elements. 
 | Likes | `videos.list → items[].statistics.likeCount` |
 | Comments | `videos.list → items[].statistics.commentCount` |
 | Duration (displayed as mm:ss) | `videos.list → items[].contentDetails.duration` (parsed from ISO 8601) |
-| Tags | `videos.list → items[].snippet.tags` |
-| Description | `videos.list → items[].snippet.description` |
-| Category | `videos.list → items[].snippet.categoryId` |
+| Tags (displayed as `#tag` pills in detail modal) | `videos.list → items[].snippet.tags` |
+| Category (used only for server-side filtering, not displayed) | `videos.list → items[].snippet.categoryId` |
 | Channel title | `channels.list → items[].snippet.title` |
 | Channel thumbnail | `channels.list → items[].snippet.thumbnails.default.url` |
 | Subscriber count | `channels.list → items[].statistics.subscriberCount` |
@@ -252,12 +251,12 @@ Source: `src/lib/redis.ts` — `trackQuotaUsage()`, `getRemainingQuota()`.
 
 - **Assumed daily cap:** 10,000 units (default YouTube API quota).
 - **Cron budget:** ≤ 1,020 units/day (10 keywords × 102 units) = ~10% of cap.
-- **User-search budget:** remaining ~8,980 units/day → **~88 searches per day** before we hit the wall. Each user typically runs 2–3 searches, so today we can serve only ~30 unique users per day.
-- **Tracking:** every call to the `client.ts` wrapper increments a counter in Upstash Redis keyed `quota:YYYY-MM-DD` (TTL 25h). This is observational — we do not hard-block users when the counter is high; we fall back to the backup API key first, then surface a friendly "quota exceeded" message.
-- **Key rotation:** if the primary `YOUTUBE_API_KEY` returns HTTP 403, the client transparently retries once with `YOUTUBE_API_KEY_BACKUP` (same project — this is strictly a second key for the *same* Google Cloud project).
-- **Caching (Redis, 1h TTL):** the first page of a user search is cached by `search:v2:{q}:{category}:{period}:{region}`. Pagination pages bypass cache because `pageToken` is server-side and ephemeral. Curated data is read from Postgres, not YouTube.
+- **User-search budget:** remaining ~8,980 units/day → **~88 searches per day** before quota is exhausted.
+- **Tracking:** every call to the `client.ts` wrapper increments a counter in Upstash Redis keyed `quota:YYYY-MM-DD` (TTL 25h). This is observational — we do not hard-block users based on the counter; when the actual API returns HTTP 403, we surface a friendly "quota exceeded" message to the user.
+- **Backup key env var:** `src/lib/youtube/client.ts` has an optional one-retry path to `YOUTUBE_API_KEY_BACKUP` when the primary returns 403. This was added as a safety net during development; **we are happy to disable it if the reviewer prefers a single-key setup for evaluation.**
+- **Caching (Redis, 1h TTL):** the first page of a user search is cached by `search:v2:{q}:{category}:{period}:{region}`. Pagination pages bypass cache because `pageToken` is server-side and ephemeral. The curated `/curated` page reads from Postgres and costs zero YouTube quota.
 
-**Why we need more quota:** Organic traffic is growing (Korean-creator communities are sharing the app), and the default quota caps usable searches at ~88/day. With a higher quota we can serve more users without degrading UX via over-aggressive caching or locking features behind artificial limits.
+**Why we are requesting more quota:** traffic from Korean content-creator communities is growing, and the default 10k/day quota caps usable user-searches at ~88. A higher quota lets us serve more users without over-aggressive caching (which reduces freshness) or rate-limiting real users. We do not plan to expand the cron budget meaningfully — the increase is overwhelmingly for live user searches.
 
 ---
 
@@ -273,7 +272,7 @@ Sources: `src/lib/cron/collector.ts`, `src/app/api/cron/collect/route.ts`, `verc
 2. For each keyword, in Korea region with a 30-day freshness window: `search.list` (100) + `videos.list` (1) + `channels.list` (1) = 102 units.
 3. Filter out: suspected ads (`isSuspectedAd`), channels < 100 subscribers, channels < 3 published videos, videos < 500 views.
 4. Upsert surviving videos (Outlier Score ≥ 20) into Postgres. `upsert` ensures no duplicate rows.
-5. Daily cleanup cron (`/api/cron/cleanup`) removes videos not refreshed in > 90 days.
+5. After collection, `cleanupOldData()` runs inline and deletes videos not refreshed in the last 90 days (plus orphaned channels). A manual endpoint `/api/cron/cleanup` is also available for ad-hoc cleanups but is not on a schedule.
 
 **Vercel serverless timeout:** 60 s (Hobby plan limit) — the job fits well inside this ceiling.
 
@@ -350,12 +349,11 @@ finalScore = round(rawScore × 10) / 10
 | Input validation | Every request parameter (region, period, category, minScore, limit, offset) is validated server-side against an allow-list or numeric bounds. Invalid input → HTTP 400 with a safe error message. |
 | Cron auth | `/api/cron/collect` refuses any request whose `Authorization: Bearer <...>` does not match `CRON_SECRET`. |
 | Backend cache | First-page searches are cached 1h in Redis, so repeated identical queries cost 0 quota. |
-| Key rotation | Backup YouTube API key kicks in on HTTP 403, preventing a single user from draining the primary key. |
 | Platform | Vercel's edge network provides DDoS mitigation and IP-based anomaly detection for all incoming traffic. |
 | HTTPS | All traffic is HTTPS-only with standard security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) — verified in production response headers. |
 | No auth surface | The app has no login, so there is no credential-stuffing or session-hijacking attack surface. |
 
-We do not currently throttle per-IP at the application layer; the combination of 1h Redis cache + quota-observing key rotation has been sufficient so far. If the reviewer expects explicit per-IP throttling as a precondition, we can add Upstash Ratelimit in front of `/api/videos/search` within a single deploy.
+We do not currently throttle per-IP at the application layer; the combination of 1 h Redis cache and Vercel edge protection has been sufficient so far. If the reviewer expects explicit per-IP throttling as a precondition, we can add Upstash Ratelimit in front of `/api/videos/search` within a single deploy.
 
 ---
 
@@ -382,9 +380,9 @@ Required by the YouTube API Services Terms of Service:
 
 | Obligation | Where it is satisfied |
 |---|---|
-| Link to **YouTube Terms of Service** | `/terms` page (https://ddeoksang-hunter.vercel.app/terms), §6 "YouTube data-related provisions" |
-| Link to **YouTube API Services Terms** | Same section of `/terms` |
-| Link to **Google Privacy Policy** | Same section of `/terms` (added 2026-04-23 in response to review) |
+| Link to **YouTube Terms of Service** | `/terms` page (https://ddeoksang-hunter.vercel.app/terms), Article 6 "YouTube 데이터에 관한 사항" ("YouTube data provisions") |
+| Link to **YouTube API Services Terms** | Same paragraph, adjacent link |
+| Link to **Google Privacy Policy** | Same paragraph, adjacent link (added 2026-04-23 in response to this review) |
 | Clear attribution that content belongs to YouTube / creators | Footer on every page: *"© 2026 DdeoksangHunter · Not an official YouTube partner · All videos are owned by YouTube"* |
 | Always send viewers back to canonical YouTube URLs | "Watch on YouTube" button in the detail modal opens `https://www.youtube.com/watch?v={id}` (no embedded player, no scraping of full video payload) |
 | Do not imply endorsement | Metadata/title never implies we are YouTube or a YouTube partner. "BETA" badge signals unofficial status. |
