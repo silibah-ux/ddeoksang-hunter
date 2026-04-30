@@ -1,0 +1,1706 @@
+{
+  "kind": "youtube#searchListResponse",
+  "etag": "VU_AdvzQaxAS4unxnTiX3q-etjM",
+  "nextPageToken": "CDIQAA",
+  "regionCode": "KR",
+  "pageInfo": {
+    "totalResults": 1000000,
+    "resultsPerPage": 50
+  },
+  "items": [
+    {
+      "kind": "youtube#searchResult",
+      "etag": "iCeRd_ijJZPLog7BTeNdivCmno8",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "lwcVqWeYG7c"
+      },
+      "snippet": {
+        "publishedAt": "2026-04-30T03:00:49Z",
+        "channelId": "UCMA3vZg15MuDE0H72VdicHA",
+        "title": "💿 K-POP 여자 아이돌 노래 모음 | 신나게, 최신곡 포함 | 케이팝 playlist",
+        "description": "인스타그램 : https://www.instagram.com/jin__see ♥ 좋아요와 구독, 댓글 사랑합니다♥ • 타임라인은 고정 댓글에 있습니다.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/lwcVqWeYG7c/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/lwcVqWeYG7c/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/lwcVqWeYG7c/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "JINSEE",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-04-30T03:00:49Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "fM9U5hcsLjh9z6hQFaxC1nkQCss",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "uf9TNPYiwk4"
+      },
+      "snippet": {
+        "publishedAt": "2026-03-08T03:01:14Z",
+        "channelId": "UCrMYC52XATjygreQexj3DVw",
+        "title": "[KPOP playlist] 폼 바짝 오른 감다살 케이팝 노동요",
+        "description": "케이팝 #플레이리스트 #노동요 #남돌 #여돌 #플리 #느좋 #감다살 ᴛɪᴍᴇʟɪɴᴇ   [00:00:00] IVE (아이브) | BANG BANG ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/uf9TNPYiwk4/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/uf9TNPYiwk4/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/uf9TNPYiwk4/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "오이는빼주세요",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-03-08T03:01:14Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "nMLqvXy8GkfB0LyVbjKBm1_ssXI",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "9dDJq-Imtb0"
+      },
+      "snippet": {
+        "publishedAt": "2026-03-29T03:01:00Z",
+        "channelId": "UCrMYC52XATjygreQexj3DVw",
+        "title": "[KPOP playlist] 따라해 느좋 케이팝 노동요",
+        "description": "케이팝 #플레이리스트 #노동요 #남돌 #여돌 #플리 #느좋 #감다살 ᴛɪᴍᴇʟɪɴᴇ   [00:00:00] Hearts2Hearts | RUDE! [00:03:18] ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/9dDJq-Imtb0/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/9dDJq-Imtb0/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/9dDJq-Imtb0/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "오이는빼주세요",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-03-29T03:01:00Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "AOvQHSfMwoOBOPWHUeu9Tbmyoi0",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "AIuc9ac542c"
+      },
+      "snippet": {
+        "publishedAt": "2026-04-27T05:55:00Z",
+        "channelId": "UCcQTRi69dsVYHN3exePtZ1A",
+        "title": "[한눈에 이슈] &quot;이런 적은 처음…싹쓸이&quot;…일본 열도 뒤흔든 K팝 / KBS 2026.04.27.",
+        "description": "일본 도쿄돔에서 열린 BTS의 월드 투어 공연이 이틀간 11만 명의 관객을 동원하며 성황리에 막을 내렸습니다. 이 같은 열기를 이어 ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/AIuc9ac542c/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/AIuc9ac542c/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/AIuc9ac542c/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "KBS News",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-04-27T05:55:00Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "ojHXp293-bRKYDpobrG471jPmPw",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "B-rpmF1qxNw"
+      },
+      "snippet": {
+        "publishedAt": "2026-03-24T03:00:00Z",
+        "channelId": "UCyFfGY3CzU_Sb8lE-cljEcQ",
+        "title": "2026년 4월 여돌 노래모음 | 🔥 KPOP PLAYLIST",
+        "description": "걸그룹 #케이팝 #플리 구독과 좋아요 댓글은 다음영상 제작에 큰 힘이 됩니다. TimeLine [0:00] YENA (최예나) - 캐치 캐치 ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/B-rpmF1qxNw/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/B-rpmF1qxNw/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/B-rpmF1qxNw/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "달플리 𝑷𝒍𝒂𝒚𝒍𝒊𝒔𝒕 ",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-03-24T03:00:00Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "fsBHnhKYucSec60oPwt9FCmF_Hg",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "R9wSCx4tA6I"
+      },
+      "snippet": {
+        "publishedAt": "2025-03-16T09:00:28Z",
+        "channelId": "UCaaJ63qdHyEf0nZOSgquPhw",
+        "title": "[Playlist] 최고급 K-POP 노동요 오마카세로 준비해드렸습니다ㅣG-Dragon, aespa, Lisa, Jennie, IVE, ATEEZ, RIIZEㅣDJ RUDE",
+        "description": "Best Korean Hiphop DJ Crew \"The Takeover Seoul\" 협업 & 광고 문의 https://www.instagram.com/the_takeover_seoul ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/R9wSCx4tA6I/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/R9wSCx4tA6I/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/R9wSCx4tA6I/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Tezz Boyz 서테즈와 아이들",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-03-16T09:00:28Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "jWqqyUTO2zRlJi6LREre9P_AuxU",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "XlLTjALZHVg"
+      },
+      "snippet": {
+        "publishedAt": "2026-04-27T12:48:47Z",
+        "channelId": "UCcQTRi69dsVYHN3exePtZ1A",
+        "title": "도쿄 주말 빛낸 ‘K-POP’…3대 공연장 38만 명 ‘떼창’ [9시 뉴스] / KBS  2026.04.27.",
+        "description": "지난 주말 일본에서 케이팝 그룹 세 팀의 단독 공연이 각각 동시에 열렸습니다. 일본 대형 공연장 세 곳을 모두 케이팝 가수들이 차지한 ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/XlLTjALZHVg/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/XlLTjALZHVg/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/XlLTjALZHVg/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "KBS News",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-04-27T12:48:47Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "V_D-unsSuzkghRpOlGTSPTZNVTg",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "yebNIHKAC4A"
+      },
+      "snippet": {
+        "publishedAt": "2025-06-23T22:30:00Z",
+        "channelId": "UCnLuLSV-Oi0ctqjxGgxFlmg",
+        "title": "“Golden” Official Lyric Video | KPop Demon Hunters | Sony Animation",
+        "description": "We're going up, up, up. Watch the official lyric video for “Golden” from KPop Demon Hunters. KPop Demon Hunters is now on ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/yebNIHKAC4A/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/yebNIHKAC4A/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/yebNIHKAC4A/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Sony Pictures Animation",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-06-23T22:30:00Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "8Dw4E7ilYb_1vRj1Vcmvmkxl2is",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "hNOpsmM4GNA"
+      },
+      "snippet": {
+        "publishedAt": "2026-04-13T09:00:04Z",
+        "channelId": "UCsp8mno4MpF_ArHwRiwEd7w",
+        "title": "🎧폼 미친 케이팝 야르~ 힙하고 신나는 K-POP MIXSETㅣDj 6ix9ine",
+        "description": "케이팝 #Kpop #야르 https://www.instagram.com/_940609/ Contact : france1994@naver.com.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/hNOpsmM4GNA/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/hNOpsmM4GNA/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/hNOpsmM4GNA/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Dj 6ix9ine",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-04-13T09:00:04Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "3sr6hQ0UPHihH67R-nJZBRCpo7o",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "yiI3pKD2Nok"
+      },
+      "snippet": {
+        "publishedAt": "2026-01-11T03:01:23Z",
+        "channelId": "UCrMYC52XATjygreQexj3DVw",
+        "title": "[KPOP playlist] 일할 때 꺼내 듣는 느좋 케이팝 노동요",
+        "description": "케이팝 #플레이리스트 #노동요 #남돌 #여돌 #플리 #느좋 #감다살 ᴛɪᴍᴇʟɪɴᴇ   [00:00:00] LE SSERAFIM | SPAGHETTI (feat.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/yiI3pKD2Nok/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/yiI3pKD2Nok/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/yiI3pKD2Nok/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "오이는빼주세요",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-01-11T03:01:23Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "lcmkTkjOnJBS-eZya8Xp-TLyCMg",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "eny0BqmSwmM"
+      },
+      "snippet": {
+        "publishedAt": "2025-06-23T04:41:05Z",
+        "channelId": "UCiEEF51uRAeZeCo8CJFhGWw",
+        "title": "사자 보이즈(Saja Boys) - SODA POP (Official Lyric Video) | 케이팝 데몬 헌터스 | 넷플릭스",
+        "description": "《케이팝 데몬 헌터스》, 지금 넷플릭스에서 시청하세요: https://www.netflix.com/kr/title/81498621 귀에 청량하게 감기는 사자 보이즈 ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/eny0BqmSwmM/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/eny0BqmSwmM/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/eny0BqmSwmM/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Netflix Korea 넷플릭스 코리아",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-06-23T04:41:05Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "EpFycEXzSJ4NldDhwpKiL5L0XJ0",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "BrPvFebkzMo"
+      },
+      "snippet": {
+        "publishedAt": "2026-04-24T09:36:45Z",
+        "channelId": "UCiVs2pnGW5mLIc1jS2nxhjg",
+        "title": "친구들에게 K-POP Demon Hunter를 듣고 있는 걸 들켰을 때...",
+        "description": "김프로 #유백합 #KIMPRO Contact   DM : https://www.instagram.com/kimpro828/ E-mail : fm1778@naver.com.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/BrPvFebkzMo/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/BrPvFebkzMo/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/BrPvFebkzMo/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "김프로KIMPRO",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-04-24T09:36:45Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "TZZSjKTckcMVpledOJk_yt08Otw",
+      "id": {
+        "kind": "youtube#channel",
+        "channelId": "UCoRXPcv8XK5fAplLbk9PTww"
+      },
+      "snippet": {
+        "publishedAt": "2018-05-11T04:17:24Z",
+        "channelId": "UCoRXPcv8XK5fAplLbk9PTww",
+        "title": "THE K-POP",
+        "description": "All about K-POP! The Official K-POP YouTube Channel of SBS Medianet. Stay tuned for the latest updates. THE K-POP © SBS ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://yt3.ggpht.com/H97A7dJ3by9fElaC_-nSTMUlXQ_7Ww_lwFiJPvzjIi1aDlf988kN3eaxTzIh6BZUgfU0jZwz=s88-c-k-c0xffffffff-no-rj-mo"
+          },
+          "medium": {
+            "url": "https://yt3.ggpht.com/H97A7dJ3by9fElaC_-nSTMUlXQ_7Ww_lwFiJPvzjIi1aDlf988kN3eaxTzIh6BZUgfU0jZwz=s240-c-k-c0xffffffff-no-rj-mo"
+          },
+          "high": {
+            "url": "https://yt3.ggpht.com/H97A7dJ3by9fElaC_-nSTMUlXQ_7Ww_lwFiJPvzjIi1aDlf988kN3eaxTzIh6BZUgfU0jZwz=s800-c-k-c0xffffffff-no-rj-mo"
+          }
+        },
+        "channelTitle": "THE K-POP",
+        "liveBroadcastContent": "none",
+        "publishTime": "2018-05-11T04:17:24Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "Am8EEQfdzwmiXh1cUlTe5EMUouU",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "F7sGJVUrkjQ"
+      },
+      "snippet": {
+        "publishedAt": "2026-02-20T09:00:21Z",
+        "channelId": "UCEf_Bc-KVd7onSeifS3py9g",
+        "title": "Hearts2Hearts 하츠투하츠 &#39;RUDE!&#39; MV",
+        "description": "Hearts2Hearts' new single \"RUDE!\" is out! Listen and download on your favorite platform: https://Hearts2Hearts.lnk.to/RUDE ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/F7sGJVUrkjQ/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/F7sGJVUrkjQ/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/F7sGJVUrkjQ/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "SMTOWN",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-02-20T09:00:21Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "bsoYyzAVdBdHds8jihxvKpaP4Z4",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "JWvzdDK9o_c"
+      },
+      "snippet": {
+        "publishedAt": "2026-04-19T22:30:06Z",
+        "channelId": "UCnRfOMuYEs3DajJXnajCx-Q",
+        "title": "[ 최신가요 인기차트 ] 최신 K-POP 인기차트 40곡 피아노 연주 모음 (11시간 연속 재생) | 공부·수면·운동·카페·병원·학교·매장용 · 집중력 향상 · 편안한 잠자리",
+        "description": "최신 K-POP 인기차트 40곡 피아노 연주 11시간 연속 재생! 공부·수면·운동·카페·병원·학교·매장용 BGM 피아노 연주 모음입니다.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/JWvzdDK9o_c/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/JWvzdDK9o_c/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/JWvzdDK9o_c/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "피아노스위프트 PianoSwift",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-04-19T22:30:06Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "SwnxNOlurTXwQbduLY1hMtoDdQI",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "0hp8rzHpwEs"
+      },
+      "snippet": {
+        "publishedAt": "2026-02-28T09:27:58Z",
+        "channelId": "UCDv-8yTXNCvDqOvlbXWyE3w",
+        "title": "[4K] 2026년 2월 최신 핫한 걸그룹 노동요 💖 KPOP Playlist",
+        "description": "4K 비디오로 즐기는 K-POP 플레이리스트 보면서 듣기 좋은 걸그룹 뮤비 모음 구독은 무료입니다 좋아요와 댓글은 큰 힘이 ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/0hp8rzHpwEs/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/0hp8rzHpwEs/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/0hp8rzHpwEs/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "KPOP지킴이",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-02-28T09:27:58Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "-8AgyWDsidE4YSK_OwKLXrntlxI",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "2iyZPfsKhTU"
+      },
+      "snippet": {
+        "publishedAt": "2025-07-17T13:00:09Z",
+        "channelId": "UCzgxx_DM2Dcb9Y1spb9mUJA",
+        "title": "TWICE “Strategy” Official Lyric Video (from the Netflix film KPop Demon Hunters)",
+        "description": "Listen to the soundtrack: https://kpopdemonhunters.lnk.to/soundtrack #TWICE #트와이스 #STRATEGY.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/2iyZPfsKhTU/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/2iyZPfsKhTU/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/2iyZPfsKhTU/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "TWICE",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-07-17T13:00:09Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "QtzezMxMHRgdyBdMVekeb8ZS-p8",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "_kS7F4VpJa0"
+      },
+      "snippet": {
+        "publishedAt": "2023-07-21T16:00:26Z",
+        "channelId": "UClRx3MMyYUyqOxyEqA5F2nQ",
+        "title": "Travis Scott, Bad Bunny, The Weeknd - K-POP (Official Music Video)",
+        "description": "Travis Scott, Bad Bunny & The Weeknd - K-POP (Official Music Video) \"K-POP\" available at: https://TravisScott.lnk.to/K-POP ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/_kS7F4VpJa0/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/_kS7F4VpJa0/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/_kS7F4VpJa0/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "TravisScottVEVO",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-07-21T16:00:26Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "VsfTl26fps2HSLsJAC1CxaatmQc",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "h9EFvi9P8cc"
+      },
+      "snippet": {
+        "publishedAt": "2026-03-02T22:30:19Z",
+        "channelId": "UCnRfOMuYEs3DajJXnajCx-Q",
+        "title": "[ 최신가요 인기차트 ] 최신 K-POP 인기차트 피아노 연주 모음 (9시간 연속 재생) | 공부·수면·운동·카페·병원·학교·매장용 BGM",
+        "description": "최신 K-POP 인기차트 피아노 연주 9시간 연속 재생! 공부·수면·운동·카페·병원·학교·매장용 BGM 피아노 연주 모음입니다. 모든 ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/h9EFvi9P8cc/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/h9EFvi9P8cc/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/h9EFvi9P8cc/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "피아노스위프트 PianoSwift",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-03-02T22:30:19Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "4Y03qMeenQAopkd7G2bTTXw2gH4",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "FznpJ40UJaM"
+      },
+      "snippet": {
+        "publishedAt": "2026-04-29T11:58:06Z",
+        "channelId": "UC3dRp-fAwGPbPRfzRwaIpQQ",
+        "title": "[KPOP IN PUBLIC VIENNA] - BTS (방탄소년단) &#39;2.0&#39; - [UNLXMITED] [SIDE CAM] [4K]",
+        "description": "Dancers: Helia as Jungkook (https://www.instagram.com/itsmehelium) Raffy as J-Hope (https://www.instagram.com/rafflwaffl1) ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/FznpJ40UJaM/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/FznpJ40UJaM/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/FznpJ40UJaM/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "UNLXMITED",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-04-29T11:58:06Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "J9BsRCEjSpUpzECx_qI8igb6Tfc",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "NJs-qSwK2g4"
+      },
+      "snippet": {
+        "publishedAt": "2026-04-24T07:10:36Z",
+        "channelId": "UCznL5L7iTgTaqSBS5yF6g7w",
+        "title": "K-POP 걸그룹 플레이리스트 👽 FEARLESS 2.0 (가사포함) | PLAYLIST",
+        "description": "타임라인 ( ~ 1:32:23 ) 0:00:00 LE SSERAFIM (르세라핌) - CELEBRATION 0:02:32 IVE (아이브) - BANG BANG 0:05:28 ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/NJs-qSwK2g4/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/NJs-qSwK2g4/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/NJs-qSwK2g4/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "밤공원",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-04-24T07:10:36Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "iDY9b0abW28ovVMZDf3B3bHY4Ts",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "Qe8fa4b5xNU"
+      },
+      "snippet": {
+        "publishedAt": "2025-10-15T09:00:00Z",
+        "channelId": "UCiM8arBZ-GyuBFG3wy6fEgw",
+        "title": "화사 (HWASA) - &#39;Good Goodbye&#39; MV",
+        "description": "Single [Good Goodbye] OUT NOW 'Good Goodbye' MV (Starring 박정민) Stream : https://linktr.ee/official.HWASA #화사 ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/Qe8fa4b5xNU/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/Qe8fa4b5xNU/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/Qe8fa4b5xNU/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "HWASA",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-10-15T09:00:00Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "4z48E4eJQFlTyW9Iy6S3hJEybeI",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "8p7fJfXRMlQ"
+      },
+      "snippet": {
+        "publishedAt": "2025-06-23T14:08:00Z",
+        "channelId": "UC3IYH0cnkWxtboCfoIh8SlA",
+        "title": "🔥GOLDEN🔥from the K-POP Demon Hunters. #music",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/8p7fJfXRMlQ/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/8p7fJfXRMlQ/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/8p7fJfXRMlQ/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "GrooveGalaxy007",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-06-23T14:08:00Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "_rTB_R9MLHM3NmSPIn2vkgY6INc",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "R6R1kRYe8wA"
+      },
+      "snippet": {
+        "publishedAt": "2025-12-30T07:00:33Z",
+        "channelId": "UCR_-mB5w-jw_AYbRwSUiYyQ",
+        "title": "KPOP PLAYLIST 2025 💃 50 DANCE PERFORMANCES [4K] Girl Group Collection",
+        "description": "KPOP 2025 COLLECTION: 50 Girl Group DANCE PERFORMANCES [4K] Some of the best girl groups performances released ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/R6R1kRYe8wA/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/R6R1kRYe8wA/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/R6R1kRYe8wA/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "viokpoplaylists",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-12-30T07:00:33Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "n87Eaf6G4fzDTysMx3knnsgmzX8",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "7vCK0VBuQLs"
+      },
+      "snippet": {
+        "publishedAt": "2025-06-24T03:00:00Z",
+        "channelId": "UCiEEF51uRAeZeCo8CJFhGWw",
+        "title": "헌트릭스(Huntrix) - HOW IT&#39;S DONE (Official Lyric Video) | 케이팝 데몬 헌터스 | 넷플릭스",
+        "description": "《케이팝 데몬 헌터스》, 지금 넷플릭스에서 시청하세요: https://www.netflix.com/title/81498621 헌트릭스가 말아주는 케이팝, ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/7vCK0VBuQLs/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/7vCK0VBuQLs/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/7vCK0VBuQLs/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Netflix Korea 넷플릭스 코리아",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-06-24T03:00:00Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "FgqpKDcburqKj8UbOspU91uD0Xs",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "5L5eSTYX6wc"
+      },
+      "snippet": {
+        "publishedAt": "2025-12-27T17:00:10Z",
+        "channelId": "UCouD8uM_hrbWtVdDIWf4LFg",
+        "title": "Soda Pop (Huntrix Version) | KPop Demon Hunters Animation |【Female Cover by MilkyyMelodies】",
+        "description": "STREAM THIS SONG NOW ▶︎ https://ffm.to/prebxkd If Huntrix were the demon girl group singing Soda Pop then the Saja Boys ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/5L5eSTYX6wc/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/5L5eSTYX6wc/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/5L5eSTYX6wc/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "MilkyyMelodies",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-12-27T17:00:10Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "GDXIspusPFKjjQD8t4q0Zc7TGrc",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "a1vHjBy85TU"
+      },
+      "snippet": {
+        "publishedAt": "2026-04-21T12:00:01Z",
+        "channelId": "UC3IZKseVpdzPSBaWxBxundA",
+        "title": "CORTIS (코르티스) &#39;REDRED&#39; Conceptual Performance Film",
+        "description": "CORTIS (코르티스) 'REDRED' Conceptual Performance Film Listen 'REDRED': https://cortis.lnk.to/GREENGREEN Credits: ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/a1vHjBy85TU/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/a1vHjBy85TU/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/a1vHjBy85TU/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "HYBE LABELS",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-04-21T12:00:01Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "Wn9HYa_eSdfC21s86UwsoLnH6x0",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "mURLgMXy3Mk"
+      },
+      "snippet": {
+        "publishedAt": "2025-09-23T15:30:28Z",
+        "channelId": "UCCip9ix58vFFTo_Nm1ZFmOw",
+        "title": "K-Pop Demon Hunters",
+        "description": "Hello! I am a creator of a Hopper channel! All videos were created by myself. It is URL of my channel. It's all videos of my channel.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/mURLgMXy3Mk/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/mURLgMXy3Mk/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/mURLgMXy3Mk/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "HOPPER",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-09-23T15:30:28Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "Szg-mQSSvAoIrStiP_XTQkbYE8w",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "fNcloRSYTOQ"
+      },
+      "snippet": {
+        "publishedAt": "2025-08-02T03:00:44Z",
+        "channelId": "UCWhiqHa4dVohOTSUQwK-l2g",
+        "title": "케이팝 국뽕 헌터스",
+        "description": "안녕하세요! 병맛노래를 만들고 있는 빨간내복야코입니다 재미있으셨다면 구독 한번 부탁드립니다! 야코 스튜디오 빨간내복야코, ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/fNcloRSYTOQ/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/fNcloRSYTOQ/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/fNcloRSYTOQ/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "빨간내복야코",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-08-02T03:00:44Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "MyU1sSmW01rDz0diA_vEOKmuh_M",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "cvczHB0W4BY"
+      },
+      "snippet": {
+        "publishedAt": "2026-04-04T04:00:39Z",
+        "channelId": "UCR_-mB5w-jw_AYbRwSUiYyQ",
+        "title": "KPOP PLAYLIST 2026 🌸 Jan–Mar Girl Group MVs [4K] 최신 여자 아이돌 노래모음",
+        "description": "K-POP 2026 PLAYLIST: New Girl Group & Soloist Music Videos The 1st Big Recap of the Year! January to March 50+ New ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/cvczHB0W4BY/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/cvczHB0W4BY/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/cvczHB0W4BY/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "viokpoplaylists",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-04-04T04:00:39Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "jDsPCAbjlaLbRNw20hXr5uRMkog",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "iMfh5buRIGo"
+      },
+      "snippet": {
+        "publishedAt": "2024-12-23T11:45:03Z",
+        "channelId": "UCjSo7iF2BHUaOWgdYnT_CmQ",
+        "title": "Kpop in public BABYMONSTER - &#39;DRIP&#39;",
+        "description": "Kpop random dance BABYMONSTER - 'DRIP' Shuashua dance cover #babymonster #drip_challenge #drip #shorts ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/iMfh5buRIGo/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/iMfh5buRIGo/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/iMfh5buRIGo/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "PINKIE kpop",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-12-23T11:45:03Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "aGipKQAPdyIXaJz8A6Rj8-5Z5co",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "yd_uG3TtREs"
+      },
+      "snippet": {
+        "publishedAt": "2025-11-18T15:00:01Z",
+        "channelId": "UCqwUnggBBct-AY2lAdI88jQ",
+        "title": "BABYMONSTER - ‘PSYCHO’ M/V",
+        "description": "PSYCHO BABYMON Hashtag Move You don't want no problems in that Mood 너는 너무 말이 많아 Woo 빈 수레가 요란할 뿐 Boo ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/yd_uG3TtREs/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/yd_uG3TtREs/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/yd_uG3TtREs/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "BABYMONSTER",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-11-18T15:00:01Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "jPVsDL0MG86HJx6l7xFcK4q6BaQ",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "NYyNHZPeQ4I"
+      },
+      "snippet": {
+        "publishedAt": "2025-10-19T15:49:31Z",
+        "channelId": "UCfYafi2D0Z_IF3SJjp3qK1w",
+        "title": "What Halloween Sounds Like Song (Kpop Demon Hunters) | Animated Music Video | Dj GG",
+        "description": "This song: https://distrokid.com/hyperfollow/djgg2/what-halloween-sounds-like-song-kpop-demon-hunters This is not an official ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/NYyNHZPeQ4I/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/NYyNHZPeQ4I/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/NYyNHZPeQ4I/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Dj GG",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-10-19T15:49:31Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "ilke8bVb_7VsyDz5gyFluOADLZU",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "983bBbJx0Mk"
+      },
+      "snippet": {
+        "publishedAt": "2025-06-23T19:42:52Z",
+        "channelId": "UCnLuLSV-Oi0ctqjxGgxFlmg",
+        "title": "&quot;Soda Pop&quot; Official Lyric Video | KPop Demon Hunters | Sony Animation",
+        "description": "Listen to the KPop Demon Hunters soundtrack here: https://kpopdemonhunters.lnk.to/Soundtrack About KPop Demon Hunters: ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/983bBbJx0Mk/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/983bBbJx0Mk/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/983bBbJx0Mk/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Sony Pictures Animation",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-06-23T19:42:52Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "gOKEG4Ppap91w1hf9DeHqHRzVG8",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "1T1ctYC5Sa8"
+      },
+      "snippet": {
+        "publishedAt": "2026-04-24T09:30:30Z",
+        "channelId": "UCeLPm9yH_a_QH8n6445G-Ow",
+        "title": "CELEBRATION - LE SSERAFIM [뮤직뱅크/Music Bank] | KBS 260424 방송",
+        "description": "CELEBRATION - LE SSERAFIM KBS2 TV 뮤직뱅크｜매주 금요일 오후 5시 05분에 방송됩니다. Copyright c KBS. All rights ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/1T1ctYC5Sa8/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/1T1ctYC5Sa8/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/1T1ctYC5Sa8/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "KBS Kpop",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-04-24T09:30:30Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "iYb5xjyU-k1bnJOwfN0wRxYLYkQ",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "JaM-fXm3DTA"
+      },
+      "snippet": {
+        "publishedAt": "2025-07-05T02:41:00Z",
+        "channelId": "UCkMfYCzLuhPCUly2XkGO-hQ",
+        "title": "K-POP DEMON HUNTERS PLAYLIST OST",
+        "description": "Get ready to vibe with the hottest remixes! If you enjoy this video, make sure to LIKE, SUBSCRIBE, and turn on the for more ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/JaM-fXm3DTA/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/JaM-fXm3DTA/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/JaM-fXm3DTA/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "TRAP MISC ",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-07-05T02:41:00Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "Pcypg6g4QwoGvfD7wl7D56PImK4",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "04io7euRjPw"
+      },
+      "snippet": {
+        "publishedAt": "2026-04-26T01:47:11Z",
+        "channelId": "UCpo77nPuuKQLSWcwe6wVVmA",
+        "title": "Huntrix KPop Demon Hunter Cosplayers Singing Golden || KPop Demon Hunter #kpopdemonhunters #huntrix",
+        "description": "inspiration by ‪@itzUr_Rengoku Sound and Edited ny Me!! SEO: K-Pop Demon Hunters, Netflix anime 2025, Kpop idol warriors,‬ ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/04io7euRjPw/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/04io7euRjPw/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/04io7euRjPw/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "VicrimeCH",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-04-26T01:47:11Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "OfGn0yUiRLUHeavN4A33F4R0364",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "OCOYWpMT5T4"
+      },
+      "snippet": {
+        "publishedAt": "2025-07-22T11:00:47Z",
+        "channelId": "UCPrqXJZMPw32rPxaN54i78Q",
+        "title": "Soda Pop K-Pop Demon Hunters - FULL DANCE #trend #dance #viral #kpop",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/OCOYWpMT5T4/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/OCOYWpMT5T4/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/OCOYWpMT5T4/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "NathanLust",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-07-22T11:00:47Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "sOREAc9UXDQdxX4wOMRusPlU9WY",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "GO-9KpDvCLA"
+      },
+      "snippet": {
+        "publishedAt": "2025-10-19T15:19:39Z",
+        "channelId": "UCCGr_5KnB_-kYrEkoyoiozw",
+        "title": "Heaven or Hell for MIRA ? #kpopdemonhunters #kpop",
+        "description": "Heaven or Hell for MIRA ? #kpopdemonhunters #kpop.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/GO-9KpDvCLA/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/GO-9KpDvCLA/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/GO-9KpDvCLA/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Kpop-group",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-10-19T15:19:39Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "qrH_yH-7dMNR8cwTu1tKBoTV_oA",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "HpnulQmGMak"
+      },
+      "snippet": {
+        "publishedAt": "2025-08-15T08:00:18Z",
+        "channelId": "UCOCmP5H9JuoSrvWTmP36y2g",
+        "title": "K-pop demon hunter! Difficult! #shorts #kpop #demon #hunter",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/HpnulQmGMak/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/HpnulQmGMak/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/HpnulQmGMak/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "RAKO Shorts",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-08-15T08:00:18Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "a7w4bRNU5Bit3FSfq0J4-wh1NqY",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "AEnaCyx47-8"
+      },
+      "snippet": {
+        "publishedAt": "2025-08-20T18:50:01Z",
+        "channelId": "UCnvzajWXCAOAq_Y1jNLFQXg",
+        "title": "K-Pop Demon Hunters Songs on Cool Instruments!",
+        "description": "Your favorite songs from K-Pop Demon Hunters but on Cool Musical Instruments! Shoutout to my kids Chet and Alex who ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/AEnaCyx47-8/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/AEnaCyx47-8/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/AEnaCyx47-8/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Joe Porter",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-08-20T18:50:01Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "N4fXFew1YWHR51oFKgFChdfZ3X0",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "IRP869j2tsI"
+      },
+      "snippet": {
+        "publishedAt": "2025-07-08T03:18:52Z",
+        "channelId": "UCVeGsO2tj9YewfNi7xxabqA",
+        "title": "Saja Boys x DEKSORKRAO - Soda Pop | K-Pop Demon Hunters | Short Ver.",
+        "description": "SPECIAL THANKS Saja Boys - Soda Pop (Official Lyric Video) | K-Pop Demon Hunters | Netflix ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/IRP869j2tsI/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/IRP869j2tsI/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/IRP869j2tsI/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "DEKSORKRAO เด็กเซาะกราว",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-07-08T03:18:52Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "1ZiQod47LJSb-Gzj2rVl68WQsVk",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "7F1ET2XHQfk"
+      },
+      "snippet": {
+        "publishedAt": "2026-04-09T15:59:07Z",
+        "channelId": "UC3IZKseVpdzPSBaWxBxundA",
+        "title": "KATSEYE (캣츠아이) &quot;PINKY UP&quot; Official MV",
+        "description": "KATSEYE (캣츠아이) \"PINKY UP\" Official MV Listen to PINKY UP now: https://katseye.lnk.to/PINKYUP Pre-order KATSEYE's Third ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/7F1ET2XHQfk/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/7F1ET2XHQfk/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/7F1ET2XHQfk/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "HYBE LABELS",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-04-09T15:59:07Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "rQX8TkrkR2qtjuIaMn2OsWV46Jg",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "k8EZHz3yOHU"
+      },
+      "snippet": {
+        "publishedAt": "2025-07-17T10:01:15Z",
+        "channelId": "UC-SDYxPtq8BL8vOI9HG7_5A",
+        "title": "K-pop Demon Hunters Correct Couple #fypシ゚viral #kpopdemonhunters #viral #shorts",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/k8EZHz3yOHU/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/k8EZHz3yOHU/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/k8EZHz3yOHU/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "The Akash Creations",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-07-17T10:01:15Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "8vRkRLqO44b0NaYAjr1xZ35jbJM",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "iYQbCu5U43g"
+      },
+      "snippet": {
+        "publishedAt": "2025-09-06T13:00:07Z",
+        "channelId": "UC4QdsI0QFczeZmTMNjl4e-w",
+        "title": "[KPOP IN PUBLIC / ONE TAKE] Saja Boys “Soda Pop” (KPOP DEMON HUNTERS) | DANCE COVER | Z-AXIS FM SG",
+        "description": "ZAXIS #KPOP #DANCECOVER #kPOPINPUBLIC #ONETAKE #kpopdemonhunters #sajaboys #SodaPop Music: “Soda Pop” by ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/iYQbCu5U43g/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/iYQbCu5U43g/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/iYQbCu5U43g/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Z-Axis Dance Crew",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-09-06T13:00:07Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "rodKBHTWqmF4gR19ET-RP5cAquE",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "htk6MRjmcnQ"
+      },
+      "snippet": {
+        "publishedAt": "2025-07-01T12:55:22Z",
+        "channelId": "UCNqFDjYTexJDET3rPDrmJKg",
+        "title": "Huntrix - Golden (Lyrics) KPop Demon Hunters",
+        "description": "Subscribe to 7clouds K-Pop channel: https://www.youtube.com/@UCAEHrhfV8zfLcl0XsE2kVVw Huntrix - Golden (Lyrics) KPop ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/htk6MRjmcnQ/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/htk6MRjmcnQ/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/htk6MRjmcnQ/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "7clouds",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-07-01T12:55:22Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "3Iw1N3h86rtzom-yomo27OWosxg",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "zDv9qV7PABI"
+      },
+      "snippet": {
+        "publishedAt": "2025-12-14T04:27:35Z",
+        "channelId": "UC5glVtzzbPwzXwqdRIFHwjg",
+        "title": "[Yokai Kabuki 2025] PARTY HARD - KPop Demon Hunters",
+        "description": "Event: Yokai Kabuki http://t.me/yokaikabuki Artist: PARTY HARD https://t.me/tabortc Camera crew: FLIVE https://t.me/flivevideo ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/zDv9qV7PABI/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/zDv9qV7PABI/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/zDv9qV7PABI/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "F-LIVE",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-12-14T04:27:35Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "oNYu17-tOaiYV9VsMuLLfDM1KoE",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "Ra6-lMHenZs"
+      },
+      "snippet": {
+        "publishedAt": "2025-07-16T09:42:17Z",
+        "channelId": "UCmth4hMyizG-_W9jidBqs_A",
+        "title": "Saja Boys (Kpop Demon Hunters) &#39;Soda Pop&#39; (Color Coded Lyrics)",
+        "description": "All Rights Administered by Universal Music Group. • Artist: Saja Boys (Kpop Demon Hunters) • Song ♫: 'Soda Pop' .",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/Ra6-lMHenZs/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/Ra6-lMHenZs/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/Ra6-lMHenZs/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Jaeguchi",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-07-16T09:42:17Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "EEDO4ceng6uAPGi8jZHr8pors4w",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "oU9w0RsvJlU"
+      },
+      "snippet": {
+        "publishedAt": "2026-04-18T01:01:06Z",
+        "channelId": "UCrMYC52XATjygreQexj3DVw",
+        "title": "[KPOP playlist] 핵심을 찌르는 감다살 케이팝 노동요",
+        "description": "케이팝 #플레이리스트 #노동요 #남돌 #여돌 #플리 #느좋 #감다살 ᴛɪᴍᴇʟɪɴᴇ   [00:00:00] KISS OF LIFE | Who is she ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/oU9w0RsvJlU/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/oU9w0RsvJlU/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/oU9w0RsvJlU/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "오이는빼주세요",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-04-18T01:01:06Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "myDVlIiz-AZpX9Zf8WOtwCBA5BU",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "o3FYn6Hsdyw"
+      },
+      "snippet": {
+        "publishedAt": "2026-04-01T11:30:35Z",
+        "channelId": "UCI7BklpY2s6rd_5RN1c3f1Q",
+        "title": "Soda Pop - KPop Demon Hunters | The Moonies Cover",
+        "description": "Hey Moonies! Here's our cover of \"Soda Pop\" from the KPop Demon Hunters! We tried to capture the same powerful energy ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/o3FYn6Hsdyw/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/o3FYn6Hsdyw/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/o3FYn6Hsdyw/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "The Moonies Official",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-04-01T11:30:35Z"
+      }
+    }
+  ]
+}

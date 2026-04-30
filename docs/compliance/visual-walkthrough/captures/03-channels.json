@@ -1,0 +1,165 @@
+{
+  "kind": "youtube#channelListResponse",
+  "etag": "5J1RoJWBuqgGOVar5WnOlcmGJok",
+  "pageInfo": {
+    "totalResults": 4,
+    "resultsPerPage": 5
+  },
+  "items": [
+    {
+      "kind": "youtube#channel",
+      "etag": "kWuVikH6VMTk5qMyICdfSOlhzs8",
+      "id": "UCcQTRi69dsVYHN3exePtZ1A",
+      "snippet": {
+        "title": "KBS News",
+        "description": "수신료로 만들어가는 KBS 뉴스",
+        "customUrl": "@newskbs",
+        "publishedAt": "2013-08-06T12:47:09Z",
+        "thumbnails": {
+          "default": {
+            "url": "https://yt3.ggpht.com/LIRDgU59ID6x9CqOQQR5TO9WsaenXRWOwD5kj4pwY4mz24hRW6qxIiKZl1JSso-u6auqakRj0g=s88-c-k-c0x00ffffff-no-rj",
+            "width": 88,
+            "height": 88
+          },
+          "medium": {
+            "url": "https://yt3.ggpht.com/LIRDgU59ID6x9CqOQQR5TO9WsaenXRWOwD5kj4pwY4mz24hRW6qxIiKZl1JSso-u6auqakRj0g=s240-c-k-c0x00ffffff-no-rj",
+            "width": 240,
+            "height": 240
+          },
+          "high": {
+            "url": "https://yt3.ggpht.com/LIRDgU59ID6x9CqOQQR5TO9WsaenXRWOwD5kj4pwY4mz24hRW6qxIiKZl1JSso-u6auqakRj0g=s800-c-k-c0x00ffffff-no-rj",
+            "width": 800,
+            "height": 800
+          }
+        },
+        "localized": {
+          "title": "KBS News",
+          "description": "수신료로 만들어가는 KBS 뉴스"
+        },
+        "country": "KR"
+      },
+      "statistics": {
+        "viewCount": "10607308126",
+        "subscriberCount": "3590000",
+        "hiddenSubscriberCount": false,
+        "videoCount": "446651"
+      }
+    },
+    {
+      "kind": "youtube#channel",
+      "etag": "onB2-v1VOzo9iFz73zJvGqJwAt0",
+      "id": "UCrMYC52XATjygreQexj3DVw",
+      "snippet": {
+        "title": "오이는빼주세요",
+        "description": "어라랍스타",
+        "customUrl": "@52out",
+        "publishedAt": "2022-12-15T04:14:55.384858Z",
+        "thumbnails": {
+          "default": {
+            "url": "https://yt3.ggpht.com/VBWMA-i35T5IZQyrwThnnNaxdX5b324voj_LSa4dqpueHZwvDUog4y28GjnOn8btpPMvn3PV=s88-c-k-c0x00ffffff-no-rj",
+            "width": 88,
+            "height": 88
+          },
+          "medium": {
+            "url": "https://yt3.ggpht.com/VBWMA-i35T5IZQyrwThnnNaxdX5b324voj_LSa4dqpueHZwvDUog4y28GjnOn8btpPMvn3PV=s240-c-k-c0x00ffffff-no-rj",
+            "width": 240,
+            "height": 240
+          },
+          "high": {
+            "url": "https://yt3.ggpht.com/VBWMA-i35T5IZQyrwThnnNaxdX5b324voj_LSa4dqpueHZwvDUog4y28GjnOn8btpPMvn3PV=s800-c-k-c0x00ffffff-no-rj",
+            "width": 800,
+            "height": 800
+          }
+        },
+        "localized": {
+          "title": "오이는빼주세요",
+          "description": "어라랍스타"
+        }
+      },
+      "statistics": {
+        "viewCount": "9482684",
+        "subscriberCount": "8200",
+        "hiddenSubscriberCount": false,
+        "videoCount": "357"
+      }
+    },
+    {
+      "kind": "youtube#channel",
+      "etag": "kunj2mmVEGQhi9mK4A4gcvzeZvs",
+      "id": "UCMA3vZg15MuDE0H72VdicHA",
+      "snippet": {
+        "title": "JINSEE",
+        "description": "JINSEE - 직접 선곡하는 리스트\n",
+        "customUrl": "@jin__see",
+        "publishedAt": "2019-10-15T02:28:49.637984Z",
+        "thumbnails": {
+          "default": {
+            "url": "https://yt3.ggpht.com/WT1l-r01zWJjkHmmO2f9jYX5hCx_A97r1A4YffW3MV7v3EA1xfSHX1Hv181p2fMUVenlcG3_ow=s88-c-k-c0x00ffffff-no-rj",
+            "width": 88,
+            "height": 88
+          },
+          "medium": {
+            "url": "https://yt3.ggpht.com/WT1l-r01zWJjkHmmO2f9jYX5hCx_A97r1A4YffW3MV7v3EA1xfSHX1Hv181p2fMUVenlcG3_ow=s240-c-k-c0x00ffffff-no-rj",
+            "width": 240,
+            "height": 240
+          },
+          "high": {
+            "url": "https://yt3.ggpht.com/WT1l-r01zWJjkHmmO2f9jYX5hCx_A97r1A4YffW3MV7v3EA1xfSHX1Hv181p2fMUVenlcG3_ow=s800-c-k-c0x00ffffff-no-rj",
+            "width": 800,
+            "height": 800
+          }
+        },
+        "localized": {
+          "title": "JINSEE",
+          "description": "JINSEE - 직접 선곡하는 리스트\n"
+        },
+        "country": "KR"
+      },
+      "statistics": {
+        "viewCount": "78022024",
+        "subscriberCount": "87800",
+        "hiddenSubscriberCount": false,
+        "videoCount": "524"
+      }
+    },
+    {
+      "kind": "youtube#channel",
+      "etag": "oYL64LeMsBs15wHjnNerjWVRbvg",
+      "id": "UCyFfGY3CzU_Sb8lE-cljEcQ",
+      "snippet": {
+        "title": "달플리 𝑷𝒍𝒂𝒚𝒍𝒊𝒔𝒕 ",
+        "description": "행복하자 ✨\n\n\n\n\n📩 광고·협업 문의\n비즈니스 전용 이메일: Kim02243@naver.com\n인스타그램 DM 가능\n",
+        "customUrl": "@moonplaylist7",
+        "publishedAt": "2014-01-14T00:11:49Z",
+        "thumbnails": {
+          "default": {
+            "url": "https://yt3.ggpht.com/SiJ6vCgQf55e1l9jSH1ulDG9vD8KMNKVcJOhkNxyzvxnH18D9NT5qvEs55YtLWar0n0tE6H1sQ=s88-c-k-c0x00ffffff-no-rj",
+            "width": 88,
+            "height": 88
+          },
+          "medium": {
+            "url": "https://yt3.ggpht.com/SiJ6vCgQf55e1l9jSH1ulDG9vD8KMNKVcJOhkNxyzvxnH18D9NT5qvEs55YtLWar0n0tE6H1sQ=s240-c-k-c0x00ffffff-no-rj",
+            "width": 240,
+            "height": 240
+          },
+          "high": {
+            "url": "https://yt3.ggpht.com/SiJ6vCgQf55e1l9jSH1ulDG9vD8KMNKVcJOhkNxyzvxnH18D9NT5qvEs55YtLWar0n0tE6H1sQ=s800-c-k-c0x00ffffff-no-rj",
+            "width": 800,
+            "height": 800
+          }
+        },
+        "localized": {
+          "title": "달플리 𝑷𝒍𝒂𝒚𝒍𝒊𝒔𝒕 ",
+          "description": "행복하자 ✨\n\n\n\n\n📩 광고·협업 문의\n비즈니스 전용 이메일: Kim02243@naver.com\n인스타그램 DM 가능\n"
+        },
+        "country": "KR"
+      },
+      "statistics": {
+        "viewCount": "6301015",
+        "subscriberCount": "8150",
+        "hiddenSubscriberCount": false,
+        "videoCount": "201"
+      }
+    }
+  ]
+}

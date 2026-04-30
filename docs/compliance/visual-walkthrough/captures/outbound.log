@@ -1,0 +1,6 @@
+[2026-04-30T08:52:43.575Z] [YT-CLIENT] GET https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=50&q=K-POP&order=relevance&regionCode=KR&relevanceLanguage=ko&key=<YOUTUBE_API_KEY>
+[2026-04-30T08:52:44.394Z] [YT-CLIENT] 200 OK - search.list
+[2026-04-30T08:52:44.400Z] [YT-CLIENT] GET https://www.googleapis.com/youtube/v3/videos?part=snippet%2Cstatistics%2CcontentDetails&id=lwcVqWeYG7c%2Cuf9TNPYiwk4%2C9dDJq-Imtb0%2CAIuc9ac542c%2CB-rpmF1qxNw&key=<YOUTUBE_API_KEY>
+[2026-04-30T08:52:44.516Z] [YT-CLIENT] 200 OK - videos.list
+[2026-04-30T08:52:44.520Z] [YT-CLIENT] GET https://www.googleapis.com/youtube/v3/channels?part=snippet%2Cstatistics&id=UCMA3vZg15MuDE0H72VdicHA%2CUCrMYC52XATjygreQexj3DVw%2CUCcQTRi69dsVYHN3exePtZ1A%2CUCyFfGY3CzU_Sb8lE-cljEcQ&key=<YOUTUBE_API_KEY>
+[2026-04-30T08:52:44.628Z] [YT-CLIENT] 200 OK - channels.list

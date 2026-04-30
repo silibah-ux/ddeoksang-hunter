@@ -1,0 +1,347 @@
+{
+  "kind": "youtube#videoListResponse",
+  "etag": "I1MaEyVCuE0mvrqdTSZr6H3YpCs",
+  "items": [
+    {
+      "kind": "youtube#video",
+      "etag": "i2CV1NTS8nZBdrPknUGa2a7A3Is",
+      "id": "lwcVqWeYG7c",
+      "snippet": {
+        "publishedAt": "2026-04-30T03:00:49Z",
+        "channelId": "UCMA3vZg15MuDE0H72VdicHA",
+        "title": "💿 K-POP 여자 아이돌 노래 모음 | 신나게, 최신곡 포함 | 케이팝 playlist",
+        "description": "인스타그램 : https://www.instagram.com/jin__see\n\n♥ 좋아요와 구독, 댓글 사랑합니다♥\n• 타임라인은 고정 댓글에 있습니다.\n\n• 문의 이메일 : wlsthf002@naver.com \n\n-----------------\n\n남,여 공용 액세서리 [전 상품 3+1 이벤트 진행 중]\n\n공식 홈페이지 : https://jinsee.kr\n스마트스토어 : https://smartstore.naver.com/jinsee\n\n#playlist #노래추천 #플리 #플레이리스트 #아이돌노래 \n\n-----------------\n\n00:00 LE SSERAFIM (르세라핌) - CELEBRATION\n02:30 QWER (큐더블유이알) - CEREMONY\n05:46 SAY MY NAME (세이마이네임) - Sweet & Sour\n09:08 IVE (아이브) - Hush (숨바꼭질)\n11:54 ICHILLIN' (아이칠린) - Draw\n15:12 ILLIT (아일릿) - Bubee (Korean Ver.)\n18:14 Baby DONT Cry (베이비돈크라이) - Bittersweet\n21:33 Hearts2Hearts (하츠투하츠) - RUDE!\n24:52 PURPLE KISS (퍼플키스) - 아지트\n27:36 ODD YOUTH (오드유스) - Babyface\n30:35 HITGS (힛지스) - Cherry Blossom\n33:52 NMIXX (엔믹스) - My Gosh\n37:27 IVE (아이브) - NOT YOUR GIRL\n40:48 SAY MY NAME (세이마이네임) - WaveWay\n43:24 Baby DONT Cry (베이비돈크라이) - 지금을 놓치면 분명 너 후회할 거야\n45:33 AtHeart (앳하트) - Butterfly Doors\n48:25 RESCENE (리센느) - Runaway\n51:27 NewJeans (뉴진스) - Bubble Gum\n54:43 IVE (아이브) - Off The Record\n57:51 LE SSERAFIM (르세라핌) - Pearlies\n01:00:55 ICHILLIN' (아이칠린) - Miami\n01:04:01 Red Velvet (레드벨벳) - Cosmic\n01:07:45 BABYMONSTER (베이비몬스터) - Supa Dupa Luv\n01:10:35 RESCENE (리센느) - Bloom\n01:13:29 IVE (아이브) - Bang Bang\n01:16:25 PURPLE KISS (퍼플키스) - DOREMI\n01:20:09 ILLIT (아일릿) - Not me\n01:22:43 NewJeans (뉴진스) - Attention\n01:25:39 izna (이즈나) - BEEP\n01:28:22 YUJU (유주) - 첫사랑은 저주다 (First Love Is a Curse)\n01:31:04 H1-KEY (하이키) - 나의 첫사랑에게 (To My First Love)\n01:34:31 tripleS (트리플에스) - Generation\n01:37:15 IVE (아이브) - HEYA (해야)\n01:40:25 aespa (에스파) - Dreams Come True\n01:43:48 SAY MY NAME (세이마이네임) - ily\n01:46:51 Apink (에이핑크) - 15th Season\n01:50:40 LE SSERAFIM (르세라핌) - Blue Flame\n01:54:02 NMIXX (엔믹스) - Phoenix\n01:56:46 RESCENE (리센느) - Deja Vu\n01:59:50 PURPLE KISS (퍼플키스) - Twinkle\n02:03:21 IVE (아이브) - I AM\n02:06:25 Lee Chaeyeon (이채연) - No Tears On The Dancefloor\n02:08:55 LE SSERAFIM (르세라핌) - HOT\n02:11:18 CHUNG HA (청하) - Bother Me\n02:14:41 KISS OF LIFE (키스오브라이프) - Midas Touch",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/lwcVqWeYG7c/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/lwcVqWeYG7c/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/lwcVqWeYG7c/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/lwcVqWeYG7c/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/lwcVqWeYG7c/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "JINSEE",
+        "tags": [
+          "플리",
+          "플레이리스트",
+          "아이돌노래"
+        ],
+        "categoryId": "10",
+        "liveBroadcastContent": "none",
+        "defaultLanguage": "ko",
+        "localized": {
+          "title": "💿 K-POP 여자 아이돌 노래 모음 | 신나게, 최신곡 포함 | 케이팝 playlist",
+          "description": "인스타그램 : https://www.instagram.com/jin__see\n\n♥ 좋아요와 구독, 댓글 사랑합니다♥\n• 타임라인은 고정 댓글에 있습니다.\n\n• 문의 이메일 : wlsthf002@naver.com \n\n-----------------\n\n남,여 공용 액세서리 [전 상품 3+1 이벤트 진행 중]\n\n공식 홈페이지 : https://jinsee.kr\n스마트스토어 : https://smartstore.naver.com/jinsee\n\n#playlist #노래추천 #플리 #플레이리스트 #아이돌노래 \n\n-----------------\n\n00:00 LE SSERAFIM (르세라핌) - CELEBRATION\n02:30 QWER (큐더블유이알) - CEREMONY\n05:46 SAY MY NAME (세이마이네임) - Sweet & Sour\n09:08 IVE (아이브) - Hush (숨바꼭질)\n11:54 ICHILLIN' (아이칠린) - Draw\n15:12 ILLIT (아일릿) - Bubee (Korean Ver.)\n18:14 Baby DONT Cry (베이비돈크라이) - Bittersweet\n21:33 Hearts2Hearts (하츠투하츠) - RUDE!\n24:52 PURPLE KISS (퍼플키스) - 아지트\n27:36 ODD YOUTH (오드유스) - Babyface\n30:35 HITGS (힛지스) - Cherry Blossom\n33:52 NMIXX (엔믹스) - My Gosh\n37:27 IVE (아이브) - NOT YOUR GIRL\n40:48 SAY MY NAME (세이마이네임) - WaveWay\n43:24 Baby DONT Cry (베이비돈크라이) - 지금을 놓치면 분명 너 후회할 거야\n45:33 AtHeart (앳하트) - Butterfly Doors\n48:25 RESCENE (리센느) - Runaway\n51:27 NewJeans (뉴진스) - Bubble Gum\n54:43 IVE (아이브) - Off The Record\n57:51 LE SSERAFIM (르세라핌) - Pearlies\n01:00:55 ICHILLIN' (아이칠린) - Miami\n01:04:01 Red Velvet (레드벨벳) - Cosmic\n01:07:45 BABYMONSTER (베이비몬스터) - Supa Dupa Luv\n01:10:35 RESCENE (리센느) - Bloom\n01:13:29 IVE (아이브) - Bang Bang\n01:16:25 PURPLE KISS (퍼플키스) - DOREMI\n01:20:09 ILLIT (아일릿) - Not me\n01:22:43 NewJeans (뉴진스) - Attention\n01:25:39 izna (이즈나) - BEEP\n01:28:22 YUJU (유주) - 첫사랑은 저주다 (First Love Is a Curse)\n01:31:04 H1-KEY (하이키) - 나의 첫사랑에게 (To My First Love)\n01:34:31 tripleS (트리플에스) - Generation\n01:37:15 IVE (아이브) - HEYA (해야)\n01:40:25 aespa (에스파) - Dreams Come True\n01:43:48 SAY MY NAME (세이마이네임) - ily\n01:46:51 Apink (에이핑크) - 15th Season\n01:50:40 LE SSERAFIM (르세라핌) - Blue Flame\n01:54:02 NMIXX (엔믹스) - Phoenix\n01:56:46 RESCENE (리센느) - Deja Vu\n01:59:50 PURPLE KISS (퍼플키스) - Twinkle\n02:03:21 IVE (아이브) - I AM\n02:06:25 Lee Chaeyeon (이채연) - No Tears On The Dancefloor\n02:08:55 LE SSERAFIM (르세라핌) - HOT\n02:11:18 CHUNG HA (청하) - Bother Me\n02:14:41 KISS OF LIFE (키스오브라이프) - Midas Touch"
+        },
+        "defaultAudioLanguage": "ko"
+      },
+      "contentDetails": {
+        "duration": "PT2H17M25S",
+        "dimension": "2d",
+        "definition": "hd",
+        "caption": "false",
+        "licensedContent": false,
+        "regionRestriction": {
+          "blocked": [
+            "BY",
+            "RU"
+          ]
+        },
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "statistics": {
+        "viewCount": "3622",
+        "likeCount": "49",
+        "favoriteCount": "0",
+        "commentCount": "1"
+      }
+    },
+    {
+      "kind": "youtube#video",
+      "etag": "wmrNWcRyZlLNo2BgesE8CyGYdOw",
+      "id": "uf9TNPYiwk4",
+      "snippet": {
+        "publishedAt": "2026-03-08T03:01:14Z",
+        "channelId": "UCrMYC52XATjygreQexj3DVw",
+        "title": "[KPOP playlist] 폼 바짝 오른 감다살 케이팝 노동요",
+        "description": "#케이팝 #플레이리스트 #노동요 #남돌 #여돌 #플리 #느좋 #감다살\n\n🎧ᴛɪᴍᴇʟɪɴᴇ🎧\n\n[00:00:00] IVE (아이브) | BANG BANG\n[00:02:56] KiiiKiii (키키) | 404 (New Era)\n[00:05:53] Hearts2Hearts | RUDE!\n[00:09:11] 투어스 | OVERDRIVE\n[00:11:51] NMIXX | Blue Valentine\n[00:14:54] IVE (아이브) | BLACKHOLE\n[00:18:04] BLACKPINK | 뛰어(JUMP)\n[00:20:47] ALLDAY PROJECT | ONE MORE TIME\n[00:24:00] LE SSERAFIM | SPAGHETTI (feat. 제이홉)\n[00:26:49] ILLIT | NOT CUTE ANYMORE\n[00:29:00] BLACKPINK | GO\n[00:32:12] CORTIS (코르티스) | FaSHioN\n[00:35:03] Hearts2Hearts | FOCUS\n[00:37:59] aespa | Rich Man\n[00:41:15] IVE (아이브) | REBEL HEART\n[00:44:21] ALLDAY PROJECT | FAMOUS\n[00:47:19] MEOVV (미야오) | HANDS UP\n[00:50:30] aespa | Whiplash\n[00:53:32] Hearts2Hearts | STYLE\n[00:56:59] BOYNEXTDOOR | 오늘만 I LOVE YOU\n[00:59:41] ILLIT | 빌려온 고양이 (Do the Dance)\n[01:02:47] i-dle | Mono (feat. skaiwater)\n[01:05:38] BABYMONSTER | Really Like You\n[01:08:53] 투어스 | 다시 만난 오늘\n[01:11:20] NewJeans | Supernatural\n[01:14:28] 피프티 피프티 | Pookie\n[01:16:59] KiiiKiii (키키) | I DO ME\n[01:20:08] KickFlip | 처음 불러보는 노래 (My First Love Song)\n[01:22:50] izna (이즈나) | SIGN\n[01:25:34] ILLIT l Magnetic\n[01:28:13] Baby DONT Cry | I DONT CARE\n[01:31:32] NCT WISH | poppop\n[01:34:32] 다영 (DAYOUNG) | body\n[01:37:19] TWICE (트와이스) | Strategy\n[01:40:06] RESCENE (리센느) | LOVE ATTACK\n[01:43:06] ATEEZ (에이티즈) | Adrenaline\n[01:46:42] MEOVV (미야오) | BURNING UP\n[01:49:30] BABYMONSTER | WE GO UP\n[01:52:35] LE SSERAFIM | HOT\n[01:54:58] ALLDAY PROJECT | WICKED\n[01:57:34] ZICO (지코), Lilas (YOASOBI’s ikura) | DUET",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/uf9TNPYiwk4/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/uf9TNPYiwk4/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/uf9TNPYiwk4/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/uf9TNPYiwk4/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/uf9TNPYiwk4/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "오이는빼주세요",
+        "categoryId": "10",
+        "liveBroadcastContent": "none",
+        "defaultLanguage": "ko",
+        "localized": {
+          "title": "[KPOP playlist] 폼 바짝 오른 감다살 케이팝 노동요",
+          "description": "#케이팝 #플레이리스트 #노동요 #남돌 #여돌 #플리 #느좋 #감다살\n\n🎧ᴛɪᴍᴇʟɪɴᴇ🎧\n\n[00:00:00] IVE (아이브) | BANG BANG\n[00:02:56] KiiiKiii (키키) | 404 (New Era)\n[00:05:53] Hearts2Hearts | RUDE!\n[00:09:11] 투어스 | OVERDRIVE\n[00:11:51] NMIXX | Blue Valentine\n[00:14:54] IVE (아이브) | BLACKHOLE\n[00:18:04] BLACKPINK | 뛰어(JUMP)\n[00:20:47] ALLDAY PROJECT | ONE MORE TIME\n[00:24:00] LE SSERAFIM | SPAGHETTI (feat. 제이홉)\n[00:26:49] ILLIT | NOT CUTE ANYMORE\n[00:29:00] BLACKPINK | GO\n[00:32:12] CORTIS (코르티스) | FaSHioN\n[00:35:03] Hearts2Hearts | FOCUS\n[00:37:59] aespa | Rich Man\n[00:41:15] IVE (아이브) | REBEL HEART\n[00:44:21] ALLDAY PROJECT | FAMOUS\n[00:47:19] MEOVV (미야오) | HANDS UP\n[00:50:30] aespa | Whiplash\n[00:53:32] Hearts2Hearts | STYLE\n[00:56:59] BOYNEXTDOOR | 오늘만 I LOVE YOU\n[00:59:41] ILLIT | 빌려온 고양이 (Do the Dance)\n[01:02:47] i-dle | Mono (feat. skaiwater)\n[01:05:38] BABYMONSTER | Really Like You\n[01:08:53] 투어스 | 다시 만난 오늘\n[01:11:20] NewJeans | Supernatural\n[01:14:28] 피프티 피프티 | Pookie\n[01:16:59] KiiiKiii (키키) | I DO ME\n[01:20:08] KickFlip | 처음 불러보는 노래 (My First Love Song)\n[01:22:50] izna (이즈나) | SIGN\n[01:25:34] ILLIT l Magnetic\n[01:28:13] Baby DONT Cry | I DONT CARE\n[01:31:32] NCT WISH | poppop\n[01:34:32] 다영 (DAYOUNG) | body\n[01:37:19] TWICE (트와이스) | Strategy\n[01:40:06] RESCENE (리센느) | LOVE ATTACK\n[01:43:06] ATEEZ (에이티즈) | Adrenaline\n[01:46:42] MEOVV (미야오) | BURNING UP\n[01:49:30] BABYMONSTER | WE GO UP\n[01:52:35] LE SSERAFIM | HOT\n[01:54:58] ALLDAY PROJECT | WICKED\n[01:57:34] ZICO (지코), Lilas (YOASOBI’s ikura) | DUET"
+        },
+        "defaultAudioLanguage": "ko"
+      },
+      "contentDetails": {
+        "duration": "PT2H",
+        "dimension": "2d",
+        "definition": "hd",
+        "caption": "false",
+        "licensedContent": false,
+        "regionRestriction": {
+          "blocked": [
+            "RU"
+          ]
+        },
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "statistics": {
+        "viewCount": "540552",
+        "likeCount": "2521",
+        "favoriteCount": "0",
+        "commentCount": "62"
+      }
+    },
+    {
+      "kind": "youtube#video",
+      "etag": "uuvPWJRxmFB1ZYL_nO-rufC_bE8",
+      "id": "9dDJq-Imtb0",
+      "snippet": {
+        "publishedAt": "2026-03-29T03:01:00Z",
+        "channelId": "UCrMYC52XATjygreQexj3DVw",
+        "title": "[KPOP playlist] 따라해 느좋 케이팝 노동요",
+        "description": "#케이팝 #플레이리스트 #노동요 #남돌 #여돌 #플리 #느좋 #감다살\n\n🎧ᴛɪᴍᴇʟɪɴᴇ🎧\n\n[00:00:00] Hearts2Hearts | RUDE!\n[00:03:18] izna (이즈나) | BEEP\n[00:06:01] Baby DONT Cry | Bittersweet\n[00:09:20] 투어스 | 내가 S면 넌 나의 N이 되어줘\n[00:12:08] NMIXX | Blue Valentine\n[00:15:11] VIVIZ | MANIAC\n[00:18:25] H1-KEY (하이키) | 나의 첫사랑에게 (To. My First Love)\n[00:21:53] BOYNEXTDOOR | 오늘만 I LOVE YOU\n[00:24:34] KiiiKiii (키키) | 404 (New Era)\n[00:27:32] aespa | Whiplash\n[00:30:34] LE SSERAFIM | SPAGHETTI (feat. 제이홉)\n[00:33:23] ALLDAY PROJECT | FAMOUS\n[00:36:22] BLACKPINK | 뛰어(JUMP)\n[00:39:04] MEOVV | HANDS UP\n[00:42:15] BABYMONSTER | DRIP\n[00:45:14] MARK l 1999\n[00:48:17] 프로미스나인 | WE GO\n[00:51:31] NMIXX | Roller Coaster\n[00:54:28] 피프티피프티 | Pookie\n[00:57:00] 도경수 | Popcorn",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/9dDJq-Imtb0/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/9dDJq-Imtb0/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/9dDJq-Imtb0/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/9dDJq-Imtb0/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/9dDJq-Imtb0/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "오이는빼주세요",
+        "categoryId": "10",
+        "liveBroadcastContent": "none",
+        "defaultLanguage": "ko",
+        "localized": {
+          "title": "[KPOP playlist] 따라해 느좋 케이팝 노동요",
+          "description": "#케이팝 #플레이리스트 #노동요 #남돌 #여돌 #플리 #느좋 #감다살\n\n🎧ᴛɪᴍᴇʟɪɴᴇ🎧\n\n[00:00:00] Hearts2Hearts | RUDE!\n[00:03:18] izna (이즈나) | BEEP\n[00:06:01] Baby DONT Cry | Bittersweet\n[00:09:20] 투어스 | 내가 S면 넌 나의 N이 되어줘\n[00:12:08] NMIXX | Blue Valentine\n[00:15:11] VIVIZ | MANIAC\n[00:18:25] H1-KEY (하이키) | 나의 첫사랑에게 (To. My First Love)\n[00:21:53] BOYNEXTDOOR | 오늘만 I LOVE YOU\n[00:24:34] KiiiKiii (키키) | 404 (New Era)\n[00:27:32] aespa | Whiplash\n[00:30:34] LE SSERAFIM | SPAGHETTI (feat. 제이홉)\n[00:33:23] ALLDAY PROJECT | FAMOUS\n[00:36:22] BLACKPINK | 뛰어(JUMP)\n[00:39:04] MEOVV | HANDS UP\n[00:42:15] BABYMONSTER | DRIP\n[00:45:14] MARK l 1999\n[00:48:17] 프로미스나인 | WE GO\n[00:51:31] NMIXX | Roller Coaster\n[00:54:28] 피프티피프티 | Pookie\n[00:57:00] 도경수 | Popcorn"
+        },
+        "defaultAudioLanguage": "ko"
+      },
+      "contentDetails": {
+        "duration": "PT1H",
+        "dimension": "2d",
+        "definition": "hd",
+        "caption": "false",
+        "licensedContent": false,
+        "regionRestriction": {
+          "blocked": [
+            "RU"
+          ]
+        },
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "statistics": {
+        "viewCount": "98672",
+        "likeCount": "408",
+        "favoriteCount": "0",
+        "commentCount": "12"
+      }
+    },
+    {
+      "kind": "youtube#video",
+      "etag": "ZhX1mjjplon33etpDfQD2nqt3vw",
+      "id": "AIuc9ac542c",
+      "snippet": {
+        "publishedAt": "2026-04-27T05:55:00Z",
+        "channelId": "UCcQTRi69dsVYHN3exePtZ1A",
+        "title": "[한눈에 이슈] \"이런 적은 처음…싹쓸이\"…일본 열도 뒤흔든 K팝 / KBS 2026.04.27.",
+        "description": "일본 도쿄돔에서 열린 BTS의 월드 투어 공연이 이틀간 11만 명의 관객을 동원하며 성황리에 막을 내렸습니다.\n\n이 같은 열기를 이어 지난 주말, 일본 도쿄 권역의 3대 대형 공연장에서 동방신기, 에스파, 트와이스가 각각 단독 콘서트를 개최했습니다. 이틀 동안 3개 공연장을 찾은 관객 수는 38만여 명에 달했습니다.\n\n일본 3대 공연장에서 같은 주말, 케이팝 그룹의 공연이 동시에 열린 것은 이번이 처음으로, 일본 내 케이팝의 위상을 다시 한번 확인할 수 있었습니다. \n\n자세한 내용은 '한눈에 이슈'에서 확인해 보시죠.\n\n    \n00:00 일본 3대 공연장 사상 첫 주말 ‘케이팝’ 동시 공연 / [뉴스광장] 26.04.27.\n01:30 일본 한복판서 ‘아리랑’…BTS 도쿄돔 공연 11만 명 동원 / [잇슈컬쳐] 26.04.20.\n\n▣ 제보하기\n◇ 카카오톡 : 'KBS제보' 검색\n◇ 전화 : 02-781-1234\n◇ 홈페이지 : https://goo.gl/4bWbkG\n◇ 이메일 : kbs1234@kbs.co.kr\n\nCopyright ⓒ KBS. All rights reserved. 무단 전재, 재배포 및 이용(AI 학습 포함) 금지\n\n#K팝 #BTS #트와이스 #동방신기 #에스파 #콘서트 #일본 #닛산스타디움 #도쿄돔 #도쿄국립경기장 #해외투어 #아리랑",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/AIuc9ac542c/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/AIuc9ac542c/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/AIuc9ac542c/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/AIuc9ac542c/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/AIuc9ac542c/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "KBS News",
+        "tags": [
+          "KBS",
+          "KBS NEWS",
+          "KBS뉴스",
+          "NEWS"
+        ],
+        "categoryId": "25",
+        "liveBroadcastContent": "none",
+        "defaultLanguage": "ko",
+        "localized": {
+          "title": "[한눈에 이슈] \"이런 적은 처음…싹쓸이\"…일본 열도 뒤흔든 K팝 / KBS 2026.04.27.",
+          "description": "일본 도쿄돔에서 열린 BTS의 월드 투어 공연이 이틀간 11만 명의 관객을 동원하며 성황리에 막을 내렸습니다.\n\n이 같은 열기를 이어 지난 주말, 일본 도쿄 권역의 3대 대형 공연장에서 동방신기, 에스파, 트와이스가 각각 단독 콘서트를 개최했습니다. 이틀 동안 3개 공연장을 찾은 관객 수는 38만여 명에 달했습니다.\n\n일본 3대 공연장에서 같은 주말, 케이팝 그룹의 공연이 동시에 열린 것은 이번이 처음으로, 일본 내 케이팝의 위상을 다시 한번 확인할 수 있었습니다. \n\n자세한 내용은 '한눈에 이슈'에서 확인해 보시죠.\n\n    \n00:00 일본 3대 공연장 사상 첫 주말 ‘케이팝’ 동시 공연 / [뉴스광장] 26.04.27.\n01:30 일본 한복판서 ‘아리랑’…BTS 도쿄돔 공연 11만 명 동원 / [잇슈컬쳐] 26.04.20.\n\n▣ 제보하기\n◇ 카카오톡 : 'KBS제보' 검색\n◇ 전화 : 02-781-1234\n◇ 홈페이지 : https://goo.gl/4bWbkG\n◇ 이메일 : kbs1234@kbs.co.kr\n\nCopyright ⓒ KBS. All rights reserved. 무단 전재, 재배포 및 이용(AI 학습 포함) 금지\n\n#K팝 #BTS #트와이스 #동방신기 #에스파 #콘서트 #일본 #닛산스타디움 #도쿄돔 #도쿄국립경기장 #해외투어 #아리랑"
+        },
+        "defaultAudioLanguage": "ko"
+      },
+      "contentDetails": {
+        "duration": "PT2M43S",
+        "dimension": "2d",
+        "definition": "hd",
+        "caption": "false",
+        "licensedContent": true,
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "statistics": {
+        "viewCount": "25608",
+        "likeCount": "195",
+        "favoriteCount": "0",
+        "commentCount": "31"
+      }
+    },
+    {
+      "kind": "youtube#video",
+      "etag": "Bz3KejTCVEOPNj3mWgw1A8wObY0",
+      "id": "B-rpmF1qxNw",
+      "snippet": {
+        "publishedAt": "2026-03-24T03:00:00Z",
+        "channelId": "UCyFfGY3CzU_Sb8lE-cljEcQ",
+        "title": "2026년 4월 여돌 노래모음 | 🔥 KPOP PLAYLIST",
+        "description": "#걸그룹 #케이팝 #플리 \n\n구독과 좋아요 댓글은 다음영상 제작에 큰 힘이 됩니다.\n\n 𝑻𝒊𝒎𝒆𝑳𝒊𝒏𝒆\n[0:00] YENA (최예나) - 캐치 캐치\n[3:03] Hearts2Hearts (하츠투하츠) - RUDE!\n[6:24] KiiiKiii (키키) - 404 (New Era)\n[9:23] 유나(ITZY) - Ice Cream\n[12:12] IVE(아이브) - BLACKHOLE\n[15:29] H1-KEY (하이키) - 나의 첫사랑에게\n[18:56] LE SSERAFIM - SPAGHETTI\n[21:42] KiiiKiii (키키) - Delulu\n[24:04] NMIXX(엔믹스) - TIC TIC (feat. Pabllo Vittar)\n[26:18] BABYMONSTER - PSYCHO\n[29:33] BLACKPINK - GO\n[32:45] i-dle (아이들) - Mono (Feat. skaiwater)\n[35:32] 아이브 (IVE) - BANG BANG\n[38:28] RESCENE (리센느) - Pinball\n[41:37] CHUU (츄) – XO, My Cyberlove\n[44:58] Apink (에이핑크) - Love Me More\n[48:09] ILLIT - NOT ME\n[50:41] MEOVV (미야오) - BURNING UP\n[53:30] NMIXX (엔믹스) - Blue Valentine",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/B-rpmF1qxNw/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/B-rpmF1qxNw/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/B-rpmF1qxNw/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/B-rpmF1qxNw/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/B-rpmF1qxNw/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "달플리 𝑷𝒍𝒂𝒚𝒍𝒊𝒔𝒕 ",
+        "categoryId": "10",
+        "liveBroadcastContent": "none",
+        "defaultLanguage": "ko",
+        "localized": {
+          "title": "2026년 4월 여돌 노래모음 | 🔥 KPOP PLAYLIST",
+          "description": "#걸그룹 #케이팝 #플리 \n\n구독과 좋아요 댓글은 다음영상 제작에 큰 힘이 됩니다.\n\n 𝑻𝒊𝒎𝒆𝑳𝒊𝒏𝒆\n[0:00] YENA (최예나) - 캐치 캐치\n[3:03] Hearts2Hearts (하츠투하츠) - RUDE!\n[6:24] KiiiKiii (키키) - 404 (New Era)\n[9:23] 유나(ITZY) - Ice Cream\n[12:12] IVE(아이브) - BLACKHOLE\n[15:29] H1-KEY (하이키) - 나의 첫사랑에게\n[18:56] LE SSERAFIM - SPAGHETTI\n[21:42] KiiiKiii (키키) - Delulu\n[24:04] NMIXX(엔믹스) - TIC TIC (feat. Pabllo Vittar)\n[26:18] BABYMONSTER - PSYCHO\n[29:33] BLACKPINK - GO\n[32:45] i-dle (아이들) - Mono (Feat. skaiwater)\n[35:32] 아이브 (IVE) - BANG BANG\n[38:28] RESCENE (리센느) - Pinball\n[41:37] CHUU (츄) – XO, My Cyberlove\n[44:58] Apink (에이핑크) - Love Me More\n[48:09] ILLIT - NOT ME\n[50:41] MEOVV (미야오) - BURNING UP\n[53:30] NMIXX (엔믹스) - Blue Valentine"
+        },
+        "defaultAudioLanguage": "ko"
+      },
+      "contentDetails": {
+        "duration": "PT56M36S",
+        "dimension": "2d",
+        "definition": "hd",
+        "caption": "false",
+        "licensedContent": false,
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "statistics": {
+        "viewCount": "342661",
+        "likeCount": "1664",
+        "favoriteCount": "0",
+        "commentCount": "41"
+      }
+    }
+  ],
+  "pageInfo": {
+    "totalResults": 5,
+    "resultsPerPage": 5
+  }
+}
