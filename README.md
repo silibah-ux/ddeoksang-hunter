@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OutlierScope (떡상헌터)
 
-## Getting Started
+YouTube 채널의 평균 조회수 대비 비정상적으로 잘 터진 "떡상" 영상을 자동으로 발굴해 보여주는 도구.
 
-First, run the development server:
+## 앱 실행
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+처음 셋업할 때만 추가로:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# 1. Docker Desktop이 실행 중이어야 함
+# 2. Postgres 컨테이너 + 마이그레이션 + seed
+npm install
+npm run db:up
+npm run db:reset
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# 3. 환경변수 — .env.example을 참고해 .env.local 작성 (YouTube API 키 필수)
+cp .env.example .env.local
+# YOUTUBE_API_KEY=... 등 채우기
 
-## Learn More
+# 4. 개발 서버
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+http://localhost:3000 에서 확인.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 필수 환경변수
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `DATABASE_URL` — Postgres 연결 문자열. 로컬은 `postgresql://postgres:postgres@localhost:5432/outlierscope`
+- `YOUTUBE_API_KEY` — Google Cloud Console에서 YouTube Data API v3 활성화 후 발급
 
-## Deploy on Vercel
+선택:
+- `YOUTUBE_API_KEY_BACKUP` — 일일 쿼터 초과 시 자동 전환
+- `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` — 미설정 시 캐싱/쿼터 추적 비활성 (graceful degrade)
+- `CRON_SECRET` — Vercel Cron 인증
+- `NEXT_PUBLIC_USE_MOCK_DATA=true` — 실제 API 호출 없이 mock 데이터로 화면 확인
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## DB 스크립트
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| 스크립트 | 동작 |
+|---------|------|
+| `npm run db:up` | Postgres 컨테이너 시작 |
+| `npm run db:down` | 컨테이너 중지 (데이터 유지) |
+| `npm run db:reset` | 데이터 삭제 후 재시작 + 마이그레이션 + seed |
+| `npm run db:seed` | seed 데이터 재투입 |
+| `npm run db:studio` | Prisma Studio로 DB GUI |
+
+## 배포
+
+`git push origin main` → Vercel 자동 빌드. 프로덕션 alias는 `ddeoksang-hunter.vercel.app`.
+
+## 더 자세히
+
+- 아키텍처/제품 정의: [`PLAN.md`](./PLAN.md)
+- 개발 운영 가이드: [`CLAUDE.md`](./CLAUDE.md)
+- YouTube API 컴플라이언스 문서: [`docs/compliance/`](./docs/compliance/)
