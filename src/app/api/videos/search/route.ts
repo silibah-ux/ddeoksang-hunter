@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { SearchParams } from "@/types";
 import { filterMockData } from "@/lib/mock-data";
 import { searchVideos } from "@/lib/youtube/service";
+import { QuotaExceededError, YouTubeAPIError } from "@/lib/youtube/client";
 
 // This route uses request.url — must be rendered on demand
 export const dynamic = "force-dynamic";
@@ -44,6 +45,23 @@ export async function GET(request: Request) {
     const result = await searchVideos(params, pageToken);
     return NextResponse.json(result);
   } catch (error) {
+    if (error instanceof QuotaExceededError) {
+      return NextResponse.json(
+        {
+          error: "QUOTA_EXCEEDED",
+          message:
+            "오늘의 YouTube API 할당량을 모두 사용했습니다. 자정(태평양 시간) 이후 다시 시도해주세요.",
+        },
+        { status: 403 }
+      );
+    }
+    if (error instanceof YouTubeAPIError) {
+      console.error("YouTube API error:", error.status, error.message);
+      return NextResponse.json(
+        { error: "YouTube API failed", status: error.status },
+        { status: error.status >= 400 && error.status < 600 ? error.status : 502 }
+      );
+    }
     console.error("Video search error:", error);
     return NextResponse.json(
       { error: "Failed to search videos" },

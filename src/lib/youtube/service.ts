@@ -1,5 +1,5 @@
 import type { Video, Channel, SearchParams, SearchResult } from "@/types";
-import { youtubeGet } from "./client";
+import { youtubeGet, QuotaExceededError } from "./client";
 import type {
   YouTubeSearchResponse,
   YouTubeVideoResponse,
@@ -13,8 +13,11 @@ import {
   isSuspectedAd,
 } from "@/lib/scoring";
 import { parseDuration } from "@/lib/format";
-import { withCache, trackQuotaUsage } from "@/lib/redis";
+import { withCache, trackQuotaUsage, getRemainingQuota } from "@/lib/redis";
 import { REGION_OPTIONS } from "@/lib/constants";
+
+// search.list(100) + videos.list(1) + channels.list(1)
+const SEARCH_QUOTA_COST = 102;
 
 function getPeriodDate(period: string): string | undefined {
   const days: Record<string, number> = {
@@ -36,6 +39,14 @@ export async function searchVideos(
 
   // Core fetch logic (shared between cached first page and uncached next pages)
   const fetchVideos = async (): Promise<SearchResult> => {
+    // Pre-check quota before spending units. Cache hits skip this entirely.
+    const remaining = await getRemainingQuota();
+    if (remaining < SEARCH_QUOTA_COST) {
+      throw new QuotaExceededError(
+        `Remaining quota ${remaining} below per-search cost ${SEARCH_QUOTA_COST}`
+      );
+    }
+
     // 1. Search for videos — use 'relevance' order for diverse results
     //    'viewCount' heavily favors shorts; 'relevance' gives a mix
     const regionConfig = REGION_OPTIONS.find((r) => r.value === region);
