@@ -21,7 +21,7 @@ YouTube 채널의 평균 조회수 대비 비정상적으로 잘 터진 "떡상"
 |------|------|
 | `/` | 검색 홈. 키워드 입력 + 필터(카테고리/기간/outlier 임계값)로 YouTube 영상을 가져와 outlier 점수가 매겨진 카드 그리드로 표시 |
 | `/curated` | 큐레이션 페이지. cron이 매일 03:00 KST에 미리 수집해둔 떡상 영상 풀. 검색 없이 둘러보는 진입점 |
-| `/favorites` | 즐겨찾기. localStorage 기반(무가입), 사용자가 ★ 찍은 영상 모음 |
+| `/favorites` | 즐겨찾기. localStorage 기반(무가입), 사용자가 ♥ 찍은 영상 모음 |
 | 영상 상세 모달 | 카드 클릭 시 오픈. 풀 메타데이터(태그/설명/공개일/duration), outlier 배지·engagement 등급, YouTube 원본 링크 |
 | `/privacy` | 개인정보처리방침. YouTube API Services 컴플라이언스 요건 |
 | `/terms` | 서비스 이용약관. 컴플라이언스 요건 |
@@ -31,7 +31,7 @@ YouTube 채널의 평균 조회수 대비 비정상적으로 잘 터진 "떡상"
 - `GET /api/videos/[id]` — 단일 영상 상세
 - `GET /api/videos/curated` — 큐레이션 풀 조회
 - `POST /api/cron/collect` — 큐레이션 수집 (Vercel Cron 전용)
-- `POST /api/cron/cleanup` — 30일 지난 데이터 삭제 (컴플라이언스)
+- `POST /api/cron/cleanup` — 90일 지난 데이터 삭제 (컴플라이언스, 수동 실행용 — 정기 cleanup은 `/api/cron/collect` 내부에서 자동 수행)
 
 ## 4. 기술 스택
 
@@ -43,7 +43,7 @@ YouTube 채널의 평균 조회수 대비 비정상적으로 잘 터진 "떡상"
 - **External API**: YouTube Data API v3 (search, videos, channels)
 - **Scheduler**: Vercel Cron — 매일 03:00 KST에 `/api/cron/collect` 트리거
 - **Deploy**: Vercel (alias: `ddeoksang-hunter.vercel.app`)
-- **Compliance**: YouTube API Services 약관 — 30일 자동 삭제, Privacy/Terms 노출, RLS로 PostgREST 차단
+- **Compliance**: YouTube API Services 약관 — 90일 자동 삭제, Privacy/Terms 노출, RLS로 PostgREST 차단
 
 ## 5. "완성"의 정의 — 체크리스트
 
@@ -61,7 +61,7 @@ YouTube 채널의 평균 조회수 대비 비정상적으로 잘 터진 "떡상"
 - [x] `/curated`에서 검색 없이 큐레이션된 영상을 본다
 
 **즐겨찾기**
-- [x] 영상에 ★을 눌러 즐겨찾기에 추가·해제한다
+- [x] 영상의 ♥ 버튼을 눌러 즐겨찾기에 추가·해제한다
 - [x] `/favorites`에서 저장한 영상을 본다 (localStorage 영속)
 
 **성능·운영**
