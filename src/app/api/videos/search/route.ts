@@ -14,15 +14,23 @@ function shouldUseMockData(): boolean {
   );
 }
 
+function parseNonNegativeInt(raw: string | null): number {
+  if (!raw) return 0;
+  const n = Number.parseInt(raw, 10);
+  return Number.isFinite(n) && n >= 0 ? n : 0;
+}
+
 export async function GET(request: Request) {
   try {
     const { searchParams: sp } = new URL(request.url);
+
+    const minScore = parseNonNegativeInt(sp.get("minScore"));
 
     const params: SearchParams = {
       q: sp.get("q") || "",
       category: sp.get("category") || "all",
       sort: "outlier",
-      minScore: 0,
+      minScore,
       subRange: "any",
       period: (sp.get("period") || "all") as "7d" | "30d" | "90d" | "365d" | "all",
       duration: "any",
@@ -35,15 +43,27 @@ export async function GET(request: Request) {
     if (shouldUseMockData()) {
       // In mock mode, return all videos (no pagination limit)
       const result = filterMockData({ ...params, page: 1 });
+      const videos =
+        minScore > 0
+          ? result.videos.filter((v) => (v.outlierScore ?? 0) >= minScore)
+          : result.videos;
       return NextResponse.json({
-        videos: result.videos,
-        totalCount: result.totalCount,
+        videos,
+        totalCount: videos.length,
         hasMore: false,
       });
     }
 
     const result = await searchVideos(params, pageToken);
-    return NextResponse.json(result);
+    const videos =
+      minScore > 0
+        ? result.videos.filter((v) => (v.outlierScore ?? 0) >= minScore)
+        : result.videos;
+    return NextResponse.json({
+      ...result,
+      videos,
+      totalCount: videos.length,
+    });
   } catch (error) {
     if (error instanceof QuotaExceededError) {
       return NextResponse.json(
