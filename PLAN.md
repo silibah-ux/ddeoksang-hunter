@@ -71,7 +71,7 @@ YouTube 채널의 평균 조회수 대비 비정상적으로 잘 터진 "떡상"
 
 **컴플라이언스·보안**
 - [x] Privacy / Terms 페이지가 노출되고 YouTube API Services 요건을 충족한다
-- [x] 30일 지난 데이터는 cron으로 자동 삭제된다
+- [x] 90일 지난 데이터는 cron으로 자동 삭제된다 (`RETENTION_DAYS=90` — Privacy 페이지 명시 기간과 일치)
 - [x] Supabase public 스키마 테이블에 RLS가 켜져 PostgREST 무단 접근이 차단된다
 
 **향후 (out of scope, 참고)**
