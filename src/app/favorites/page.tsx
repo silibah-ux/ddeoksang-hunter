@@ -7,8 +7,11 @@ import { VideoDetailModal } from "@/components/video/video-detail-modal";
 import { useFavorites } from "@/hooks/use-favorites";
 import type { Video, SortOption } from "@/types";
 import { SORT_OPTIONS } from "@/lib/constants";
+import { useLocale, useLabel } from "@/lib/i18n/context";
 
 export default function FavoritesPage() {
+  const { t } = useLocale();
+  const lbl = useLabel();
   const { favorites, hydrated, clearAll, count } = useFavorites();
   const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
   const [sort, setSort] = useState<SortOption>("outlier");
@@ -32,7 +35,7 @@ export default function FavoritesPage() {
   }, [favorites, sort]);
 
   const handleClearAll = () => {
-    if (confirm(`즐겨찾기 ${count}개를 모두 삭제할까요?`)) {
+    if (confirm(t.favorites.confirmClearAll(count))) {
       clearAll();
     }
   };
@@ -43,16 +46,16 @@ export default function FavoritesPage() {
         {/* Header — SSR에서도 렌더링되도록 hydrated 체크 제거 */}
         <div className="text-center">
           <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-            내 사냥 노트 📝
+            {t.favorites.heroTitle} 📝
           </h1>
           <p className="mt-1.5 text-sm text-[rgba(255,255,255,0.35)]">
-            {hydrated ? `저장한 떡상 영상 ${count}개` : "로딩 중..."}
+            {hydrated ? t.favorites.heroSubtitle(count) : t.favorites.loading}
           </p>
         </div>
 
         {!hydrated && (
           <div className="py-20 text-center text-[rgba(255,255,255,0.3)]">
-            저장된 영상을 불러오는 중입니다...
+            {t.favorites.loadingDetail}
           </div>
         )}
         {hydrated && (<>
@@ -68,7 +71,7 @@ export default function FavoritesPage() {
             >
               {SORT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value} className="bg-[#0a0a0e] text-white">
-                  {opt.label}
+                  {lbl(opt)}
                 </option>
               ))}
             </select>
@@ -76,7 +79,7 @@ export default function FavoritesPage() {
               onClick={handleClearAll}
               className="rounded-lg border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.03)] px-3 py-2 text-sm text-[rgba(255,255,255,0.5)] transition-colors hover:border-accent-red/30 hover:text-accent-red"
             >
-              전체 삭제
+              {t.favorites.clearAll}
             </button>
           </div>
         )}
@@ -86,16 +89,16 @@ export default function FavoritesPage() {
           <div className="flex flex-col items-center justify-center py-20">
             <div className="text-5xl">🎯</div>
             <p className="mt-4 text-lg font-medium text-[rgba(255,255,255,0.45)]">
-              아직 잡은 떡상이 없어요
+              {t.favorites.emptyTitle}
             </p>
             <p className="mt-2 text-sm text-[rgba(255,255,255,0.25)]">
-              영상 카드의 하트 아이콘으로 사냥감을 저장해보세요
+              {t.favorites.emptyHint}
             </p>
             <a
               href="/"
               className="mt-6 rounded-xl border border-accent-red/30 bg-accent-red/5 px-6 py-2.5 text-sm font-medium text-accent-red transition-colors hover:bg-accent-red/10"
             >
-              떡상 사냥 시작
+              {t.favorites.startHunting}
             </a>
           </div>
         ) : (

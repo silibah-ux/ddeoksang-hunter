@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale } from "@/lib/i18n/context";
 
 export function ScoreInfo() {
   const [open, setOpen] = useState(false);
+  const { t } = useLocale();
 
   return (
     <div className="text-xs">
@@ -16,7 +18,7 @@ export function ScoreInfo() {
           <path d="M12 16v-4" />
           <path d="M12 8h.01" />
         </svg>
-        점수 계산 방식
+        {t.scoreInfo.toggle}
         <svg
           width="12"
           height="12"
@@ -33,11 +35,11 @@ export function ScoreInfo() {
       {open && (
         <div className="mt-3 grid gap-3 rounded-lg bg-[rgba(255,255,255,0.03)] p-4 text-[rgba(255,255,255,0.5)] sm:grid-cols-2">
           <div>
-            <h4 className="mb-1 font-semibold text-white">떡상 점수</h4>
+            <h4 className="mb-1 font-semibold text-white">{t.scoreInfo.outlierTitle}</h4>
             <p className="leading-relaxed">
-              채널 평균 조회수 대비 해당 영상의 성과 배수.
-              <span className="text-accent-red"> 좋아요와 댓글</span>이 높을수록 보정 점수가 올라감.
-              댓글은 좋아요보다 2배 가중치.
+              {t.scoreInfo.outlierBodyBefore}
+              <span className="text-accent-red">{t.scoreInfo.outlierBodyHighlight}</span>
+              {t.scoreInfo.outlierBodyAfter}
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               <span className="rounded bg-gradient-to-r from-[#FF2D55] to-[#FF9500] px-1.5 py-0.5 text-[10px] font-bold text-white">MEGA 100x+</span>
@@ -47,10 +49,11 @@ export function ScoreInfo() {
             </div>
           </div>
           <div>
-            <h4 className="mb-1 font-semibold text-white">참여율</h4>
+            <h4 className="mb-1 font-semibold text-white">{t.scoreInfo.engagementTitle}</h4>
             <p className="leading-relaxed">
-              시청자 반응도. (좋아요 + 댓글×2) / 조회수.
-              <span className="text-accent-red"> 광고 영상</span>은 조회수 대비 참여율이 0.3% 미만으로 자동 제외됨.
+              {t.scoreInfo.engagementBodyBefore}
+              <span className="text-accent-red">{t.scoreInfo.engagementBodyHighlight}</span>
+              {t.scoreInfo.engagementBodyAfter}
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               <span className="rounded px-1.5 py-0.5 text-[10px] font-bold" style={{ background: "#FFD70020", color: "#FFD700" }}>S 15%+</span>
@@ -61,7 +64,7 @@ export function ScoreInfo() {
             </div>
           </div>
           <div className="sm:col-span-2 border-t border-[rgba(255,255,255,0.06)] pt-2 text-[11px] text-[rgba(255,255,255,0.3)]">
-            자동 제외: 구독자 100명 미만 · 조회수 500 미만 · 참여율 0.3% 미만 (광고 의심)
+            {t.scoreInfo.autoExclude}
           </div>
         </div>
       )}

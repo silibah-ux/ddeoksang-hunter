@@ -77,6 +77,44 @@ const ko = {
     stock: "주식",
     cooking: "요리",
   },
+  scoreInfo: {
+    toggle: "점수 계산 방식",
+    outlierTitle: "떡상 점수",
+    outlierBodyBefore: "채널 평균 조회수 대비 해당 영상의 성과 배수. ",
+    outlierBodyHighlight: "좋아요와 댓글",
+    outlierBodyAfter:
+      "이 높을수록 보정 점수가 올라감. 댓글은 좋아요보다 2배 가중치.",
+    engagementTitle: "참여율",
+    engagementBodyBefore: "시청자 반응도. (좋아요 + 댓글×2) / 조회수. ",
+    engagementBodyHighlight: "광고 영상",
+    engagementBodyAfter:
+      "은 조회수 대비 참여율이 0.3% 미만으로 자동 제외됨.",
+    autoExclude:
+      "자동 제외: 구독자 100명 미만 · 조회수 500 미만 · 참여율 0.3% 미만 (광고 의심)",
+  },
+  curated: {
+    heroTitle: "오늘의 떡상",
+    heroSubtitle: "매일 자동 수집되는 고품질 떡상 영상 모음",
+    fetchFailed: "조회 실패",
+    score30: "점수 30+",
+    score50: "점수 50+ (HIGH)",
+    score100: "점수 100+ (MEGA)",
+    collected: (n: number) => `${n}개 수집됨`,
+    cronSchedule:
+      "큐레이션 데이터는 매일 자정(UTC 18:00 = KST 03:00)에 자동 수집됩니다.",
+    firstRunHint: "첫 수집이 완료되지 않았다면 빈 상태로 보일 수 있어요.",
+  },
+  favorites: {
+    heroTitle: "내 사냥 노트",
+    heroSubtitle: (n: number) => `저장한 떡상 영상 ${n}개`,
+    loading: "로딩 중...",
+    loadingDetail: "저장된 영상을 불러오는 중입니다...",
+    clearAll: "전체 삭제",
+    confirmClearAll: (n: number) => `즐겨찾기 ${n}개를 모두 삭제할까요?`,
+    emptyTitle: "아직 잡은 떡상이 없어요",
+    emptyHint: "영상 카드의 하트 아이콘으로 사냥감을 저장해보세요",
+    startHunting: "떡상 사냥 시작",
+  },
 };
 
 const en: typeof ko = {
@@ -154,6 +192,49 @@ const en: typeof ko = {
     vlog: "Vlog",
     stock: "Stocks",
     cooking: "Cooking",
+  },
+  scoreInfo: {
+    toggle: "How scores are calculated",
+    outlierTitle: "Outlier score",
+    outlierBodyBefore:
+      "Performance multiple vs. the channel's average views. Higher ",
+    outlierBodyHighlight: "likes and comments",
+    outlierBodyAfter:
+      " lift the adjusted score. Comments are weighted 2× compared to likes.",
+    engagementTitle: "Engagement rate",
+    engagementBodyBefore:
+      "Viewer reaction rate. (Likes + Comments×2) / Views. ",
+    engagementBodyHighlight: "Promoted videos",
+    engagementBodyAfter:
+      " with engagement below 0.3% are auto-excluded.",
+    autoExclude:
+      "Auto-excluded: under 100 subscribers · under 500 views · engagement below 0.3% (likely promoted)",
+  },
+  curated: {
+    heroTitle: "Today's outliers",
+    heroSubtitle: "Daily auto-curated high-quality outlier videos",
+    fetchFailed: "Failed to load",
+    score30: "Score 30+",
+    score50: "Score 50+ (HIGH)",
+    score100: "Score 100+ (MEGA)",
+    collected: (n: number) => `${n} collected`,
+    cronSchedule:
+      "Curated data is auto-collected daily at UTC 18:00 (KST 03:00).",
+    firstRunHint:
+      "If the first run hasn't completed, this may appear empty for a while.",
+  },
+  favorites: {
+    heroTitle: "My hunt log",
+    heroSubtitle: (n: number) =>
+      `${n} saved outlier${n === 1 ? "" : "s"}`,
+    loading: "Loading...",
+    loadingDetail: "Loading your saved videos...",
+    clearAll: "Clear all",
+    confirmClearAll: (n: number) =>
+      `Remove all ${n} favorite${n === 1 ? "" : "s"}?`,
+    emptyTitle: "No outliers caught yet",
+    emptyHint: "Tap the heart on any video card to save it",
+    startHunting: "Start hunting",
   },
 };
 

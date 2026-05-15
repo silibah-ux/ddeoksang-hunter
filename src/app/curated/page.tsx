@@ -6,6 +6,7 @@ import { VideoGrid } from "@/components/video/video-grid";
 import { VideoDetailModal } from "@/components/video/video-detail-modal";
 import type { Video, SortOption } from "@/types";
 import { SORT_OPTIONS, ITEMS_PER_PAGE } from "@/lib/constants";
+import { useLocale, useLabel } from "@/lib/i18n/context";
 
 interface CuratedResponse {
   videos: Video[];
@@ -17,6 +18,8 @@ interface CuratedResponse {
 }
 
 export default function CuratedPage() {
+  const { t } = useLocale();
+  const lbl = useLabel();
   const [videos, setVideos] = useState<Video[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -31,7 +34,7 @@ export default function CuratedPage() {
     fetch(`/api/videos/curated?minScore=${minScore}&limit=100`)
       .then(async (res) => {
         const data = (await res.json()) as CuratedResponse;
-        if (!res.ok) throw new Error(data.error || "조회 실패");
+        if (!res.ok) throw new Error(data.error || t.curated.fetchFailed);
         return data;
       })
       .then((data) => {
@@ -74,10 +77,10 @@ export default function CuratedPage() {
         {/* Hero */}
         <div className="text-center">
           <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-            오늘의 떡상 🔥
+            {t.curated.heroTitle} 🔥
           </h1>
           <p className="mt-1.5 text-sm text-[rgba(255,255,255,0.35)]">
-            매일 자동 수집되는 고품질 떡상 영상 모음
+            {t.curated.heroSubtitle}
           </p>
         </div>
 
@@ -90,7 +93,7 @@ export default function CuratedPage() {
           >
             {SORT_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value} className="bg-[#0a0a0e] text-white">
-                {opt.label}
+                {lbl(opt)}
               </option>
             ))}
           </select>
@@ -99,13 +102,13 @@ export default function CuratedPage() {
             onChange={(e) => setMinScore(Number(e.target.value))}
             className="rounded-lg border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.03)] px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-accent-red"
           >
-            <option value="30" className="bg-[#0a0a0e] text-white">점수 30+</option>
-            <option value="50" className="bg-[#0a0a0e] text-white">점수 50+ (HIGH)</option>
-            <option value="100" className="bg-[#0a0a0e] text-white">점수 100+ (MEGA)</option>
+            <option value="30" className="bg-[#0a0a0e] text-white">{t.curated.score30}</option>
+            <option value="50" className="bg-[#0a0a0e] text-white">{t.curated.score50}</option>
+            <option value="100" className="bg-[#0a0a0e] text-white">{t.curated.score100}</option>
           </select>
           {!loading && !error && (
             <span className="ml-auto text-xs text-[rgba(255,255,255,0.25)]">
-              {sortedVideos.length}개 수집됨
+              {t.curated.collected(sortedVideos.length)}
             </span>
           )}
         </div>
@@ -116,9 +119,9 @@ export default function CuratedPage() {
             <p className="text-2xl">⏳</p>
             <p className="mt-2 text-sm font-medium text-accent-red">{error}</p>
             <p className="mt-2 text-xs text-[rgba(255,255,255,0.4)]">
-              큐레이션 데이터는 매일 자정(UTC 18:00 = KST 03:00)에 자동 수집됩니다.
+              {t.curated.cronSchedule}
               <br />
-              첫 수집이 완료되지 않았다면 빈 상태로 보일 수 있어요.
+              {t.curated.firstRunHint}
             </p>
           </div>
         )}
@@ -138,7 +141,7 @@ export default function CuratedPage() {
                   onClick={() => setDisplayCount((n) => n + ITEMS_PER_PAGE)}
                   className="rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.03)] px-8 py-3 text-sm font-medium text-[rgba(255,255,255,0.6)] transition-colors hover:bg-[rgba(255,255,255,0.06)] hover:text-white"
                 >
-                  더 보기
+                  {t.home.loadMore}
                 </button>
               </div>
             )}
