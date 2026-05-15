@@ -6,22 +6,29 @@ import { formatNumber, formatDuration, formatRelativeTime } from "@/lib/format";
 import { OutlierBadge } from "./outlier-badge";
 import { EngagementBadge } from "./engagement-badge";
 import { useFavorites } from "@/hooks/use-favorites";
+import { useLocale } from "@/lib/i18n/context";
 
 interface VideoCardProps {
   video: Video;
   onClick: (video: Video) => void;
 }
 
-function getDurationLabel(seconds: number): { label: string; color: string } | null {
-  if (seconds < 60) return { label: "숏츠", color: "bg-accent-purple" };
-  if (seconds >= 1200) return { label: "롱폼", color: "bg-accent-blue" };
+type DurationKind = "shorts" | "longForm" | null;
+function getDurationKind(seconds: number): DurationKind {
+  if (seconds < 60) return "shorts";
+  if (seconds >= 1200) return "longForm";
   return null;
 }
+const DURATION_COLOR: Record<NonNullable<DurationKind>, string> = {
+  shorts: "bg-accent-purple",
+  longForm: "bg-accent-blue",
+};
 
 export function VideoCard({ video, onClick }: VideoCardProps) {
-  const durationLabel = getDurationLabel(video.durationSeconds);
+  const durationKind = getDurationKind(video.durationSeconds);
   const { isFavorite, toggleFavorite, hydrated } = useFavorites();
   const favorited = hydrated && isFavorite(video.id);
+  const { t } = useLocale();
 
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -55,15 +62,15 @@ export function VideoCard({ video, onClick }: VideoCardProps) {
           {formatDuration(video.durationSeconds)}
         </span>
         {/* Shorts / Long badge */}
-        {durationLabel && (
-          <span className={`absolute top-2 left-2 rounded px-1.5 py-0.5 text-[10px] font-bold text-white ${durationLabel.color}`}>
-            {durationLabel.label}
+        {durationKind && (
+          <span className={`absolute top-2 left-2 rounded px-1.5 py-0.5 text-[10px] font-bold text-white ${DURATION_COLOR[durationKind]}`}>
+            {durationKind === "shorts" ? t.card.shorts : t.card.longForm}
           </span>
         )}
         {/* Favorite button */}
         <button
           onClick={handleFavoriteClick}
-          aria-label={favorited ? "즐겨찾기 해제" : "즐겨찾기 추가"}
+          aria-label={favorited ? t.card.removeFavorite : t.card.addFavorite}
           className={`absolute top-2 right-2 flex size-8 items-center justify-center rounded-full backdrop-blur-sm transition-all ${
             favorited
               ? "bg-accent-red/90 text-white hover:bg-accent-red"
@@ -85,7 +92,7 @@ export function VideoCard({ video, onClick }: VideoCardProps) {
         <p className="mt-1.5 text-xs text-[rgba(255,255,255,0.45)]">
           {video.channel.title}
           <span className="mx-1 text-[rgba(255,255,255,0.15)]">&middot;</span>
-          구독자 {formatNumber(video.channel.subscriberCount)}
+          {t.card.subscribers(formatNumber(video.channel.subscriberCount))}
         </p>
 
         {/* Stats row */}

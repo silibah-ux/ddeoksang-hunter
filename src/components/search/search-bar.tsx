@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
+import { useLocale } from "@/lib/i18n/context";
 
 interface SearchBarProps {
   value: string;
@@ -11,6 +12,7 @@ interface SearchBarProps {
 
 export function SearchBar({ value, onChange, onSearch }: SearchBarProps) {
   const [localValue, setLocalValue] = useState(value);
+  const { t } = useLocale();
 
   const handleSubmit = () => {
     onChange(localValue);
@@ -34,7 +36,7 @@ export function SearchBar({ value, onChange, onSearch }: SearchBarProps) {
       </button>
       <Input
         type="text"
-        placeholder="키워드 입력 후 Enter (빈 칸이면 전체 떡상 사냥)"
+        placeholder={t.search.placeholder}
         value={localValue}
         onChange={(e) => setLocalValue(e.target.value)}
         onKeyDown={(e) => {

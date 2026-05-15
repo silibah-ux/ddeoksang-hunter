@@ -13,6 +13,7 @@ import { OutlierBadge } from "./outlier-badge";
 import { EngagementBadge } from "./engagement-badge";
 import { OUTLIER_BADGES } from "@/lib/constants";
 import { useFavorites } from "@/hooks/use-favorites";
+import { useLocale } from "@/lib/i18n/context";
 
 interface VideoDetailModalProps {
   video: Video | null;
@@ -22,6 +23,7 @@ interface VideoDetailModalProps {
 
 export function VideoDetailModal({ video, open, onClose }: VideoDetailModalProps) {
   const { isFavorite, toggleFavorite, hydrated } = useFavorites();
+  const { t } = useLocale();
   if (!video) return null;
 
   const favorited = hydrated && isFavorite(video.id);
@@ -57,14 +59,14 @@ export function VideoDetailModal({ video, open, onClose }: VideoDetailModalProps
           <div>
             <p className="font-semibold text-white">{video.channel.title}</p>
             <p className="text-xs text-[rgba(255,255,255,0.45)]">
-              구독자 {formatNumber(video.channel.subscriberCount)}
+              {t.card.subscribers(formatNumber(video.channel.subscriberCount))}
               <span className="mx-1">&middot;</span>
-              영상 {video.channel.videoCount}개
+              {t.modal.videoCount(video.channel.videoCount)}
             </p>
           </div>
           <button
             onClick={() => toggleFavorite(video)}
-            aria-label={favorited ? "즐겨찾기 해제" : "즐겨찾기 추가"}
+            aria-label={favorited ? t.card.removeFavorite : t.card.addFavorite}
             className={`ml-auto flex size-10 shrink-0 items-center justify-center rounded-lg border transition-colors ${
               favorited
                 ? "border-accent-red/40 bg-accent-red/15 text-accent-red hover:bg-accent-red/25"
@@ -81,7 +83,7 @@ export function VideoDetailModal({ video, open, onClose }: VideoDetailModalProps
             rel="noopener noreferrer"
             className="rounded-lg bg-accent-red px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-red/80"
           >
-            YouTube에서 보기
+            {t.card.watchOnYoutube}
           </a>
         </div>
 
@@ -96,33 +98,33 @@ export function VideoDetailModal({ video, open, onClose }: VideoDetailModalProps
 
         {/* Stats Grid */}
         <div className="grid grid-cols-3 gap-3">
-          <StatCard label="조회수" value={formatNumber(video.viewCount)} />
-          <StatCard label="좋아요" value={formatNumber(video.likeCount)} />
-          <StatCard label="댓글" value={formatNumber(video.commentCount)} />
+          <StatCard label={t.modal.views} value={formatNumber(video.viewCount)} />
+          <StatCard label={t.modal.likes} value={formatNumber(video.likeCount)} />
+          <StatCard label={t.modal.comments} value={formatNumber(video.commentCount)} />
         </div>
 
         {/* Outlier Analysis */}
         <div className="rounded-lg bg-[rgba(255,255,255,0.03)] p-4">
           <h4 className="mb-3 text-sm font-semibold text-[rgba(255,255,255,0.6)]">
-            떡상 분석
+            {t.modal.outlierAnalysis}
           </h4>
           <div className="space-y-2">
             <AnalysisRow
-              label="영상당 평균 조회수"
+              label={t.modal.avgViewsPerVideo}
               value={formatNumber(Math.round(avgViews))}
             />
             <AnalysisRow
-              label="조회수 / 구독자"
+              label={t.modal.viewsPerSubscriber}
               value={`${viewSubRatio}%`}
               highlight
             />
             <AnalysisRow
-              label="떡상 점수"
+              label={t.modal.outlierScore}
               value={`${Math.round(video.outlierScore)}x`}
               highlight
             />
             <AnalysisRow
-              label="참여율"
+              label={t.modal.engagementRate}
               value={`${video.engagementRate.toFixed(2)}%`}
             />
           </div>

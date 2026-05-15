@@ -3,11 +3,13 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useFavorites } from "@/hooks/use-favorites";
+import { useLocale } from "@/lib/i18n/context";
 import { Logo } from "./logo";
 
 export function Header() {
   const pathname = usePathname();
   const { count, hydrated } = useFavorites();
+  const { t, locale, toggle, hydrated: localeHydrated } = useLocale();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[rgba(255,255,255,0.06)] bg-[#0a0a0e]/80 backdrop-blur-xl">
@@ -25,7 +27,7 @@ export function Header() {
         <nav className="ml-auto flex items-center gap-0.5 sm:gap-1">
           <Link
             href="/"
-            aria-label="탐색"
+            aria-label={t.nav.explore}
             className={`flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm transition-colors sm:px-3 ${
               pathname === "/"
                 ? "bg-[rgba(255,255,255,0.06)] text-white"
@@ -33,11 +35,11 @@ export function Header() {
             }`}
           >
             <SearchIcon />
-            <span className="hidden sm:inline">탐색</span>
+            <span className="hidden sm:inline">{t.nav.explore}</span>
           </Link>
           <Link
             href="/curated"
-            aria-label="큐레이션"
+            aria-label={t.nav.curated}
             className={`flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm transition-colors sm:px-3 ${
               pathname === "/curated"
                 ? "bg-[rgba(255,255,255,0.06)] text-white"
@@ -45,11 +47,11 @@ export function Header() {
             }`}
           >
             <SparkleIcon />
-            <span className="hidden sm:inline">큐레이션</span>
+            <span className="hidden sm:inline">{t.nav.curated}</span>
           </Link>
           <Link
             href="/favorites"
-            aria-label="즐겨찾기"
+            aria-label={t.nav.favorites}
             className={`flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm transition-colors sm:px-3 ${
               pathname === "/favorites"
                 ? "bg-[rgba(255,255,255,0.06)] text-white"
@@ -57,13 +59,24 @@ export function Header() {
             }`}
           >
             <HeartIcon />
-            <span className="hidden sm:inline">즐겨찾기</span>
+            <span className="hidden sm:inline">{t.nav.favorites}</span>
             {hydrated && count > 0 && (
               <span className="ml-0.5 rounded-full bg-accent-red/20 px-1.5 text-[10px] font-semibold text-accent-red">
                 {count}
               </span>
             )}
           </Link>
+
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={t.nav.toggleLocale}
+            title={t.nav.toggleLocale}
+            className="ml-1 flex h-7 items-center gap-1 rounded-lg border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)] px-2 text-[11px] font-semibold uppercase text-[rgba(255,255,255,0.7)] transition-colors hover:bg-[rgba(255,255,255,0.08)] hover:text-white sm:ml-2"
+          >
+            <GlobeIcon />
+            <span>{localeHydrated ? (locale === "ko" ? "KO" : "EN") : "KO"}</span>
+          </button>
         </nav>
       </div>
     </header>
@@ -91,6 +104,16 @@ function SearchIcon() {
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="11" cy="11" r="7" />
       <path d="m21 21-4.3-4.3" />
+    </svg>
+  );
+}
+
+function GlobeIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M2 12h20" />
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
     </svg>
   );
 }

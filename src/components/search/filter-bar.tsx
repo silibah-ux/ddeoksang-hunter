@@ -8,6 +8,7 @@ import {
   REGION_OPTIONS,
 } from "@/lib/constants";
 import type { SortOption, PeriodOption, DurationOption, RegionOption } from "@/types";
+import { useLocale, useLabel } from "@/lib/i18n/context";
 
 interface FilterBarProps {
   sort: SortOption;
@@ -34,9 +35,10 @@ const selectClass =
 // 옵션 자체 배경/글자색을 다크로 명시. (Chrome/Safari/Firefox 모두 지원)
 const optionClass = "bg-[#0a0a0e] text-white";
 
-// Subscriber snap labels (index-based)
-const SUB_LABELS = ["0", "1K", "5K", "1만", "5만", "10만", "100만", "전체"];
-const SUB_MAX_IDX = SUB_LABELS.length - 1;
+// Subscriber snap labels (index-based) — locale-aware
+const SUB_LABELS_KO = ["0", "1K", "5K", "1만", "5만", "10만", "100만", "전체"];
+const SUB_LABELS_EN = ["0", "1K", "5K", "10K", "50K", "100K", "1M", "All"];
+const SUB_MAX_IDX = SUB_LABELS_KO.length - 1;
 
 export function FilterBar({
   sort,
@@ -55,6 +57,10 @@ export function FilterBar({
   onRegionChange,
   onReset,
 }: FilterBarProps) {
+  const { t, locale } = useLocale();
+  const lbl = useLabel();
+  const SUB_LABELS = locale === "en" ? SUB_LABELS_EN : SUB_LABELS_KO;
+
   return (
     <div className="flex flex-col gap-4">
       {/* Row 1: Dropdowns */}
@@ -65,7 +71,7 @@ export function FilterBar({
           className={selectClass}
         >
           {REGION_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value} className={optionClass}>{opt.flag} {opt.label}</option>
+            <option key={opt.value} value={opt.value} className={optionClass}>{opt.flag} {lbl(opt)}</option>
           ))}
         </select>
 
@@ -75,7 +81,7 @@ export function FilterBar({
           className={selectClass}
         >
           {SORT_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value} className={optionClass}>{opt.label}</option>
+            <option key={opt.value} value={opt.value} className={optionClass}>{lbl(opt)}</option>
           ))}
         </select>
 
@@ -85,7 +91,7 @@ export function FilterBar({
           className={selectClass}
         >
           {PERIOD_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value} className={optionClass}>{opt.label}</option>
+            <option key={opt.value} value={opt.value} className={optionClass}>{lbl(opt)}</option>
           ))}
         </select>
 
@@ -95,7 +101,7 @@ export function FilterBar({
           className={selectClass}
         >
           {DURATION_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value} className={optionClass}>{opt.label}</option>
+            <option key={opt.value} value={opt.value} className={optionClass}>{lbl(opt)}</option>
           ))}
         </select>
 
@@ -103,7 +109,7 @@ export function FilterBar({
           onClick={onReset}
           className="h-9 rounded-lg px-3 text-xs text-[rgba(255,255,255,0.35)] transition-colors hover:bg-[rgba(255,255,255,0.05)] hover:text-white"
         >
-          초기화
+          {t.filter.reset}
         </button>
       </div>
 
@@ -111,7 +117,7 @@ export function FilterBar({
       <div className="flex flex-wrap items-start gap-x-8 gap-y-3">
         {/* Min Outlier Score */}
         <div className="flex items-center gap-2.5">
-          <span className="w-[70px] text-xs text-[rgba(255,255,255,0.4)]">최소 점수</span>
+          <span className="w-[70px] text-xs text-[rgba(255,255,255,0.4)]">{t.filter.minScore}</span>
           <Slider
             value={[minScore]}
             onValueChange={(val) => onMinScoreChange(Array.isArray(val) ? val[0] : val)}
@@ -127,7 +133,7 @@ export function FilterBar({
 
         {/* Min Subscribers */}
         <div className="flex items-center gap-2.5">
-          <span className="w-[70px] text-xs text-[rgba(255,255,255,0.4)]">최소 구독</span>
+          <span className="w-[70px] text-xs text-[rgba(255,255,255,0.4)]">{t.filter.minSubs}</span>
           <Slider
             value={[minSubs]}
             onValueChange={(val) => {
@@ -146,7 +152,7 @@ export function FilterBar({
 
         {/* Max Subscribers */}
         <div className="flex items-center gap-2.5">
-          <span className="w-[70px] text-xs text-[rgba(255,255,255,0.4)]">최대 구독</span>
+          <span className="w-[70px] text-xs text-[rgba(255,255,255,0.4)]">{t.filter.maxSubs}</span>
           <Slider
             value={[maxSubs]}
             onValueChange={(val) => {

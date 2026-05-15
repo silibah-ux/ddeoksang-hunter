@@ -8,6 +8,7 @@ import { FilterBar } from "@/components/search/filter-bar";
 import { VideoGrid } from "@/components/video/video-grid";
 import { VideoDetailModal } from "@/components/video/video-detail-modal";
 import { ScoreInfo } from "@/components/search/score-info";
+import { useLocale } from "@/lib/i18n/context";
 import type {
   Video,
   SearchResult,
@@ -172,21 +173,23 @@ function buildSearchUrl(q: string, category: string, region: string, pageToken?:
 }
 
 // --- Trending keywords ---
-const TRENDING_KEYWORDS = [
-  { label: "먹방", emoji: "🍜" },
-  { label: "코딩", emoji: "💻" },
-  { label: "여행", emoji: "✈️" },
-  { label: "K-POP", emoji: "🎵" },
-  { label: "게임", emoji: "🎮" },
-  { label: "뷰티", emoji: "💄" },
-  { label: "운동", emoji: "💪" },
-  { label: "브이로그", emoji: "📹" },
-  { label: "주식", emoji: "📈" },
-  { label: "요리", emoji: "🍳" },
+// 클릭 시 검색 쿼리 + 표시 라벨을 locale 에 따라 다르게 노출
+const TRENDING_KEYWORDS: { ko: string; en: string; emoji: string }[] = [
+  { ko: "먹방", en: "Mukbang", emoji: "🍜" },
+  { ko: "코딩", en: "Coding", emoji: "💻" },
+  { ko: "여행", en: "Travel", emoji: "✈️" },
+  { ko: "K-POP", en: "K-POP", emoji: "🎵" },
+  { ko: "게임", en: "Gaming", emoji: "🎮" },
+  { ko: "뷰티", en: "Beauty", emoji: "💄" },
+  { ko: "운동", en: "Workout", emoji: "💪" },
+  { ko: "브이로그", en: "Vlog", emoji: "📹" },
+  { ko: "주식", en: "Stocks", emoji: "📈" },
+  { ko: "요리", en: "Cooking", emoji: "🍳" },
 ];
 
 // --- Page ---
 export default function DiscoverPage() {
+  const { t, locale } = useLocale();
   const [filters, dispatch] = useReducer(filterReducer, initialFilters);
   const [rawVideos, setRawVideos] = useState<Video[]>([]);
   const [loading, setLoading] = useState(false);
@@ -241,9 +244,9 @@ export default function DiscoverPage() {
         const res = await fetch(url, { signal: controller.signal });
 
         if (!res.ok) {
-          if (res.status === 429) throw new Error("요청이 너무 많습니다. 잠시 후 다시 시도해주세요.");
-          if (res.status === 403) throw new Error("YouTube API 할당량을 초과했습니다. 내일 다시 시도해주세요.");
-          throw new Error(`검색 실패 (${res.status})`);
+          if (res.status === 429) throw new Error(t.errors.rateLimit);
+          if (res.status === 403) throw new Error(t.errors.quotaExceeded);
+          throw new Error(t.errors.searchFailed(res.status));
         }
 
         const data = (await res.json()) as SearchResult;
@@ -275,7 +278,7 @@ export default function DiscoverPage() {
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") return;
       console.error("Search error:", err);
-      setError(err instanceof Error ? err.message : "알 수 없는 오류가 발생했습니다");
+      setError(err instanceof Error ? err.message : t.errors.unknown);
       setRawVideos([]);
     } finally {
       if (!controller.signal.aborted) {
@@ -381,10 +384,10 @@ export default function DiscoverPage() {
         {/* Hero */}
         <div className="text-center">
           <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-            떡상 영상을 사냥하세요 🎯
+            {t.home.heroTitle} 🎯
           </h1>
           <p className="mt-1.5 text-sm text-[rgba(255,255,255,0.35)]">
-            채널 규모 대비 폭발한 영상을 찾아드립니다 · 숨은 떡상부터 메가 히트까지
+            {t.home.heroSubtitle}
           </p>
         </div>
 
@@ -427,19 +430,22 @@ export default function DiscoverPage() {
         {!hasSearched && !loading && (
           <div className="py-8 text-center">
             <p className="mb-5 text-sm text-[rgba(255,255,255,0.4)]">
-              인기 키워드로 떡상 사냥을 시작하세요
+              {t.home.popularKeywords}
             </p>
             <div className="flex flex-wrap justify-center gap-2.5">
-              {TRENDING_KEYWORDS.map((kw) => (
-                <button
-                  key={kw.label}
-                  onClick={() => handleKeywordClick(kw.label)}
-                  className="rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.03)] px-4 py-2.5 text-sm text-[rgba(255,255,255,0.6)] transition-all hover:scale-105 hover:border-accent-red/30 hover:bg-[rgba(255,255,255,0.06)] hover:text-white"
-                >
-                  <span className="mr-1.5">{kw.emoji}</span>
-                  {kw.label}
-                </button>
-              ))}
+              {TRENDING_KEYWORDS.map((kw) => {
+                const label = locale === "en" ? kw.en : kw.ko;
+                return (
+                  <button
+                    key={kw.ko}
+                    onClick={() => handleKeywordClick(label)}
+                    className="rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.03)] px-4 py-2.5 text-sm text-[rgba(255,255,255,0.6)] transition-all hover:scale-105 hover:border-accent-red/30 hover:bg-[rgba(255,255,255,0.06)] hover:text-white"
+                  >
+                    <span className="mr-1.5">{kw.emoji}</span>
+                    {label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         )}
@@ -455,7 +461,7 @@ export default function DiscoverPage() {
                   onClick={() => { setError(null); doSearch(); }}
                   className="mt-2 text-xs underline hover:no-underline"
                 >
-                  다시 시도
+                  {t.home.retry}
                 </button>
               </div>
             </div>
@@ -469,22 +475,22 @@ export default function DiscoverPage() {
             {loading && autoRetryPage > 1 && (
               <div className="flex items-center gap-2 rounded-lg border border-accent-red/20 bg-accent-red/5 px-3 py-2 text-xs text-accent-red">
                 <span className="inline-block size-3 animate-spin rounded-full border-2 border-accent-red/30 border-t-accent-red" />
-                1페이지에서 결과를 못 찾아 {autoRetryPage}페이지 자동 검색 중...
+                {t.home.autoRetrying(autoRetryPage)}
               </div>
             )}
 
             {/* Result count */}
             {!loading && (
               <div className="text-xs text-[rgba(255,255,255,0.25)]">
-                떡상 {filteredVideos.length}개 포착
+                {t.home.outliersSpotted(filteredVideos.length)}
                 {filteredVideos.length !== rawVideos.length && (
                   <span className="ml-1">
-                    ({rawVideos.length}개 중 필터링)
+                    {t.home.filteredFrom(rawVideos.length)}
                   </span>
                 )}
                 {apiPageCount > 1 && (
                   <span className="ml-1 text-accent-red">
-                    · {apiPageCount}페이지 검색됨
+                    {t.home.pagesSearched(apiPageCount)}
                   </span>
                 )}
               </div>
@@ -504,7 +510,7 @@ export default function DiscoverPage() {
                   onClick={() => setDisplayCount((n) => n + ITEMS_PER_PAGE)}
                   className="rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.03)] px-8 py-3 text-sm font-medium text-[rgba(255,255,255,0.6)] transition-colors hover:bg-[rgba(255,255,255,0.06)] hover:text-white"
                 >
-                  더 보기
+                  {t.home.loadMore}
                 </button>
               </div>
             )}
@@ -520,14 +526,14 @@ export default function DiscoverPage() {
                   {loadingMore ? (
                     <span className="flex items-center gap-2">
                       <span className="inline-block size-4 animate-spin rounded-full border-2 border-accent-red/30 border-t-accent-red" />
-                      검색 중...
+                      {t.home.searching}
                     </span>
                   ) : (
-                    "YouTube에서 추가 50개 검색"
+                    t.home.fetchMore
                   )}
                 </button>
                 <span className="text-[10px] text-[rgba(255,255,255,0.2)]">
-                  API 할당량을 사용합니다 ({apiPageCount}/{MAX_API_PAGES} 페이지)
+                  {t.home.usesQuota(apiPageCount, MAX_API_PAGES)}
                 </span>
               </div>
             )}
