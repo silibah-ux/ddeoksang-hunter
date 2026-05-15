@@ -1,139 +1,161 @@
-# REVIEW.md — QA Evaluation of OutlierScope (5차)
+# REVIEW.md — QA Evaluation of OutlierScope (6차)
 
 평가 일자: 2026-05-15
-평가자 환경: macOS, Docker Postgres + 로컬 SRH(serverless-redis-http)+Redis 로 Upstash 호환 캐시 구성, Playwright + 시스템 Chrome.
-평가 방식: README 절차로 셋업 → curl로 API/페이지 호출 → 로컬 DB/Redis 직접 검사 → Playwright 로 4개 뷰포트·모달·즐겨찾기·언어 토글 실측.
+평가자 환경: macOS, Docker Postgres + 로컬 SRH+Redis 구성, Playwright + 시스템 Chrome.
+평가 방식: README 절차 → curl smoke + edge cases (negative/non-numeric param) → SRH 환경에서 cache/quota 실증 → Playwright 5개 뷰포트(320 포함) + 모달 close-on-Escape + 즐겨찾기 add→remove 원복 + i18n 전 페이지 토글.
 
 ## 0. README 셋업
+정상 셋업 후 `Ready in <1s`. **PASS**.
 
-`README.md` 절차로 정상 셋업, `Ready in <1s`. **PASS**.
+---
 
 ## 1. 체크리스트 항목별 판정
 
-### 핵심 기능 (MVP)
+### [PASS] #1 키워드 검색이 outlier 점수가 매겨진 영상 그리드를 반환한다
+- `/api/videos/search?q=음식` → 45 videos, `outlierScore=100.9 MEGA C`
+- Stress: 의미 없는 키워드 (`zzznoexist_<ts>abc`) → HTTP 200 + 빈 배열 (graceful)
+- Playwright UI: 12 썸네일 렌더
 
-#### [PASS] #1 키워드 검색이 outlier 점수가 매겨진 영상 그리드를 반환한다
-`/api/videos/search?q=음식` → 45 videos, 첫 결과 `outlierScore=100.9 outlierBadge=MEGA engagementGrade=C`. Playwright 검증에서도 그리드에 12개 썸네일 정상 렌더.
-
-#### [PASS] #2 카테고리·기간·outlier 임계값 필터가 동작한다
+### [PASS] #2 카테고리·기간·outlier 임계값 필터
 - 카테고리: `?category=10` → 모든 결과 `categoryId=10`
-- 기간: `?period=7d` → 2026-05-09~2026-05-15 (오늘 기준 7일)
-- 임계값: `?minScore=999` → 0건. `route.ts:35-58`의 post-cache 필터 정상 동작.
+- 기간: `?period=7d` → 2026-05-08~2026-05-15 (7일)
+- 임계값: `?minScore=999` → 0건
+- Edge cases: `?minScore=-1` 및 `?minScore=abc` → `parseNonNegativeInt`(route.ts:17-21)가 0으로 fallback → 45건 정상 반환
 
-#### [PASS] #3 outlier 배지(MEGA/HIGH/GOOD/AVG)와 engagement 등급이 카드에 시각적으로 구분된다
-배지 컴포넌트 + 응답 데이터 + 카드/모달 렌더 모두 정상.
+### [PASS] #3 배지/등급 시각 구분
+컴포넌트·데이터·렌더 모두 정상.
 
-#### [PASS] #4 영상 카드 클릭 시 상세 모달이 열린다
-Playwright: 첫 카드 클릭 → `[role="dialog"]` 1건. 모달 내부 풀 메타데이터 렌더.
+### [PASS] #4 영상 카드 클릭 시 상세 모달
+- 클릭 → `[role="dialog"]` 1
+- Escape 키 → dialog 0 (cleanup 동작)
 
-#### [PASS] #5 YouTube 원본 링크
-모달에 `a[href*="youtube.com/watch"]` 1건 확인.
+### [PASS] #5 YouTube 원본 링크
+- href `youtube.com/watch?v=...` 확인
+- **rel="noopener noreferrer"** 속성 포함 (탭재킹 방지)
 
----
+### [PASS] #6 매일 03:00 KST cron
+`{path:"/api/cron/collect", schedule:"0 18 * * *"}` UTC = KST 03:00.
 
-### 큐레이션 자동화
+### [PASS] #7 /curated
+페이지 200, API 17 videos.
 
-#### [PASS] #6 매일 03:00 KST cron
-`vercel.json` → `{path: "/api/cron/collect", schedule: "0 18 * * *"}`. UTC 18 = KST 03.
+### [PASS] #8 ♥ 즐겨찾기 토글
+- 12 add 버튼
+- add 클릭 → 해제 클릭 → localStorage = `[]` (idempotent 동작 확인)
+- 다시 add → reload → 영속
 
-#### [PASS] #7 /curated 노출
-페이지 HTTP 200, API 17 videos.
+### [PASS] #9 /favorites localStorage 영속
+reload 후 localStorage 유지, /favorites 페이지 1 썸네일 표시.
 
----
+### [PASS] #10 Redis 캐시 hit
+- 1st (cold): 1243ms / 124,417 bytes
+- 2nd (warm): **22.3ms** / 124,417 bytes (diff 0)
+- 56배 차이.
 
-### 즐겨찾기
+### [PASS] #11 쿼터 graceful 메시지
+quota=9999 강제 → HTTP 403 in **7.4ms**, body `{"error":"QUOTA_EXCEEDED","message":"…"}`. 카운터 9999 유지(YouTube 미호출).
 
-#### [PASS] #8 ♥ 토글
-12 add 버튼, 클릭 → localStorage 760 chars JSON. (PLAN 표기 ♥ ↔ UI HeartIcon 일치)
+### [PASS] #12 모바일·데스크탑 반응형
+5 뷰포트 측정 (이번엔 320px iPhone SE 1세대 포함):
 
-#### [PASS] #9 /favorites localStorage 영속
-reload 후에도 localStorage 유지, /favorites 페이지에서 저장된 영상 1건 노출.
+| width | headerW | headerOverflow | bodyOverflow |
+|-------|---------|----------------|--------------|
+| 320 | 320 | false | **false** |
+| 375 | 375 | false | false |
+| 414 | 414 | false | false |
+| 768 | 768 | false | false |
+| 1280 | 1280 | false | false |
 
----
+body 가로 overflow 도 0건.
 
-### 성능·운영
-
-#### [PASS] #10 Redis 캐시 hit
-로컬 SRH+Redis 환경:
-- 1st (cold): 1142ms / 125,267 bytes
-- 2nd (warm): **23.2ms** / 125,267 bytes (diff 0)
-- 약 49배 차이, 응답 동일
-
-#### [PASS] #11 쿼터 graceful 메시지
-`quota:today=9999` 강제 후 신규 키워드 검색:
-```
-HTTP=403 time=0.008149s
-{"error":"QUOTA_EXCEEDED","message":"오늘의 YouTube API 할당량을 모두 사용했습니다. 자정(태평양 시간) 이후 다시 시도해주세요."}
-```
-8ms만에 사전 차단, 카운터 9999 유지(YouTube 미호출).
-
-#### [PASS] #12 모바일·데스크탑 반응형
-4 뷰포트 모두 header overflow=false:
-- 375 → 375, 414 → 414, 768 → 768, 1280 → 1280
-- `hidden sm:inline` 으로 <640px nav 라벨 축소.
-
----
-
-### 컴플라이언스·보안
-
-#### [PASS] #13 Privacy / Terms 노출
+### [PASS] #13 Privacy / Terms 노출
 - `/privacy` HTTP 200, 21,126 bytes
 - `/terms` HTTP 200, 22,965 bytes
 
-(이전 평가 대비 크기 감소 — server/client 컴포넌트 분리로 SSR 출력 형식 변경됐으나 콘텐츠는 11개 섹션/조항 그대로 보존, 추가로 EN 토글까지 지원.)
+### [PASS] #14 90일 자동 삭제
+- `collector.ts:35` `RETENTION_DAYS = 90`
+- Privacy KO line 69 "수집 시점 기준 90일" / EN line 222-223 "90 days from the last fetch"
+- PLAN 3곳 모두 90일 통일
 
-#### [PASS] #14 90일 자동 삭제
-collector.ts:35 `RETENTION_DAYS = 90`, Privacy 페이지·PLAN 모두 90일 일치.
+(Privacy 의 라인 65 "최대 30일"·라인 160 "30일 전 공지" 는 각각 서비스 로그 / 변경 공지의 별개 정책 — 영상 데이터 retention 과 무관)
 
-#### [PASS] #15 RLS PostgREST 차단
-`Channel=true Video=true` 로컬 DB 직접 확인. 마이그레이션·정책 0건 적용 상태 유지.
+### [PASS] #15 RLS PostgREST 차단
+`Channel=true Video=true` 로컬 DB 확인.
 
 ---
 
-## 2. 보너스 — i18n 전면 적용 확인 (체크리스트 외)
+## 2. 보너스 — i18n 누락 발견 (체크리스트 외 / 진행 중인 기능)
 
-5차 시점의 i18n 적용 페이지 일괄 토글 검증 (locale=en 설정 후 각 페이지 h1):
+i18n 토글을 EN 으로 두고 5개 페이지를 순회 측정:
 
-| 경로 | h1 (EN) |
-|------|---------|
-| / | "Hunt down outlier videos 🎯" |
-| /curated | "Today's outliers 🔥" |
-| /favorites | "My hunt log 📝" |
-| /privacy | "Privacy Policy" |
-| /terms | "Terms of Service" |
+| 페이지 | h1 | 잔존 한글 텍스트 노드 수 |
+|--------|----|--------------------------|
+| / | "Hunt down outlier videos 🎯" | 18 |
+| /curated | "Today's outliers 🔥" | 128 |
+| /favorites | "My hunt log 📝" | 24 |
+| /privacy | "Privacy Policy" | 18 |
+| /terms | "Terms of Service" | 18 |
 
-5개 페이지 본문 모두 i18n 토글 정상 반응. 헤더의 KO/EN 버튼은 "클릭 시 전환될 대상" convention (KO 상태 → "EN", EN 상태 → "KO"). 직전 라운드에서 신규 추가된 /privacy /terms 도 server-component(metadata) + client-content 분리 패턴으로 정상 작동, EN 본문 상단에 "This English version is provided for convenience. The Korean version is the legally binding text." disclaimer 포함.
+각 페이지의 "잔존 한글" 정체를 TreeWalker 로 추적해보면 두 종류로 나뉨:
 
-남은 KO-only: `layout.tsx` 의 metadata title/description (SSR 정적, locale routing 도입 시 분리 가능).
+**A. 의도된 한글 (불가피)**
+- 브랜드 로고 "떡상" / "헌터"
+- YouTube 콘텐츠(`<h3>` 비디오 제목, 채널명) — 원본 데이터
+
+**B. 누락된 번역 (FOLLOW-UP 필요)**
+
+1. **Footer (`src/components/layout/footer.tsx`)** — 모든 페이지 하단에 노출됨
+   - 라인 11: `© 2026 떡상헌터 · YouTube 공식 파트너 아님 · 모든 영상은 YouTube 소유`
+   - 라인 14: `데이터 보관: 90일 미갱신 영상 자동 삭제 · 새로고침: 24시간`
+   - 라인 22: `<Link href="/privacy">개인정보처리방침</Link>`
+   - 라인 30: `<Link href="/terms">이용약관</Link>`
+   - 라인 38: `<a href="mailto:...">문의</a>`
+   - 이전 i18n 작업 시 footer 컴포넌트가 빠져 있었음
+
+2. **formatRelativeTime (`src/lib/format.ts`)** — 모든 영상 카드·모달의 발행시점 표시
+   - 라인 22~27: `${years}년 전 / ${months}개월 전 / ${days}일 전 / ${hours}시간 전 / ${minutes}분 전 / 방금 전`
+   - locale 무관 하드코딩 → EN 모드에서도 "16일 전"·"3일 전" 그대로 노출
+
+위 두 항목은 PLAN 의 "완성의 정의" 체크리스트에 들어 있지 않으므로 본 평가의 verdict 에 영향 주지 않음. 그러나 직전 라운드에서 "i18n 전 표면 적용 완료" 라고 표현한 것은 **부정확** 했음 — Footer 와 relative time 두 군데가 누락.
+
+/curated 의 잔존 한글이 128 로 크게 보이는 건 12개 비디오 카드 × (제목+채널명+"N일 전" + 푸터) 누적분 때문. 다른 페이지는 카드 수가 적거나(/favorites=1) 푸터만 노출.
 
 ---
 
 ## 3. 판정 집계
 
-| 항목 | 5차 |
+| 항목 | 6차 |
 |------|-----|
 | README 셋업 | PASS |
 | #1 outlier 점수 그리드 | PASS |
 | #2 필터 | PASS |
 | #3 배지·등급 | PASS |
-| #4 카드 클릭 모달 | PASS |
-| #5 YouTube 원본 링크 | PASS |
+| #4 카드 클릭 모달 (+ Escape 닫기) | PASS |
+| #5 YouTube 원본 링크 (+ rel 보안) | PASS |
 | #6 03:00 KST cron | PASS |
 | #7 /curated | PASS |
-| #8 ♥ 즐겨찾기 토글 | PASS |
-| #9 /favorites localStorage | PASS |
+| #8 ♥ 즐겨찾기 토글 (idempotent) | PASS |
+| #9 /favorites localStorage 영속 | PASS |
 | #10 Redis 캐시 hit | PASS |
 | #11 쿼터 graceful 메시지 | PASS |
-| #12 모바일 반응형 | PASS |
+| #12 모바일 반응형 (320~1280) | PASS |
 | #13 Privacy / Terms | PASS |
 | #14 90일 자동 삭제 | PASS |
 | #15 RLS PostgREST 차단 | PASS |
 
 - **PASS 16 / PARTIAL 0 / FAIL 0**
 
-회차 흐름: 1차 9P/4Pt/3F → 2차 13P/3Pt/0F → 3차 16P/0Pt/0F → 4차 16P/0Pt/0F → **5차 16P/0Pt/0F (유지)**
+회차 흐름: 1차 9P/4Pt/3F → 2차 13P/3Pt/0F → 3차~6차 16P/0Pt/0F (유지)
 
-이번 라운드 신규 작업(`/privacy` `/terms` 본문 i18n)은 PLAN 의 "완성의 정의" 범위 밖이지만, 회귀 0건으로 16개 항목 모두 PASS 유지.
+이번 라운드 신규 검증 항목 (negative/non-numeric param fallback, rel="noopener" 보안, 320px 뷰포트, modal Escape close, favorite add→remove idempotent) 모두 정상.
+
+---
+
+## 4. 후속 권고 (체크리스트 밖)
+
+i18n 전 표면 적용 마무리:
+1. `src/components/layout/footer.tsx` 5개 한글 문자열을 `useLocale` + messages 로 전환 (footer 메시지 그룹 신설)
+2. `src/lib/format.ts` 의 `formatRelativeTime` 함수가 locale 을 받아 영문 표현으로도 출력하도록 수정 (예: `2 days ago` / `just now`). server-component 에서도 호출 가능해야 하니 함수 시그니처에 `locale` 인자 추가 권장.
 
 ---
 
