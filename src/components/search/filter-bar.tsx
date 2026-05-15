@@ -30,6 +30,10 @@ interface FilterBarProps {
 const selectClass =
   "h-9 rounded-lg border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.03)] px-2.5 text-sm text-white outline-none cursor-pointer appearance-none focus:border-accent-red/40";
 
+// Native <option>의 OS 기본 배경은 흰색이라 selectClass의 text-white와 겹쳐 안 보임.
+// 옵션 자체 배경/글자색을 다크로 명시. (Chrome/Safari/Firefox 모두 지원)
+const optionClass = "bg-[#0a0a0e] text-white";
+
 // Subscriber snap labels (index-based)
 const SUB_LABELS = ["0", "1K", "5K", "1만", "5만", "10만", "100만", "전체"];
 const SUB_MAX_IDX = SUB_LABELS.length - 1;
@@ -61,7 +65,7 @@ export function FilterBar({
           className={selectClass}
         >
           {REGION_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>{opt.flag} {opt.label}</option>
+            <option key={opt.value} value={opt.value} className={optionClass}>{opt.flag} {opt.label}</option>
           ))}
         </select>
 
@@ -71,7 +75,7 @@ export function FilterBar({
           className={selectClass}
         >
           {SORT_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>{opt.label}</option>
+            <option key={opt.value} value={opt.value} className={optionClass}>{opt.label}</option>
           ))}
         </select>
 
@@ -81,7 +85,7 @@ export function FilterBar({
           className={selectClass}
         >
           {PERIOD_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>{opt.label}</option>
+            <option key={opt.value} value={opt.value} className={optionClass}>{opt.label}</option>
           ))}
         </select>
 
@@ -91,7 +95,7 @@ export function FilterBar({
           className={selectClass}
         >
           {DURATION_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>{opt.label}</option>
+            <option key={opt.value} value={opt.value} className={optionClass}>{opt.label}</option>
           ))}
         </select>
 

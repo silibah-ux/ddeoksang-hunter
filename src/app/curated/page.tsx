@@ -89,7 +89,7 @@ export default function CuratedPage() {
             className="rounded-lg border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.03)] px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-accent-red"
           >
             {SORT_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
+              <option key={opt.value} value={opt.value} className="bg-[#0a0a0e] text-white">
                 {opt.label}
               </option>
             ))}
@@ -99,9 +99,9 @@ export default function CuratedPage() {
             onChange={(e) => setMinScore(Number(e.target.value))}
             className="rounded-lg border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.03)] px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-accent-red"
           >
-            <option value="30">점수 30+</option>
-            <option value="50">점수 50+ (HIGH)</option>
-            <option value="100">점수 100+ (MEGA)</option>
+            <option value="30" className="bg-[#0a0a0e] text-white">점수 30+</option>
+            <option value="50" className="bg-[#0a0a0e] text-white">점수 50+ (HIGH)</option>
+            <option value="100" className="bg-[#0a0a0e] text-white">점수 100+ (MEGA)</option>
           </select>
           {!loading && !error && (
             <span className="ml-auto text-xs text-[rgba(255,255,255,0.25)]">
