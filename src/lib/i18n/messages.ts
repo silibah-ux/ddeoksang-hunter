@@ -115,6 +115,21 @@ const ko = {
     emptyHint: "영상 카드의 하트 아이콘으로 사냥감을 저장해보세요",
     startHunting: "떡상 사냥 시작",
   },
+  footer: {
+    copyright: "© 2026 떡상헌터 · YouTube 공식 파트너 아님 · 모든 영상은 YouTube 소유",
+    retentionNote: "데이터 보관: 90일 미갱신 영상 자동 삭제 · 새로고침: 24시간",
+    privacy: "개인정보처리방침",
+    terms: "이용약관",
+    contact: "문의",
+  },
+  relativeTime: {
+    justNow: "방금 전",
+    minutesAgo: (n: number) => `${n}분 전`,
+    hoursAgo: (n: number) => `${n}시간 전`,
+    daysAgo: (n: number) => `${n}일 전`,
+    monthsAgo: (n: number) => `${n}개월 전`,
+    yearsAgo: (n: number) => `${n}년 전`,
+  },
 };
 
 const en: typeof ko = {
@@ -235,6 +250,21 @@ const en: typeof ko = {
     emptyTitle: "No outliers caught yet",
     emptyHint: "Tap the heart on any video card to save it",
     startHunting: "Start hunting",
+  },
+  footer: {
+    copyright: "© 2026 OutlierScope · Not an official YouTube partner · All videos owned by YouTube",
+    retentionNote: "Data retention: videos inactive for 90 days auto-deleted · Refresh: 24 h",
+    privacy: "Privacy Policy",
+    terms: "Terms of Service",
+    contact: "Contact",
+  },
+  relativeTime: {
+    justNow: "just now",
+    minutesAgo: (n: number) => `${n} minute${n === 1 ? "" : "s"} ago`,
+    hoursAgo: (n: number) => `${n} hour${n === 1 ? "" : "s"} ago`,
+    daysAgo: (n: number) => `${n} day${n === 1 ? "" : "s"} ago`,
+    monthsAgo: (n: number) => `${n} month${n === 1 ? "" : "s"} ago`,
+    yearsAgo: (n: number) => `${n} year${n === 1 ? "" : "s"} ago`,
   },
 };
 

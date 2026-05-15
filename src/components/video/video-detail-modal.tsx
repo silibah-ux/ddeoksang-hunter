@@ -92,7 +92,7 @@ export function VideoDetailModal({ video, open, onClose }: VideoDetailModalProps
           <OutlierBadge score={video.outlierScore} badge={video.outlierBadge} size="md" />
           <EngagementBadge grade={video.engagementGrade} size="md" />
           <span className="text-sm text-[rgba(255,255,255,0.35)]">
-            {formatRelativeTime(video.publishedAt)}
+            {formatRelativeTime(video.publishedAt, t.relativeTime)}
           </span>
         </div>
 

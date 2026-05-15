@@ -116,7 +116,7 @@ export function VideoCard({ video, onClick }: VideoCardProps) {
           <OutlierBadge score={video.outlierScore} badge={video.outlierBadge} />
           <EngagementBadge grade={video.engagementGrade} />
           <span className="ml-auto text-[10px] text-[rgba(255,255,255,0.25)]">
-            {formatRelativeTime(video.publishedAt)}
+            {formatRelativeTime(video.publishedAt, t.relativeTime)}
           </span>
         </div>
       </div>

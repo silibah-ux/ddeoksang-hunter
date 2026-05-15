@@ -32,7 +32,30 @@ export function formatDuration(seconds: number): string {
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
-export function formatRelativeTime(dateStr: string): string {
+interface RelativeTimeMessages {
+  justNow: string;
+  minutesAgo: (n: number) => string;
+  hoursAgo: (n: number) => string;
+  daysAgo: (n: number) => string;
+  monthsAgo: (n: number) => string;
+  yearsAgo: (n: number) => string;
+}
+
+// Default = Korean. SSR/server-only callers can use without locale; client code
+// passes the locale-appropriate messages object via useLocale().t.relativeTime.
+const DEFAULT_RELATIVE: RelativeTimeMessages = {
+  justNow: "방금 전",
+  minutesAgo: (n) => `${n}분 전`,
+  hoursAgo: (n) => `${n}시간 전`,
+  daysAgo: (n) => `${n}일 전`,
+  monthsAgo: (n) => `${n}개월 전`,
+  yearsAgo: (n) => `${n}년 전`,
+};
+
+export function formatRelativeTime(
+  dateStr: string,
+  msgs: RelativeTimeMessages = DEFAULT_RELATIVE
+): string {
   const now = Date.now();
   const then = new Date(dateStr).getTime();
   if (isNaN(then)) return "";
@@ -45,12 +68,12 @@ export function formatRelativeTime(dateStr: string): string {
   const months = Math.floor(days / 30);
   const years = Math.floor(days / 365);
 
-  if (years > 0) return `${years}년 전`;
-  if (months > 0) return `${months}개월 전`;
-  if (days > 0) return `${days}일 전`;
-  if (hours > 0) return `${hours}시간 전`;
-  if (minutes > 0) return `${minutes}분 전`;
-  return "방금 전";
+  if (years > 0) return msgs.yearsAgo(years);
+  if (months > 0) return msgs.monthsAgo(months);
+  if (days > 0) return msgs.daysAgo(days);
+  if (hours > 0) return msgs.hoursAgo(hours);
+  if (minutes > 0) return msgs.minutesAgo(minutes);
+  return msgs.justNow;
 }
 
 export function formatSubscribers(n: number): string {
