@@ -75,7 +75,8 @@ export function Header() {
             className="ml-1 flex h-7 items-center gap-1 rounded-lg border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)] px-2 text-[11px] font-semibold uppercase text-[rgba(255,255,255,0.7)] transition-colors hover:bg-[rgba(255,255,255,0.08)] hover:text-white sm:ml-2"
           >
             <GlobeIcon />
-            <span>{localeHydrated ? (locale === "ko" ? "KO" : "EN") : "KO"}</span>
+            {/* 클릭 시 전환될 대상 언어를 표시 (target convention) */}
+            <span>{localeHydrated && locale === "en" ? "KO" : "EN"}</span>
           </button>
         </nav>
       </div>
