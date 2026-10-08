@@ -1,10 +1,14 @@
 import type { OutlierBadge, EngagementGrade } from "@/types";
 
 /**
- * Outlier Score v2 — 개선된 아웃라이어 점수 계산
+ * Outlier Score v3
  *
- * 개선사항:
- * 1. 중앙값 기반 평균 → 극단값에 왜곡되지 않음
+ * 기준선(baseline):
+ * - `baselineViews`가 주어지면 그 값(채널 최근 업로드 조회수의 중앙값)을 기준으로 배수를 계산.
+ *   터진 영상 자신이 평균에 섞이거나 소수의 대박 영상이 평균을 끌어올리는 왜곡이 없다.
+ * - 없으면 채널 전체 평균(총 조회수 / 영상 수)으로 대체한다.
+ *
+ * 보정:
  * 2. 영상 연식(age) 감쇠 → 최근 영상에 가산점
  * 3. 참여 보정에 로그 스케일 → 극단적 참여율의 과대평가 방지
  * 4. 채널 규모 보너스 → 소규모 채널의 아웃라이어에 가산점
@@ -16,15 +20,20 @@ export function calculateOutlierScore(
   likeCount: number,
   commentCount: number,
   subscriberCount?: number,
-  publishedAt?: string
+  publishedAt?: string,
+  baselineViews?: number
 ): number {
-  if (channelVideoCount === 0 || channelTotalViews === 0 || viewCount === 0) {
-    return 0;
-  }
+  if (viewCount === 0) return 0;
 
-  // 1. Base outlier ratio (채널 평균 대비 조회수 배율)
-  const avgViewsPerVideo = channelTotalViews / channelVideoCount;
-  const outlierRatio = viewCount / avgViewsPerVideo;
+  // 1. Base outlier ratio (채널 기준선 대비 조회수 배율)
+  let baseline: number;
+  if (baselineViews !== undefined && baselineViews > 0) {
+    baseline = baselineViews;
+  } else {
+    if (channelVideoCount === 0 || channelTotalViews === 0) return 0;
+    baseline = channelTotalViews / channelVideoCount;
+  }
+  const outlierRatio = viewCount / baseline;
 
   // 2. Engagement multiplier (로그 스케일로 극단값 억제)
   const likeRate = likeCount / viewCount;

@@ -14,10 +14,21 @@ import {
   isSuspectedAd,
 } from "@/lib/scoring";
 import { parseDuration } from "@/lib/format";
+import { calculateViewsPerDay, calculateSubscriberRatio } from "@/lib/metrics";
+import {
+  BASELINE_MAX_CHANNELS,
+  BASELINE_QUOTA_PER_CHANNEL,
+  computeBaseline,
+  deriveUploadsPlaylistId,
+  loadChannelUploads,
+  pickBaselineChannels,
+} from "./baseline";
 import { withCache, getRemainingQuota } from "@/lib/redis";
 import { REGION_OPTIONS } from "@/lib/constants";
 
-// search.list(100) + videos.list(1) + channels.list(1)
+// search.list(100) + videos.list(1) + channels.list(1).
+// Channel baselines (2 units each) are optional on top of this and only spent
+// from whatever quota remains after it.
 const SEARCH_QUOTA_COST = 102;
 
 /** Pick the best available thumbnail, or `fallback` if none exist. */
@@ -139,12 +150,13 @@ export async function searchVideos(
     );
 
     const channelResult = await youtubeGet<YouTubeChannelResponse>("channels", {
-      part: "snippet,statistics",
+      part: "snippet,statistics,contentDetails",
       id: channelIds.join(","),
     });
 
-    // 4. Build channel map
+    // 4. Build channel map (+ each channel's uploads playlist for baselines)
     const channelMap = new Map<string, Channel>();
+    const uploadsPlaylists = new Map<string, string>();
     for (const ch of channelResult.items) {
       channelMap.set(ch.id, {
         id: ch.id,
@@ -154,18 +166,52 @@ export async function searchVideos(
         videoCount: parseInt(ch.statistics.videoCount) || 0,
         totalViews: parseInt(ch.statistics.viewCount) || 0,
       });
+      const uploads =
+        ch.contentDetails?.relatedPlaylists?.uploads ?? deriveUploadsPlaylistId(ch.id);
+      if (uploads) uploadsPlaylists.set(ch.id, uploads);
     }
 
-    // 5. Build video list with scores
-    const videos: Video[] = videoResult.items
-      .map((v) => {
-        const channel = channelMap.get(v.snippet.channelId);
-        if (!channel || channel.videoCount < 3) return null;
+    // 5. Parse the videos we can score
+    const parsed = videoResult.items.flatMap((v) => {
+      const channel = channelMap.get(v.snippet.channelId);
+      if (!channel || channel.videoCount < 3) return [];
+      return [
+        {
+          v,
+          channel,
+          viewCount: parseInt(v.statistics.viewCount) || 0,
+          likeCount: parseInt(v.statistics.likeCount) || 0,
+          commentCount: parseInt(v.statistics.commentCount) || 0,
+          durationSeconds: parseDuration(v.contentDetails?.duration),
+        },
+      ];
+    });
 
-        const viewCount = parseInt(v.statistics.viewCount) || 0;
-        const likeCount = parseInt(v.statistics.likeCount) || 0;
-        const commentCount = parseInt(v.statistics.commentCount) || 0;
-        const durationSeconds = parseDuration(v.contentDetails?.duration);
+    // 6. Channel baselines: median of recent uploads (cached; best-effort).
+    //    Spend only quota left over after the search itself.
+    const baselineBudget = Math.floor(
+      Math.max(0, remaining - SEARCH_QUOTA_COST) / BASELINE_QUOTA_PER_CHANNEL
+    );
+    const uploadsByChannel = await loadChannelUploads(
+      pickBaselineChannels(
+        parsed.map((p) => ({
+          channelId: p.channel.id,
+          naiveRatio: p.viewCount / Math.max(1, p.channel.totalViews / p.channel.videoCount),
+        })),
+        uploadsPlaylists,
+        Math.min(BASELINE_MAX_CHANNELS, baselineBudget)
+      )
+    );
+
+    // 7. Build video list with scores
+    const now = Date.now();
+    const videos: Video[] = parsed.map(
+      ({ v, channel, viewCount, likeCount, commentCount, durationSeconds }) => {
+        const uploads = uploadsByChannel.get(channel.id);
+        const baseline = uploads
+          ? computeBaseline(uploads, { id: v.id, durationSeconds }, now)
+          : null;
+        const meanViews = channel.totalViews / channel.videoCount;
 
         const outlierScore = calculateOutlierScore(
           viewCount,
@@ -174,7 +220,8 @@ export async function searchVideos(
           likeCount,
           commentCount,
           channel.subscriberCount,
-          v.snippet.publishedAt
+          v.snippet.publishedAt,
+          baseline?.views
         );
         const engRate = calculateEngagementRate(viewCount, likeCount, commentCount);
 
@@ -201,14 +248,19 @@ export async function searchVideos(
           engagementGrade: getEngagementGrade(engRate),
           engagementRate: engRate,
           isSuspectedAd: isSuspectedAd(viewCount, likeCount, commentCount),
+          viewsPerDay: calculateViewsPerDay(viewCount, v.snippet.publishedAt, now),
+          subscriberRatio: calculateSubscriberRatio(viewCount, channel.subscriberCount),
+          baselineViews: baseline ? baseline.views : meanViews,
+          baselineSource: baseline ? "median" : "mean",
+          baselineSampleSize: baseline?.sampleSize,
         } as Video;
-      })
-      .filter((v): v is Video => v !== null);
+      }
+    );
 
-    // 6. Sort by outlier score (client will re-sort as needed)
+    // 8. Sort by outlier score (client will re-sort as needed)
     videos.sort((a, b) => b.outlierScore - a.outlierScore);
 
-    // 7. Return all results with nextPageToken for "load more from API"
+    // 9. Return all results with nextPageToken for "load more from API"
     return {
       videos,
       totalCount: videos.length,
@@ -222,7 +274,7 @@ export async function searchVideos(
     return fetchVideos();
   }
 
-  const cacheKey = `search:v2:${params.q}:${params.category}:${params.period}:${region}`;
+  const cacheKey = `search:v3:${params.q}:${params.category}:${params.period}:${region}`;
   return withCache(cacheKey, 3600, fetchVideos);
 }
 
