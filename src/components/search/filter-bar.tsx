@@ -9,6 +9,8 @@ import {
 } from "@/lib/constants";
 import type { SortOption, PeriodOption, DurationOption, RegionOption } from "@/types";
 import { useLocale, useLabel } from "@/lib/i18n/context";
+import { AdvancedFilters } from "./advanced-filters";
+import type { AdvancedFilters as AdvancedFilterValues } from "@/lib/filters";
 
 interface FilterBarProps {
   sort: SortOption;
@@ -18,6 +20,8 @@ interface FilterBarProps {
   period: PeriodOption;
   duration: DurationOption;
   region: RegionOption;
+  advanced: AdvancedFilterValues;
+  onAdvancedChange: (value: AdvancedFilterValues) => void;
   onSortChange: (value: SortOption) => void;
   onMinScoreChange: (value: number) => void;
   onMinSubsChange: (value: number) => void;
@@ -48,6 +52,8 @@ export function FilterBar({
   period,
   duration,
   region,
+  advanced,
+  onAdvancedChange,
   onSortChange,
   onMinScoreChange,
   onMinSubsChange,
@@ -169,6 +175,9 @@ export function FilterBar({
           </span>
         </div>
       </div>
+
+      {/* Row 3: Advanced numeric / date filters */}
+      <AdvancedFilters value={advanced} onChange={onAdvancedChange} />
     </div>
   );
 }

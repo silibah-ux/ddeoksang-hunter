@@ -2,6 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { MainLayout } from "@/components/layout/main-layout";
+import { AdvancedFilters } from "@/components/search/advanced-filters";
+import { useDebounce } from "@/hooks/use-debounce";
+import { DEFAULT_ADVANCED, appendAdvancedParams, sortVideos } from "@/lib/filters";
 import { VideoGrid } from "@/components/video/video-grid";
 import { VideoDetailModal } from "@/components/video/video-detail-modal";
 import type { Video, SortOption } from "@/types";
@@ -26,14 +29,25 @@ export default function CuratedPage() {
   const [sort, setSort] = useState<SortOption>("outlier");
   const [minScore, setMinScore] = useState(30);
   const [displayCount, setDisplayCount] = useState(ITEMS_PER_PAGE);
+  const [advanced, setAdvanced] = useState(DEFAULT_ADVANCED);
+  // Typing in a filter box shouldn't fire a request per keystroke
+  const debouncedAdvanced = useDebounce(advanced, 400);
 
+  const fetchFailedMessage = t.curated.fetchFailed;
   useEffect(() => {
+    // Ignore a response if the filters changed again before it arrived
+    const controller = new AbortController();
     setLoading(true);
     setError(null);
-    fetch(`/api/videos/curated?minScore=${minScore}&limit=100`)
+    setDisplayCount(ITEMS_PER_PAGE);
+
+    const sp = new URLSearchParams({ minScore: String(minScore), limit: "200", sort });
+    appendAdvancedParams(sp, debouncedAdvanced);
+
+    fetch(`/api/videos/curated?${sp}`, { signal: controller.signal })
       .then(async (res) => {
         const data = (await res.json()) as CuratedResponse;
-        if (!res.ok) throw new Error(data.error || t.curated.fetchFailed);
+        if (!res.ok) throw new Error(data.error || fetchFailedMessage);
         return data;
       })
       .then((data) => {
@@ -41,31 +55,16 @@ export default function CuratedPage() {
         setLoading(false);
       })
       .catch((err) => {
+        if (err instanceof DOMException && err.name === "AbortError") return;
         setError(err instanceof Error ? err.message : String(err));
         setLoading(false);
       });
-  }, [minScore]);
 
-  const sortedVideos = useMemo(() => {
-    const arr = [...videos];
-    switch (sort) {
-      case "outlier":
-        arr.sort((a, b) => b.outlierScore - a.outlierScore);
-        break;
-      case "views":
-        arr.sort((a, b) => b.viewCount - a.viewCount);
-        break;
-      case "engagement":
-        arr.sort((a, b) => b.engagementRate - a.engagementRate);
-        break;
-      case "recent":
-        arr.sort(
-          (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-        );
-        break;
-    }
-    return arr;
-  }, [videos, sort]);
+    return () => controller.abort();
+  }, [minScore, sort, debouncedAdvanced, fetchFailedMessage]);
+
+  // The API already returns the requested order; this keeps it stable client-side too.
+  const sortedVideos = useMemo(() => sortVideos(videos, sort), [videos, sort]);
 
   const displayed = sortedVideos.slice(0, displayCount);
   const hasMore = displayCount < sortedVideos.length;
@@ -111,6 +110,8 @@ export default function CuratedPage() {
             </span>
           )}
         </div>
+
+        <AdvancedFilters value={advanced} onChange={setAdvanced} />
 
         {/* Error state */}
         {error && (

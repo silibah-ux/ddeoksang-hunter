@@ -14,6 +14,7 @@ import { EngagementBadge } from "./engagement-badge";
 import { OUTLIER_BADGES } from "@/lib/constants";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useLocale } from "@/lib/i18n/context";
+import { calculateSubscriberRatio, getViewsPerDay } from "@/lib/metrics";
 
 interface VideoDetailModalProps {
   video: Video | null;
@@ -27,8 +28,15 @@ export function VideoDetailModal({ video, open, onClose }: VideoDetailModalProps
   if (!video) return null;
 
   const favorited = hydrated && isFavorite(video.id);
-  const avgViews = video.channel.totalViews / video.channel.videoCount;
-  const viewSubRatio = ((video.viewCount / video.channel.subscriberCount) * 100).toFixed(1);
+  const avgViews =
+    video.channel.videoCount > 0 ? video.channel.totalViews / video.channel.videoCount : 0;
+  // Live search stores the exact baseline the score used; curated rows only have the channel average.
+  const baselineViews = video.baselineViews ?? avgViews;
+  const isMedianBaseline = video.baselineSource === "median";
+  const vsBaseline = baselineViews > 0 ? (video.viewCount / baselineViews).toFixed(1) : "-";
+  const viewSubRatio = (
+    calculateSubscriberRatio(video.viewCount, video.channel.subscriberCount) * 100
+  ).toFixed(1);
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
@@ -110,8 +118,21 @@ export function VideoDetailModal({ video, open, onClose }: VideoDetailModalProps
           </h4>
           <div className="space-y-2">
             <AnalysisRow
-              label={t.modal.avgViewsPerVideo}
-              value={formatNumber(Math.round(avgViews))}
+              label={
+                isMedianBaseline
+                  ? t.modal.baselineMedian(video.baselineSampleSize ?? 0)
+                  : t.modal.baselineMean
+              }
+              value={formatNumber(Math.round(baselineViews))}
+            />
+            <AnalysisRow
+              label={t.modal.vsBaseline}
+              value={vsBaseline === "-" ? "-" : `${vsBaseline}x`}
+              highlight
+            />
+            <AnalysisRow
+              label={t.modal.viewsPerDay}
+              value={formatNumber(Math.round(getViewsPerDay(video)))}
             />
             <AnalysisRow
               label={t.modal.viewsPerSubscriber}

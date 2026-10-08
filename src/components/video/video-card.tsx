@@ -7,6 +7,7 @@ import { OutlierBadge } from "./outlier-badge";
 import { EngagementBadge } from "./engagement-badge";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useLocale } from "@/lib/i18n/context";
+import { getViewsPerDay } from "@/lib/metrics";
 
 interface VideoCardProps {
   video: Video;
@@ -96,7 +97,7 @@ export function VideoCard({ video, onClick }: VideoCardProps) {
         </p>
 
         {/* Stats row */}
-        <div className="mt-2 flex items-center gap-3 text-[11px] text-[rgba(255,255,255,0.35)]">
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[rgba(255,255,255,0.35)]">
           <span className="flex items-center gap-1">
             <EyeIcon />
             {formatNumber(video.viewCount)}
@@ -108,6 +109,10 @@ export function VideoCard({ video, onClick }: VideoCardProps) {
           <span className="flex items-center gap-1">
             <ChatIcon />
             {formatNumber(video.commentCount)}
+          </span>
+          <span className="flex items-center gap-1" title={t.modal.viewsPerDay}>
+            <TrendIcon />
+            {t.card.perDay(formatNumber(Math.round(getViewsPerDay(video))))}
           </span>
         </div>
 
@@ -145,6 +150,15 @@ function ThumbUpIcon() {
   return (
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
       <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+    </svg>
+  );
+}
+
+function TrendIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="m3 17 6-6 4 4 8-8" />
+      <path d="M14 7h7v7" />
     </svg>
   );
 }
