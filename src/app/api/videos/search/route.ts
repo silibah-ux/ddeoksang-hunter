@@ -4,17 +4,11 @@ import { filterMockData } from "@/lib/mock-data";
 import { searchVideos } from "@/lib/youtube/service";
 import { QuotaExceededError, YouTubeAPIError } from "@/lib/youtube/client";
 import { checkRateLimit } from "@/lib/redis";
+import { shouldUseMockData } from "@/lib/mock-mode";
 import { CATEGORIES, PERIOD_OPTIONS, REGION_OPTIONS } from "@/lib/constants";
 
 // This route uses request.url — must be rendered on demand
 export const dynamic = "force-dynamic";
-
-function shouldUseMockData(): boolean {
-  return (
-    process.env.NEXT_PUBLIC_USE_MOCK_DATA === "true" ||
-    !process.env.YOUTUBE_API_KEY
-  );
-}
 
 function parseNonNegativeInt(raw: string | null): number {
   if (!raw) return 0;
