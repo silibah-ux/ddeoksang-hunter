@@ -122,7 +122,7 @@ const ko = {
     score100: "점수 100+ (MEGA)",
     collected: (n: number) => `${n}개 수집됨`,
     cronSchedule:
-      "큐레이션 데이터는 매일 자정(UTC 18:00 = KST 03:00)에 자동 수집됩니다.",
+      "큐레이션 데이터는 매일 오후 5시대(UTC 08:30 = KST 17:30)에 자동 수집됩니다.",
     firstRunHint: "첫 수집이 완료되지 않았다면 빈 상태로 보일 수 있어요.",
   },
   favorites: {
@@ -275,7 +275,7 @@ const en: typeof ko = {
     score100: "Score 100+ (MEGA)",
     collected: (n: number) => `${n} collected`,
     cronSchedule:
-      "Curated data is auto-collected daily at UTC 18:00 (KST 03:00).",
+      "Curated data is auto-collected daily around 08:30 UTC (17:30 KST).",
     firstRunHint:
       "If the first run hasn't completed, this may appear empty for a while.",
   },
