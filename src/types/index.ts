@@ -31,13 +31,26 @@ export interface Video {
   engagementGrade: EngagementGrade;
   engagementRate: number;
   isSuspectedAd: boolean; // low engagement relative to views
+
+  // Optional derived metrics. Live search fills these; videos loaded from the
+  // curated DB or old favorites derive them via lib/metrics.ts instead.
+  viewsPerDay?: number; // viewCount / age in days (min 1 day)
+  subscriberRatio?: number; // viewCount / channel subscribers
+  baselineViews?: number; // channel baseline the outlier score was computed against
+  baselineSource?: BaselineSource;
+  baselineSampleSize?: number; // number of recent videos behind a "median" baseline
 }
+
+/** "median": recent-upload median of comparable videos. "mean": whole-channel average fallback. */
+export type BaselineSource = "median" | "mean";
 
 export type SortOption =
   | "outlier"
   | "views"
   | "engagement"
-  | "recent";
+  | "recent"
+  | "velocity" // views per day
+  | "subRatio"; // views / subscribers
 
 export type SubscriberRange =
   | "any"
