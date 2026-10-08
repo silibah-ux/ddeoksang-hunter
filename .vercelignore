@@ -1,0 +1,10 @@
+# Keep local secrets and tooling out of `vercel deploy` uploads.
+# (Git-based deploys already skip these via .gitignore; the CLI uploads the
+# working directory, so without this file .env* files get stored with the deployment.)
+.env
+.env.*
+!.env.example
+.claude
+.codex
+.DS_Store
+*.tsbuildinfo
