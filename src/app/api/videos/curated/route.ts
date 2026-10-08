@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
 import { getCuratedVideos } from "@/lib/cron/collector";
+import { parseAdvancedParams } from "@/lib/filters";
+import type { SortOption } from "@/types";
+
+const SORT_VALUES: readonly string[] = ["outlier", "views", "engagement", "recent", "velocity", "subRatio"];
 
 // DB 읽기는 동적
 export const dynamic = "force-dynamic";
@@ -39,12 +43,24 @@ export async function GET(request: Request) {
 
     const categoryId = sp.get("category") || undefined;
 
+    const sort = sp.get("sort") || "outlier";
+    if (!SORT_VALUES.includes(sort)) {
+      return NextResponse.json({ error: "잘못된 sort 값입니다." }, { status: 400 });
+    }
+
+    const advanced = parseAdvancedParams(sp);
+    if (advanced.error) {
+      return NextResponse.json({ error: advanced.error }, { status: 400 });
+    }
+
     const videos = await getCuratedVideos({
       minScore,
       limit,
       offset,
       categoryId,
       maxAgeDays,
+      sort: sort as SortOption,
+      advanced: advanced.value,
     });
 
     return NextResponse.json({
