@@ -44,6 +44,21 @@ const ko = {
     maxSubs: "최대 구독",
     reset: "초기화",
     all: "전체",
+    advanced: "상세 필터",
+    advancedActive: (n: number) => `상세 필터 · ${n}개 적용`,
+    minViews: "최소 조회수",
+    maxViews: "최대 조회수",
+    minLikes: "최소 좋아요",
+    minComments: "최소 댓글",
+    minEngagement: "최소 참여율 (%)",
+    minVelocity: "최소 일평균 조회수",
+    minSubRatio: "최소 조회수/구독자 (배)",
+    minDuration: "최소 길이 (분)",
+    maxDuration: "최대 길이 (분)",
+    dateFrom: "업로드 시작일",
+    dateTo: "업로드 종료일",
+    dateNote: "날짜는 UTC 기준입니다. 비워 두면 제한 없음.",
+    clearAdvanced: "상세 필터 초기화",
   },
   card: {
     shorts: "숏츠",
@@ -52,6 +67,7 @@ const ko = {
     removeFavorite: "즐겨찾기 해제",
     watchOnYoutube: "YouTube에서 보기",
     subscribers: (n: string) => `구독자 ${n}`,
+    perDay: (n: string) => `${n}/일`,
   },
   modal: {
     views: "조회수",
@@ -65,6 +81,10 @@ const ko = {
     description: "설명",
     videoCount: (n: number) => `영상 ${n}개`,
     outlierAnalysis: "떡상 분석",
+    baselineMedian: (n: number) => `채널 중앙값 조회수 (최근 ${n}개)`,
+    baselineMean: "채널 평균 조회수 (추정)",
+    vsBaseline: "기준선 대비 배수",
+    viewsPerDay: "일평균 조회수",
   },
   keywords: {
     mukbang: "먹방",
@@ -80,7 +100,8 @@ const ko = {
   scoreInfo: {
     toggle: "점수 계산 방식",
     outlierTitle: "떡상 점수",
-    outlierBodyBefore: "채널 평균 조회수 대비 해당 영상의 성과 배수. ",
+    outlierBodyBefore:
+      "채널 최근 영상 조회수의 중앙값 대비 해당 영상의 성과 배수 (쇼츠는 쇼츠끼리, 최근 3일 이내 영상은 제외). 비교할 영상이 부족하면 채널 평균으로 대체. ",
     outlierBodyHighlight: "좋아요와 댓글",
     outlierBodyAfter:
       "이 높을수록 보정 점수가 올라감. 댓글은 좋아요보다 2배 가중치.",
@@ -101,7 +122,7 @@ const ko = {
     score100: "점수 100+ (MEGA)",
     collected: (n: number) => `${n}개 수집됨`,
     cronSchedule:
-      "큐레이션 데이터는 매일 자정(UTC 18:00 = KST 03:00)에 자동 수집됩니다.",
+      "큐레이션 데이터는 매일 오후 5시대(UTC 08:30 = KST 17:30)에 자동 수집됩니다.",
     firstRunHint: "첫 수집이 완료되지 않았다면 빈 상태로 보일 수 있어요.",
   },
   favorites: {
@@ -175,6 +196,21 @@ const en: typeof ko = {
     maxSubs: "Max subs",
     reset: "Reset",
     all: "All",
+    advanced: "Advanced filters",
+    advancedActive: (n: number) => `Advanced filters · ${n} active`,
+    minViews: "Min views",
+    maxViews: "Max views",
+    minLikes: "Min likes",
+    minComments: "Min comments",
+    minEngagement: "Min engagement (%)",
+    minVelocity: "Min views per day",
+    minSubRatio: "Min views / subscribers (×)",
+    minDuration: "Min length (min)",
+    maxDuration: "Max length (min)",
+    dateFrom: "Uploaded from",
+    dateTo: "Uploaded until",
+    dateNote: "Dates are UTC. Leave blank for no limit.",
+    clearAdvanced: "Clear advanced filters",
   },
   card: {
     shorts: "Shorts",
@@ -183,6 +219,7 @@ const en: typeof ko = {
     removeFavorite: "Remove from favorites",
     watchOnYoutube: "Watch on YouTube",
     subscribers: (n: string) => `${n} subscribers`,
+    perDay: (n: string) => `${n}/day`,
   },
   modal: {
     views: "Views",
@@ -196,6 +233,10 @@ const en: typeof ko = {
     description: "Description",
     videoCount: (n: number) => `${n} video${n === 1 ? "" : "s"}`,
     outlierAnalysis: "Outlier analysis",
+    baselineMedian: (n: number) => `Channel median views (last ${n})`,
+    baselineMean: "Channel average views (estimate)",
+    vsBaseline: "Multiple of baseline",
+    viewsPerDay: "Views per day",
   },
   keywords: {
     mukbang: "Mukbang",
@@ -212,7 +253,7 @@ const en: typeof ko = {
     toggle: "How scores are calculated",
     outlierTitle: "Outlier score",
     outlierBodyBefore:
-      "Performance multiple vs. the channel's average views. Higher ",
+      "Performance multiple vs. the median views of the channel's recent uploads (Shorts compare with Shorts; uploads under 3 days old are ignored). Falls back to the channel average when there isn't enough history. Higher ",
     outlierBodyHighlight: "likes and comments",
     outlierBodyAfter:
       " lift the adjusted score. Comments are weighted 2× compared to likes.",
@@ -234,7 +275,7 @@ const en: typeof ko = {
     score100: "Score 100+ (MEGA)",
     collected: (n: number) => `${n} collected`,
     cronSchedule:
-      "Curated data is auto-collected daily at UTC 18:00 (KST 03:00).",
+      "Curated data is auto-collected daily around 08:30 UTC (17:30 KST).",
     firstRunHint:
       "If the first run hasn't completed, this may appear empty for a while.",
   },

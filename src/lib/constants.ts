@@ -41,6 +41,8 @@ export const SORT_OPTIONS: { value: SortOption; label: string; labelEn: string }
   { value: "views", label: "조회수", labelEn: "Views" },
   { value: "engagement", label: "참여도", labelEn: "Engagement" },
   { value: "recent", label: "최신순", labelEn: "Newest" },
+  { value: "velocity", label: "일평균 조회수", labelEn: "Views per day" },
+  { value: "subRatio", label: "구독자 대비 조회수", labelEn: "Views / subscribers" },
 ];
 
 export const SUBSCRIBER_RANGES: { value: SubscriberRange; label: string }[] = [

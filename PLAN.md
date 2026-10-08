@@ -20,7 +20,7 @@ YouTube 채널의 평균 조회수 대비 비정상적으로 잘 터진 "떡상"
 | 경로 | 역할 |
 |------|------|
 | `/` | 검색 홈. 키워드 입력 + 필터(카테고리/기간/outlier 임계값)로 YouTube 영상을 가져와 outlier 점수가 매겨진 카드 그리드로 표시 |
-| `/curated` | 큐레이션 페이지. cron이 매일 03:00 KST에 미리 수집해둔 떡상 영상 풀. 검색 없이 둘러보는 진입점 |
+| `/curated` | 큐레이션 페이지. cron이 매일 17:30 KST(UTC 08:30)에 미리 수집해둔 떡상 영상 풀. 검색 없이 둘러보는 진입점 |
 | `/favorites` | 즐겨찾기. localStorage 기반(무가입), 사용자가 ♥ 찍은 영상 모음 |
 | 영상 상세 모달 | 카드 클릭 시 오픈. 풀 메타데이터(태그/설명/공개일/duration), outlier 배지·engagement 등급, YouTube 원본 링크 |
 | `/privacy` | 개인정보처리방침. YouTube API Services 컴플라이언스 요건 |
@@ -41,7 +41,7 @@ YouTube 채널의 평균 조회수 대비 비정상적으로 잘 터진 "떡상"
 - **ORM**: Prisma
 - **Cache & Quota**: Upstash Redis — YouTube API 응답 캐싱 + 일일 쿼터 추적. 미설정 시 graceful degrade
 - **External API**: YouTube Data API v3 (search, videos, channels)
-- **Scheduler**: Vercel Cron — 매일 03:00 KST에 `/api/cron/collect` 트리거
+- **Scheduler**: Vercel Cron — 매일 17:30 KST(UTC 08:30)에 `/api/cron/collect` 트리거 — YouTube 쿼터 초기화(태평양 시간 자정) 직후라 하루치 쿼터를 온전히 쓴다
 - **Deploy**: Vercel (alias: `ddeoksang-hunter.vercel.app`)
 - **Compliance**: YouTube API Services 약관 — 90일 자동 삭제, Privacy/Terms 노출, RLS로 PostgREST 차단
 
@@ -57,7 +57,7 @@ YouTube 채널의 평균 조회수 대비 비정상적으로 잘 터진 "떡상"
 - [x] 영상 카드/모달에서 YouTube 원본 링크로 이동한다
 
 **큐레이션 자동화**
-- [x] 매일 03:00 KST에 cron이 큐레이션 풀을 갱신한다
+- [x] 매일 17:30 KST에 cron이 큐레이션 풀을 갱신한다
 - [x] `/curated`에서 검색 없이 큐레이션된 영상을 본다
 
 **즐겨찾기**

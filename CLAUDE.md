@@ -60,4 +60,4 @@ DATABASE_URL="<prod_url>" npm run <cmd>
 
 - Supabase는 Postgres 호스팅용으로만 사용 (auth/storage/realtime 미사용) → 로컬은 일반 Postgres로 대체 가능
 - Upstash Redis: YouTube API 응답 캐싱 + 쿼터 추적. 미설정 시 graceful degradation
-- 크론 (`/api/cron/collect`): Vercel Cron이 매일 03:00 KST 실행 → 큐레이션 영상 자동 수집
+- 크론 (`/api/cron/collect`): Vercel Cron이 매일 08:30 UTC(17:30 KST) 실행 → 큐레이션 영상 자동 수집. YouTube 쿼터는 태평양 시간 자정(서머타임 중 07:00 UTC, 이후 08:00 UTC)에 초기화되므로, 두 시기 모두 초기화 직후에 돌도록 08:30 UTC로 잡았다. Hobby 플랜은 지정한 시(hour) 안에서 임의 시각에 실행될 수 있다.

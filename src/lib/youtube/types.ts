@@ -67,4 +67,22 @@ export interface YouTubeChannelItem {
     videoCount: string;
     viewCount: string;
   };
+  contentDetails?: {
+    relatedPlaylists?: { uploads?: string };
+  };
+}
+
+export interface YouTubePlaylistItemsResponse {
+  items?: {
+    contentDetails?: { videoId?: string; videoPublishedAt?: string };
+  }[];
+}
+
+/** videos.list with part=statistics,contentDetails (used for channel baselines). */
+export interface YouTubeVideoStatsResponse {
+  items?: {
+    id: string;
+    statistics?: { viewCount?: string };
+    contentDetails?: { duration?: string };
+  }[];
 }

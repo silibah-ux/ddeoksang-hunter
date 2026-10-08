@@ -7,6 +7,7 @@ import {
   isSuspectedAd,
 } from "./scoring";
 import { ITEMS_PER_PAGE } from "./constants";
+import { sortVideos } from "./filters";
 
 const MOCK_CHANNELS: Channel[] = [
   { id: "ch1", title: "코딩하는거니", thumbnailUrl: "https://yt3.ggpht.com/placeholder1", subscriberCount: 45000, videoCount: 120, totalViews: 8500000, },
@@ -198,22 +199,7 @@ export function filterMockData(params: SearchParams): SearchResult {
   }
 
   // Sort
-  switch (params.sort) {
-    case "outlier":
-      filtered.sort((a, b) => b.outlierScore - a.outlierScore);
-      break;
-    case "views":
-      filtered.sort((a, b) => b.viewCount - a.viewCount);
-      break;
-    case "engagement":
-      filtered.sort((a, b) => b.engagementRate - a.engagementRate);
-      break;
-    case "recent":
-      filtered.sort(
-        (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-      );
-      break;
-  }
+  filtered = sortVideos(filtered, params.sort);
 
   const totalCount = filtered.length;
   const start = (params.page - 1) * ITEMS_PER_PAGE;

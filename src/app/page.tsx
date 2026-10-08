@@ -17,21 +17,15 @@ import type {
   DurationOption,
   RegionOption,
 } from "@/types";
-import { ITEMS_PER_PAGE, MIN_SUBSCRIBER_COUNT, MIN_VIEW_COUNT } from "@/lib/constants";
+import { ITEMS_PER_PAGE } from "@/lib/constants";
+import {
+  applyClientFilters,
+  initialFilters,
+  type AdvancedFilters,
+  type FilterState,
+} from "@/lib/filters";
 
 // --- State ---
-interface FilterState {
-  q: string;
-  category: string;
-  sort: SortOption;
-  minScore: number;
-  minSubs: number;  // subscriber step index
-  maxSubs: number;  // subscriber step index
-  period: PeriodOption;
-  duration: DurationOption;
-  region: RegionOption;
-}
-
 type FilterAction =
   | { type: "SET_QUERY"; payload: string }
   | { type: "SET_CATEGORY"; payload: string }
@@ -42,22 +36,8 @@ type FilterAction =
   | { type: "SET_PERIOD"; payload: PeriodOption }
   | { type: "SET_DURATION"; payload: DurationOption }
   | { type: "SET_REGION"; payload: RegionOption }
+  | { type: "SET_ADVANCED"; payload: AdvancedFilters }
   | { type: "RESET" };
-
-// Subscriber step values (actual numbers)
-const SUB_STEPS = [0, 1000, 5000, 10000, 50000, 100000, 1000000, Infinity];
-
-const initialFilters: FilterState = {
-  q: "",
-  category: "all",
-  sort: "outlier",
-  minScore: 0,
-  minSubs: 1,  // index 1 = 1K
-  maxSubs: 7,  // index 7 = 전체 (상한 없음)
-  period: "all",
-  duration: "no-shorts",
-  region: "KR",
-};
 
 function filterReducer(state: FilterState, action: FilterAction): FilterState {
   switch (action.type) {
@@ -79,84 +59,13 @@ function filterReducer(state: FilterState, action: FilterAction): FilterState {
       return { ...state, duration: action.payload };
     case "SET_REGION":
       return { ...state, region: action.payload };
+    case "SET_ADVANCED":
+      return { ...state, advanced: action.payload };
     case "RESET":
       return { ...initialFilters, q: state.q };
     default:
       return state;
   }
-}
-
-// --- Client-side filters ---
-function applyClientFilters(videos: Video[], filters: FilterState): Video[] {
-  let result = [...videos];
-
-  // Noise removal: exclude meaningless channels/videos
-  result = result.filter(
-    (v) => v.channel.subscriberCount >= MIN_SUBSCRIBER_COUNT && v.viewCount >= MIN_VIEW_COUNT
-  );
-
-  // Exclude suspected ad/promoted videos
-  result = result.filter((v) => !v.isSuspectedAd);
-
-  // Upload period filter (client-side for immediate response)
-  if (filters.period !== "all") {
-    const periodDays: Record<string, number> = {
-      "7d": 7,
-      "30d": 30,
-      "90d": 90,
-      "365d": 365,
-    };
-    const maxDays = periodDays[filters.period];
-    if (maxDays) {
-      const cutoff = Date.now() - maxDays * 86400000;
-      result = result.filter((v) => new Date(v.publishedAt).getTime() >= cutoff);
-    }
-  }
-
-  if (filters.minScore > 0) {
-    result = result.filter((v) => v.outlierScore >= filters.minScore);
-  }
-
-  // Subscriber range (min ~ max using step indices)
-  const minSubVal = SUB_STEPS[filters.minSubs] ?? 0;
-  const maxSubVal = SUB_STEPS[filters.maxSubs] ?? Infinity;
-  result = result.filter((v) => {
-    const s = v.channel.subscriberCount;
-    return s >= minSubVal && (maxSubVal === Infinity || s < maxSubVal);
-  });
-
-  if (filters.duration !== "any") {
-    result = result.filter((v) => {
-      const d = v.durationSeconds;
-      switch (filters.duration) {
-        case "no-shorts": return d >= 60;
-        case "shorts": return d < 60;
-        case "short": return d >= 60 && d < 480;
-        case "medium": return d >= 480 && d < 1200;
-        case "long": return d >= 1200;
-        default: return true;
-      }
-    });
-  }
-
-  switch (filters.sort) {
-    case "outlier":
-      result.sort((a, b) => b.outlierScore - a.outlierScore);
-      break;
-    case "views":
-      result.sort((a, b) => b.viewCount - a.viewCount);
-      break;
-    case "engagement":
-      result.sort((a, b) => b.engagementRate - a.engagementRate);
-      break;
-    case "recent":
-      result.sort(
-        (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-      );
-      break;
-  }
-
-  return result;
 }
 
 const MAX_API_PAGES = 3; // 최대 3페이지 (150개) 제한
@@ -190,6 +99,7 @@ const TRENDING_KEYWORDS: { ko: string; en: string; emoji: string }[] = [
 // --- Page ---
 export default function DiscoverPage() {
   const { t, locale } = useLocale();
+  const errorMessages = t.errors;
   const [filters, dispatch] = useReducer(filterReducer, initialFilters);
   const [rawVideos, setRawVideos] = useState<Video[]>([]);
   const [loading, setLoading] = useState(false);
@@ -244,9 +154,9 @@ export default function DiscoverPage() {
         const res = await fetch(url, { signal: controller.signal });
 
         if (!res.ok) {
-          if (res.status === 429) throw new Error(t.errors.rateLimit);
-          if (res.status === 403) throw new Error(t.errors.quotaExceeded);
-          throw new Error(t.errors.searchFailed(res.status));
+          if (res.status === 429) throw new Error(errorMessages.rateLimit);
+          if (res.status === 403) throw new Error(errorMessages.quotaExceeded);
+          throw new Error(errorMessages.searchFailed(res.status));
         }
 
         const data = (await res.json()) as SearchResult;
@@ -278,7 +188,7 @@ export default function DiscoverPage() {
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") return;
       console.error("Search error:", err);
-      setError(err instanceof Error ? err.message : t.errors.unknown);
+      setError(err instanceof Error ? err.message : errorMessages.unknown);
       setRawVideos([]);
     } finally {
       if (!controller.signal.aborted) {
@@ -286,7 +196,7 @@ export default function DiscoverPage() {
         setAutoRetryPage(0);
       }
     }
-  }, []);
+  }, [errorMessages]);
 
   // Fetch next page from YouTube API (merge with existing results)
   const doLoadMoreFromAPI = useCallback(() => {
@@ -413,6 +323,8 @@ export default function DiscoverPage() {
           period={filters.period}
           duration={filters.duration}
           region={filters.region}
+          advanced={filters.advanced}
+          onAdvancedChange={(v) => dispatch({ type: "SET_ADVANCED", payload: v })}
           onSortChange={(v) => dispatch({ type: "SET_SORT", payload: v })}
           onMinScoreChange={(v) => dispatch({ type: "SET_MIN_SCORE", payload: v })}
           onMinSubsChange={(v) => dispatch({ type: "SET_MIN_SUBS", payload: v })}
