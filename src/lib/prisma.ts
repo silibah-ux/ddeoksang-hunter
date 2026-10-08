@@ -1,15 +1,17 @@
 /**
  * Prisma Client singleton for OutlierScope.
  *
- * Prisma 7 requires a driver adapter (e.g. @prisma/adapter-pg) but for Phase 2
- * we use direct `postgresql` adapter via the generated client. If DATABASE_URL
- * is missing we throw — this file must only be imported from server-side code
- * paths that require DB access (e.g. /api/cron/collect).
+ * If DATABASE_URL is missing we throw — this file must only be imported from
+ * server-side code paths that require DB access (e.g. /api/cron/collect).
+ *
+ * The client is created lazily inside getPrisma() rather than at module scope,
+ * so it must be cached on globalThis in every environment. Caching only in
+ * development would create a new client (and connection pool) per call in
+ * production, exhausting the database's connections.
  */
 
 import type { PrismaClient as PrismaClientType } from "@prisma/client";
 
-// Global singleton to avoid creating multiple clients during hot-reload
 const globalForPrisma = globalThis as unknown as {
   prisma?: PrismaClientType;
 };
@@ -26,9 +28,7 @@ export function getPrisma(): PrismaClientType {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { PrismaClient } = require("@prisma/client");
     const client = new PrismaClient();
-    if (process.env.NODE_ENV !== "production") {
-      globalForPrisma.prisma = client;
-    }
+    globalForPrisma.prisma = client;
     return client;
   } catch (err) {
     throw new Error(

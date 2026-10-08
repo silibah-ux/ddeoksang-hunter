@@ -4,6 +4,7 @@ import type {
   YouTubeSearchResponse,
   YouTubeVideoResponse,
   YouTubeChannelResponse,
+  YouTubeThumbnails,
 } from "./types";
 import {
   calculateOutlierScore,
@@ -18,6 +19,21 @@ import { REGION_OPTIONS } from "@/lib/constants";
 
 // search.list(100) + videos.list(1) + channels.list(1)
 const SEARCH_QUOTA_COST = 102;
+
+/** Pick the best available thumbnail, or `fallback` if none exist. */
+function pickThumbnail(
+  thumbnails: YouTubeThumbnails | undefined,
+  fallback = ""
+): string {
+  return (
+    thumbnails?.maxres?.url ||
+    thumbnails?.standard?.url ||
+    thumbnails?.high?.url ||
+    thumbnails?.medium?.url ||
+    thumbnails?.default?.url ||
+    fallback
+  );
+}
 
 function getPeriodDate(period: string): string | undefined {
   const days: Record<string, number> = {
@@ -136,7 +152,7 @@ export async function searchVideos(
       channelMap.set(ch.id, {
         id: ch.id,
         title: ch.snippet.title,
-        thumbnailUrl: ch.snippet.thumbnails.default.url,
+        thumbnailUrl: pickThumbnail(ch.snippet.thumbnails),
         subscriberCount: parseInt(ch.statistics.subscriberCount) || 0,
         videoCount: parseInt(ch.statistics.videoCount) || 0,
         totalViews: parseInt(ch.statistics.viewCount) || 0,
@@ -168,8 +184,10 @@ export async function searchVideos(
         return {
           id: v.id,
           title: v.snippet.title,
-          thumbnailUrl:
-            v.snippet.thumbnails.maxres?.url || v.snippet.thumbnails.high.url,
+          thumbnailUrl: pickThumbnail(
+            v.snippet.thumbnails,
+            `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`
+          ),
           channelId: v.snippet.channelId,
           channel,
           publishedAt: v.snippet.publishedAt,
