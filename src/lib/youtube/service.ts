@@ -14,7 +14,7 @@ import {
   isSuspectedAd,
 } from "@/lib/scoring";
 import { parseDuration } from "@/lib/format";
-import { withCache, trackQuotaUsage, getRemainingQuota } from "@/lib/redis";
+import { withCache, getRemainingQuota } from "@/lib/redis";
 import { REGION_OPTIONS } from "@/lib/constants";
 
 // search.list(100) + videos.list(1) + channels.list(1)
@@ -118,7 +118,6 @@ export async function searchVideos(
       "search",
       searchParams
     );
-    await trackQuotaUsage(100);
 
     const videoIds = searchResult.items
       .map((item) => item.id.videoId)
@@ -133,7 +132,6 @@ export async function searchVideos(
       part: "snippet,statistics,contentDetails",
       id: videoIds.join(","),
     });
-    await trackQuotaUsage(1);
 
     // 3. Get unique channel info (1 quota unit)
     const channelIds = Array.from(
@@ -144,7 +142,6 @@ export async function searchVideos(
       part: "snippet,statistics",
       id: channelIds.join(","),
     });
-    await trackQuotaUsage(1);
 
     // 4. Build channel map
     const channelMap = new Map<string, Channel>();
