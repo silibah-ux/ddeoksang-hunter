@@ -1,12 +1,6 @@
 import { NextResponse } from "next/server";
 import { findMockVideo } from "@/lib/mock-data";
-
-function shouldUseMockData(): boolean {
-  return (
-    process.env.NEXT_PUBLIC_USE_MOCK_DATA === "true" ||
-    !process.env.YOUTUBE_API_KEY
-  );
-}
+import { shouldUseMockData } from "@/lib/mock-mode";
 
 export async function GET(
   _request: Request,

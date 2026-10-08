@@ -30,10 +30,17 @@ export async function GET(request: Request) {
 
   try {
     const report = await runCollection();
-    return NextResponse.json({
-      ok: true,
-      report,
-    });
+
+    // 에러는 Vercel 로그에서 바로 보이게 남기고, 전부 실패했으면 5xx로 응답해
+    // Cron 실행 기록에 실패로 표시되게 한다. 일부만 실패하면 200 + ok:false.
+    for (const e of report.errors) {
+      console.error(`Cron collection error [${e.keyword}]:`, e.message);
+    }
+    const allFailed = report.keywordsProcessed === 0;
+    return NextResponse.json(
+      { ok: report.errors.length === 0, report },
+      { status: allFailed ? 500 : 200 }
+    );
   } catch (err) {
     console.error("Cron collection error:", err);
     return NextResponse.json(

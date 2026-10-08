@@ -4,8 +4,7 @@
 import { searchVideos } from "@/lib/youtube/service";
 import { getPrisma } from "@/lib/prisma";
 import { SEED_KEYWORDS, COLLECTION_MIN_SCORE, COLLECTION_REGION } from "./seed-keywords";
-import type { Video } from "@/types";
-import type { SearchParams } from "@/types";
+import type { Channel, Video, SearchParams } from "@/types";
 
 export interface CollectionReport {
   startedAt: string;
@@ -34,6 +33,68 @@ export interface CleanupReport {
 /** 데이터 보관 정책: 90일 이상 미갱신 데이터 자동 삭제 (Google 심사 답변과 일치) */
 export const RETENTION_DAYS = 90;
 
+/** 라우트 maxDuration(60s) 안에 정리·응답까지 끝내기 위한 수집 시간 예산 */
+const TIME_BUDGET_MS = 45_000;
+
+/** DB upsert 동시 실행 수 (커넥션 풀을 넘지 않도록 제한) */
+const DB_CONCURRENCY = 10;
+
+async function inChunks<T>(
+  items: T[],
+  size: number,
+  fn: (item: T) => Promise<unknown>
+): Promise<void> {
+  for (let i = 0; i < items.length; i += size) {
+    await Promise.all(items.slice(i, i + size).map(fn));
+  }
+}
+
+type Prisma = ReturnType<typeof getPrisma>;
+
+function upsertChannel(prisma: Prisma, channel: Channel) {
+  const data = {
+    title: channel.title,
+    thumbnailUrl: channel.thumbnailUrl,
+    subscriberCount: BigInt(channel.subscriberCount),
+    videoCount: channel.videoCount,
+    totalViews: BigInt(channel.totalViews),
+  };
+  return prisma.channel.upsert({
+    where: { id: channel.id },
+    update: { ...data, lastFetchedAt: new Date() },
+    create: { id: channel.id, ...data },
+  });
+}
+
+function upsertVideo(prisma: Prisma, v: Video) {
+  const data = {
+    title: v.title,
+    thumbnailUrl: v.thumbnailUrl,
+    viewCount: BigInt(v.viewCount),
+    likeCount: BigInt(v.likeCount),
+    commentCount: BigInt(v.commentCount),
+    duration: v.duration,
+    durationSeconds: v.durationSeconds,
+    categoryId: v.categoryId,
+    tags: v.tags,
+    description: v.description,
+    outlierScore: v.outlierScore,
+    outlierBadge: v.outlierBadge,
+    engagementGrade: v.engagementGrade,
+    engagementRate: v.engagementRate,
+  };
+  return prisma.video.upsert({
+    where: { id: v.id },
+    update: { ...data, lastFetchedAt: new Date() },
+    create: {
+      id: v.id,
+      channelId: v.channel.id,
+      publishedAt: new Date(v.publishedAt),
+      ...data,
+    },
+  });
+}
+
 /**
  * 시드 키워드 전체 수집 실행
  * Phase 2 A안: 10 키워드 × 100 quota = 약 1,000 quota
@@ -55,7 +116,20 @@ export async function runCollection(): Promise<CollectionReport> {
   const prisma = getPrisma();
   const channelIdsSeenThisRun = new Set<string>();
 
-  for (const seed of SEED_KEYWORDS) {
+  for (let i = 0; i < SEED_KEYWORDS.length; i++) {
+    const seed = SEED_KEYWORDS[i];
+
+    // 라우트 maxDuration(60s)을 넘기기 전에 중단 — 남은 키워드는 에러로 기록해 가시화
+    if (Date.now() - startedAt.getTime() > TIME_BUDGET_MS) {
+      for (const skipped of SEED_KEYWORDS.slice(i)) {
+        report.errors.push({
+          keyword: skipped.keyword,
+          message: "skipped: time budget exceeded",
+        });
+      }
+      break;
+    }
+
     try {
       const params: SearchParams = {
         q: seed.keyword,
@@ -85,75 +159,24 @@ export async function runCollection(): Promise<CollectionReport> {
         saved: highScore.length,
       });
 
-      // DB 저장 (upsert — 중복 방지)
+      // DB 저장 (upsert — 중복 방지). 채널 → 영상 순서(FK), 각 단계는 청크 단위 병렬.
+      const newChannels = new Map<string, Channel>();
       for (const v of highScore) {
-        // Channel upsert
         if (!channelIdsSeenThisRun.has(v.channel.id)) {
-          await prisma.channel.upsert({
-            where: { id: v.channel.id },
-            update: {
-              title: v.channel.title,
-              thumbnailUrl: v.channel.thumbnailUrl,
-              subscriberCount: BigInt(v.channel.subscriberCount),
-              videoCount: v.channel.videoCount,
-              totalViews: BigInt(v.channel.totalViews),
-              lastFetchedAt: new Date(),
-            },
-            create: {
-              id: v.channel.id,
-              title: v.channel.title,
-              thumbnailUrl: v.channel.thumbnailUrl,
-              subscriberCount: BigInt(v.channel.subscriberCount),
-              videoCount: v.channel.videoCount,
-              totalViews: BigInt(v.channel.totalViews),
-            },
-          });
-          channelIdsSeenThisRun.add(v.channel.id);
-          report.channelsSavedCount++;
+          newChannels.set(v.channel.id, v.channel);
         }
-
-        // Video upsert
-        await prisma.video.upsert({
-          where: { id: v.id },
-          update: {
-            title: v.title,
-            thumbnailUrl: v.thumbnailUrl,
-            viewCount: BigInt(v.viewCount),
-            likeCount: BigInt(v.likeCount),
-            commentCount: BigInt(v.commentCount),
-            duration: v.duration,
-            durationSeconds: v.durationSeconds,
-            categoryId: v.categoryId,
-            tags: v.tags,
-            description: v.description,
-            outlierScore: v.outlierScore,
-            outlierBadge: v.outlierBadge,
-            engagementGrade: v.engagementGrade,
-            engagementRate: v.engagementRate,
-            lastFetchedAt: new Date(),
-          },
-          create: {
-            id: v.id,
-            title: v.title,
-            thumbnailUrl: v.thumbnailUrl,
-            channelId: v.channel.id,
-            publishedAt: new Date(v.publishedAt),
-            viewCount: BigInt(v.viewCount),
-            likeCount: BigInt(v.likeCount),
-            commentCount: BigInt(v.commentCount),
-            duration: v.duration,
-            durationSeconds: v.durationSeconds,
-            categoryId: v.categoryId,
-            tags: v.tags,
-            description: v.description,
-            outlierScore: v.outlierScore,
-            outlierBadge: v.outlierBadge,
-            engagementGrade: v.engagementGrade,
-            engagementRate: v.engagementRate,
-          },
-        });
-        report.videosSavedCount++;
       }
+
+      await inChunks(Array.from(newChannels.values()), DB_CONCURRENCY, async (channel) => {
+        await upsertChannel(prisma, channel);
+        channelIdsSeenThisRun.add(channel.id);
+        report.channelsSavedCount++;
+      });
+
+      await inChunks(highScore, DB_CONCURRENCY, async (video) => {
+        await upsertVideo(prisma, video);
+        report.videosSavedCount++;
+      });
 
       report.keywordsProcessed++;
     } catch (err) {

@@ -87,14 +87,46 @@ export async function checkRateLimit(
   return { allowed: true, retryAfterSeconds: 0 };
 }
 
-/** Track YouTube API quota usage */
-export async function trackQuotaUsage(units: number): Promise<void> {
+// --- YouTube API quota tracking -------------------------------------------
+// Each API key (a separate Google Cloud project) has its own 10,000-unit daily
+// quota, so usage is counted per key. The quota resets at midnight Pacific
+// time, so the counter's date is the Pacific date, not the UTC date.
+
+export const DAILY_QUOTA_LIMIT = 10000;
+
+export type QuotaKeyId = "primary" | "backup";
+
+const pacificDateFormat = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Los_Angeles",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+function quotaKey(keyId: QuotaKeyId): string {
+  return `quota:${keyId}:${pacificDateFormat.format(new Date())}`;
+}
+
+/** Units used today by this key (0 if Redis is not configured or errors). */
+export async function getQuotaUsed(keyId: QuotaKeyId): Promise<number> {
+  const r = getRedis();
+  if (!r) return 0;
+  try {
+    return (await r.get<number>(quotaKey(keyId))) ?? 0;
+  } catch {
+    return 0;
+  }
+}
+
+/** Track YouTube API quota usage for one key (atomic INCRBY). */
+export async function trackQuotaUsage(
+  units: number,
+  keyId: QuotaKeyId = "primary"
+): Promise<void> {
   const r = getRedis();
   if (!r) return;
 
-  const today = new Date().toISOString().split("T")[0];
-  const key = `quota:${today}`;
-
+  const key = quotaKey(keyId);
   try {
     await r.incrby(key, units);
     await r.expire(key, 90000); // 25 hours
@@ -103,17 +135,26 @@ export async function trackQuotaUsage(units: number): Promise<void> {
   }
 }
 
-export async function getRemainingQuota(): Promise<number> {
+/**
+ * Record that Google reported this key's quota as exhausted, so later calls
+ * skip it instead of re-discovering the 403 (also corrects drift between our
+ * local count and the real quota).
+ */
+export async function markQuotaExhausted(keyId: QuotaKeyId): Promise<void> {
   const r = getRedis();
-  if (!r) return 10000;
-
-  const today = new Date().toISOString().split("T")[0];
-  const key = `quota:${today}`;
-
+  if (!r) return;
   try {
-    const used = await r.get<number>(key);
-    return 10000 - (used ?? 0);
+    await r.set(quotaKey(keyId), DAILY_QUOTA_LIMIT, { ex: 90000 });
   } catch {
-    return 10000;
+    // non-fatal
   }
+}
+
+/** Remaining units across all configured keys. */
+export async function getRemainingQuota(): Promise<number> {
+  const keyIds: QuotaKeyId[] = ["primary"];
+  if (process.env.YOUTUBE_API_KEY_BACKUP) keyIds.push("backup");
+
+  const used = await Promise.all(keyIds.map(getQuotaUsed));
+  return used.reduce((sum, u) => sum + Math.max(0, DAILY_QUOTA_LIMIT - u), 0);
 }
