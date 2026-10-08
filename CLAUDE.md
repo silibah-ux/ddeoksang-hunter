@@ -44,7 +44,12 @@ DATABASE_URL="<prod_url>" npm run <cmd>
 1. `prisma/schema.prisma` 수정
 2. `npx prisma migrate dev --name <change_description>` — 로컬 적용 + 마이그레이션 파일 생성
 3. 커밋 (`prisma/migrations/` 포함) + 배포
-4. 프로덕션은 Vercel 빌드 시 `prisma migrate deploy`로 자동 적용 (또는 수동 실행 필요 시 Vercel 환경변수 일회성 사용)
+4. 프로덕션 DB에는 **자동 적용되지 않음** (build는 `prisma generate && next build`뿐). 배포 후 수동으로 적용:
+   ```bash
+   DATABASE_URL="<prod_url>" npx prisma migrate deploy
+   ```
+   pgbouncer 풀러 URL에서 막히면 Supabase direct connection URL(5432)을 사용.
+5. 새 테이블을 만들면 같은 마이그레이션에서 `ALTER TABLE ... ENABLE ROW LEVEL SECURITY` 추가 (Supabase `rls_disabled_in_public` 경고 방지). `_prisma_migrations`는 `20261008000000_enable_rls_on_prisma_migrations`에서 처리됨.
 
 ## 배포
 
