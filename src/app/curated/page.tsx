@@ -14,7 +14,6 @@ interface CuratedResponse {
   hasMore: boolean;
   source?: string;
   error?: string;
-  detail?: string;
 }
 
 export default function CuratedPage() {

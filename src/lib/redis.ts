@@ -47,6 +47,46 @@ export async function withCache<T>(
   return data;
 }
 
+export interface RateLimitResult {
+  allowed: boolean;
+  retryAfterSeconds: number;
+}
+
+/**
+ * Fixed-window rate limiter keyed by an arbitrary identifier (e.g. client IP).
+ * Fails open: if Redis is not configured or errors, requests are allowed so a
+ * cache outage never takes the search API down.
+ */
+export async function checkRateLimit(
+  scope: string,
+  identifier: string,
+  limit: number,
+  windowSeconds: number
+): Promise<RateLimitResult> {
+  const r = getRedis();
+  if (!r) return { allowed: true, retryAfterSeconds: 0 };
+
+  const nowSec = Math.floor(Date.now() / 1000);
+  const windowIndex = Math.floor(nowSec / windowSeconds);
+  const key = `rl:${scope}:${identifier}:${windowIndex}`;
+
+  try {
+    const [count] = await r
+      .pipeline()
+      .incr(key)
+      .expire(key, windowSeconds)
+      .exec<[number, number]>();
+
+    if (count > limit) {
+      const windowEnd = (windowIndex + 1) * windowSeconds;
+      return { allowed: false, retryAfterSeconds: Math.max(1, windowEnd - nowSec) };
+    }
+  } catch {
+    // Redis error — fail open
+  }
+  return { allowed: true, retryAfterSeconds: 0 };
+}
+
 /** Track YouTube API quota usage */
 export async function trackQuotaUsage(units: number): Promise<void> {
   const r = getRedis();

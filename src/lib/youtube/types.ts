@@ -1,5 +1,14 @@
 // YouTube Data API v3 response types
 
+// Not every size is present (e.g. videos still processing may only have "default").
+export interface YouTubeThumbnails {
+  maxres?: { url: string };
+  standard?: { url: string };
+  high?: { url: string };
+  medium?: { url: string };
+  default?: { url: string };
+}
+
 export interface YouTubeSearchResponse {
   items: YouTubeSearchItem[];
   pageInfo: { totalResults: number; resultsPerPage: number };
@@ -13,7 +22,7 @@ export interface YouTubeSearchItem {
     channelId: string;
     channelTitle: string;
     publishedAt: string;
-    thumbnails: { high: { url: string } };
+    thumbnails?: YouTubeThumbnails;
   };
 }
 
@@ -31,10 +40,7 @@ export interface YouTubeVideoItem {
     description: string;
     categoryId: string;
     tags?: string[];
-    thumbnails: {
-      maxres?: { url: string };
-      high: { url: string };
-    };
+    thumbnails?: YouTubeThumbnails;
   };
   statistics: {
     viewCount: string;
@@ -54,7 +60,7 @@ export interface YouTubeChannelItem {
   id: string;
   snippet: {
     title: string;
-    thumbnails: { default: { url: string } };
+    thumbnails?: YouTubeThumbnails;
   };
   statistics: {
     subscriberCount: string;

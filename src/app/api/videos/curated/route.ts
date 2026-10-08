@@ -58,7 +58,6 @@ export async function GET(request: Request) {
     return NextResponse.json(
       {
         error: "큐레이션 DB 조회 실패 — Cron이 아직 실행되지 않았거나 DB 연결에 문제가 있을 수 있습니다.",
-        detail: err instanceof Error ? err.message : String(err),
       },
       { status: 500 }
     );
