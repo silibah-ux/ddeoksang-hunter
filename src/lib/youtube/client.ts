@@ -93,6 +93,12 @@ async function getUsableKeys(cost: number): Promise<ApiKey[]> {
   return keys.filter((_, i) => used[i] + cost <= DAILY_QUOTA_LIMIT);
 }
 
+/** 응답이 멈춘 요청 하나가 작업 전체(함수 최대 300초)를 잡아먹지 않게 끊는 시간 */
+export const REQUEST_TIMEOUT_MS = 20_000;
+
+/** YouTube는 실패한 요청(잘못된 요청 등)에도 최소 1유닛을 매긴다. */
+const FAILED_REQUEST_COST = 1;
+
 export async function youtubeGet<T>(
   endpoint: string,
   params: Record<string, string>
@@ -104,36 +110,48 @@ export async function youtubeGet<T>(
       `Job budget ${meter.limit} reached (${meter.used} used, ${endpoint} costs ${cost})`
     );
   }
-  const keys = await getUsableKeys(cost);
+  // 확인 직후 바로 예약해야 동시 호출(기준선 5개 병렬 등)이 함께 확인을 통과해 예산을 넘지 않는다.
+  // 끝나면 실제로 매겨진 만큼(charged)으로 맞춘다.
+  if (meter) meter.used += cost;
+  let charged = 0;
+  try {
+    const keys = await getUsableKeys(cost);
+    if (keys.length === 0) {
+      throw new QuotaExceededError("All YouTube API keys are quota-exhausted for today");
+    }
 
-  if (keys.length === 0) {
+    for (const key of keys) {
+      const searchParams = new URLSearchParams({ ...params, key: key.value });
+      charged = cost; // 보낸 뒤 시간 초과·네트워크 오류가 나도 과금됐을 수 있다
+      const response = await fetch(`${YOUTUBE_API_BASE}/${endpoint}?${searchParams}`, {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
+
+      if (response.ok) {
+        await trackQuotaUsage(cost, key.id);
+        return await response.json();
+      }
+
+      const errorBody = await response.text();
+      if (response.status === 403 && isQuotaErrorBody(errorBody)) {
+        // This key is out of quota — remember that and try the next key.
+        await markQuotaExhausted(key.id);
+        charged = 0;
+        continue;
+      }
+
+      charged = FAILED_REQUEST_COST;
+      await trackQuotaUsage(FAILED_REQUEST_COST, key.id);
+      throw new YouTubeAPIError(
+        response.status,
+        `YouTube API error (${response.status}, ${key.id} key): ${errorBody}`
+      );
+    }
+
+    // 모든 키가 쿼터 초과로 거절했다: 이 작업 예산에서는 쓴 것이 없다
     throw new QuotaExceededError("All YouTube API keys are quota-exhausted for today");
+  } finally {
+    if (meter) meter.used += charged - cost;
   }
-
-  for (const key of keys) {
-    const searchParams = new URLSearchParams({ ...params, key: key.value });
-    const response = await fetch(`${YOUTUBE_API_BASE}/${endpoint}?${searchParams}`, {
-      headers: { Accept: "application/json" },
-    });
-
-    if (response.ok) {
-      if (meter) meter.used += cost;
-      await trackQuotaUsage(cost, key.id);
-      return response.json();
-    }
-
-    const errorBody = await response.text();
-    if (response.status === 403 && isQuotaErrorBody(errorBody)) {
-      // This key is out of quota — remember that and try the next key.
-      await markQuotaExhausted(key.id);
-      continue;
-    }
-
-    throw new YouTubeAPIError(
-      response.status,
-      `YouTube API error (${response.status}, ${key.id} key): ${errorBody}`
-    );
-  }
-
-  throw new QuotaExceededError("All YouTube API keys are quota-exhausted for today");
 }

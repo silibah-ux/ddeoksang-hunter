@@ -2,7 +2,7 @@
  * videos.list 결과를 점수 매겨 DB에 저장한다. 발견·인기·추적 작업이 함께 쓴다.
  */
 import { getPrisma } from "@/lib/prisma";
-import { youtubeGet } from "@/lib/youtube/client";
+import { youtubeGet, meterRemaining } from "@/lib/youtube/client";
 import type { YouTubeVideoItem, YouTubeVideoResponse } from "@/lib/youtube/types";
 import {
   calculateOutlierScore,
@@ -19,6 +19,7 @@ import {
   fetchAndSaveChannels,
   pickThumbnail,
   refreshBaselines,
+  type BaselineAllowance,
   type ChannelRow,
 } from "./channels";
 import { nextTrackAt, snapshotSlot, viewsPerHour } from "./schedule";
@@ -34,8 +35,6 @@ const MIN_SUBSCRIBERS = 100;
 /** 공개 3일이 지난 영상의 최소 조회수 */
 const MIN_VIEWS_MATURE = 500;
 
-/** 기준선 계산 때 남겨 둘 유닛 (이후 videos.list/channels.list 호출용) */
-const BASELINE_RESERVE_UNITS = 20;
 /** DB 저장 동시 실행 수 (커넥션 풀을 넘지 않도록 제한) */
 const DB_CONCURRENCY = 10;
 
@@ -144,20 +143,33 @@ export interface IngestStats {
   skipped: number;
   newChannels: number;
   baselines: number;
+  /** 기준선 계산에 실제로 쓴 유닛 (Redis 캐시 적중은 0) */
+  baselineUnits: number;
 }
 
 /**
  * 발견·인기 목록에서 받은 영상을 저장한다.
- * - DB에 없는 채널은 channels.list로 가져오고, 기준선이 없는 채널은 예산 안에서 계산한다.
+ * - DB에 없는 채널은 channels.list로 가져온다.
+ * - 기준선이 없는 채널은 `baseline`이 허락하는 만큼만 계산한다. 못 한 채널은 채널 평균으로
+ *   점수를 매기고, 추적 중인 영상이 있으면 채널 작업이 나중에 기준선을 채운다.
  * - 이미 추적 중인 영상은 값만 갱신하고, 새 영상은 기준을 통과한 것만 추적을 시작한다.
  */
 export async function ingestDiscovered(
   items: YouTubeVideoItem[],
   source: VideoSource,
-  now: Date
+  now: Date,
+  baseline: BaselineAllowance
 ): Promise<IngestStats> {
   const prisma = getPrisma();
-  const stats: IngestStats = { received: items.length, saved: 0, newVideos: 0, skipped: 0, newChannels: 0, baselines: 0 };
+  const stats: IngestStats = {
+    received: items.length,
+    saved: 0,
+    newVideos: 0,
+    skipped: 0,
+    newChannels: 0,
+    baselines: 0,
+    baselineUnits: 0,
+  };
   if (items.length === 0) return stats;
 
   // 1. 채널: DB에 없는 것만 API로
@@ -182,7 +194,10 @@ export async function ingestDiscovered(
       bestRatio.set(ch.id, Math.max(bestRatio.get(ch.id) ?? 0, ratio));
     }
     needBaseline.sort((a, b) => (bestRatio.get(b.id) ?? 0) - (bestRatio.get(a.id) ?? 0));
-    stats.baselines = await refreshBaselines(needBaseline, now.getTime(), BASELINE_RESERVE_UNITS);
+    const before = meterRemaining();
+    stats.baselines = await refreshBaselines(needBaseline, now.getTime(), baseline);
+    const after = meterRemaining();
+    if (Number.isFinite(before)) stats.baselineUnits = before - after;
   }
 
   // 3. 점수 계산 후 저장

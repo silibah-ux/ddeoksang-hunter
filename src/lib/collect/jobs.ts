@@ -13,10 +13,11 @@ import { getPrisma } from "@/lib/prisma";
 import { youtubeGet, QuotaExceededError, YouTubeAPIError } from "@/lib/youtube/client";
 import type { YouTubeSearchResponse, YouTubeVideoResponse } from "@/lib/youtube/types";
 import { CATEGORIES, REGION_OPTIONS } from "@/lib/constants";
+import { hasFlag, setFlag } from "@/lib/redis";
 import { API_BATCH, chunk, fetchAndSaveChannels, refreshBaselines } from "./channels";
 import { fetchVideoItems, ingestDiscovered, trackVideos, VIDEO_PARTS } from "./ingest";
 import { runJob, skipIfDoneToday, skipIfRunning, skipWhen, type JobContext } from "./runs";
-import { HOURLY_SNAPSHOT_HOURS, TRACK_MAX_AGE_DAYS } from "./schedule";
+import { HOURLY_SNAPSHOT_HOURS, TRACK_MAX_AGE_DAYS, trackDueBefore } from "./schedule";
 
 const DAY_MS = 86_400_000;
 
@@ -42,6 +43,8 @@ function addStats(ctx: JobContext, prefix: string, stats: object) {
 const DISCOVER_WINDOW_DAYS = 7;
 /** 사용자 요청 키워드를 하루에 최대 몇 개까지 검색할지 */
 const MAX_REQUEST_KEYWORDS = 10;
+/** 키워드 하나의 발견 비용: search.list 100 + videos.list 1 + channels.list 약 2 */
+const UNITS_PER_KEYWORD = 103;
 /** 사용자 요청 키워드는 마지막 요청 후 이 기간 동안만 검색한다 */
 export const REQUEST_KEYWORD_TTL_DAYS = 14;
 
@@ -65,8 +68,10 @@ export function runDiscover() {
         take: MAX_REQUEST_KEYWORDS,
       });
       const publishedAfter = new Date(ctx.now.getTime() - DISCOVER_WINDOW_DAYS * DAY_MS).toISOString();
+      const keywords = [...seeds, ...requests];
 
-      for (const kw of [...seeds, ...requests]) {
+      for (let index = 0; index < keywords.length; index++) {
+        const kw = keywords[index];
         if (!ctx.hasTime()) {
           ctx.errors.push(`time budget reached before "${kw.keyword}"`);
           break;
@@ -86,7 +91,9 @@ export function runDiscover() {
           const ids = search.items.map((i) => i.id.videoId).filter((id): id is string => !!id);
           const items = await fetchVideoItems(ids);
           const source = kw.source === "request" ? "request" : "search";
-          addStats(ctx, "", await ingestDiscovered(items, source, ctx.now));
+          // 기준선은 남은 키워드의 검색 몫을 남겨 두고 쓴다 (요청 키워드가 뒤에서 굶지 않게)
+          const reserve = (keywords.length - index - 1) * UNITS_PER_KEYWORD;
+          addStats(ctx, "", await ingestDiscovered(items, source, ctx.now, { reserve }));
           await prisma.keyword.update({ where: { id: kw.id }, data: { lastSearchedAt: ctx.now } });
           ctx.count("keywords");
         } catch (err) {
@@ -106,6 +113,20 @@ const POPULAR_REGION = "KR";
 const POPULAR_PAGES = 4;
 /** 카테고리별 인기 목록은 이 시간 간격(UTC 시 기준)으로만 가져온다 */
 const POPULAR_CATEGORY_EVERY_HOURS = 3;
+/**
+ * 인기 목록 한 번 실행에서 새 채널 기준선에 쓸 최대 유닛.
+ * 페이지 비용(하루 약 210) + 24회 × 20 = 690 < 하루 예산 800. 나머지 채널은 채널 작업이 채운다.
+ */
+const POPULAR_BASELINE_UNITS_PER_RUN = 20;
+/** 인기 차트가 없는 카테고리는 이 기간 동안 다시 묻지 않는다 (실패 요청도 1유닛) */
+const NO_CHART_TTL_SECONDS = 7 * 86_400;
+
+const noChartFlag = (categoryId: string) => `popular:nochart:${POPULAR_REGION}:${categoryId}`;
+
+/** 차트가 없다는 응답인지: videos.list chart=mostPopular는 404 videoChartNotFound를 돌려준다 */
+function isChartNotFound(err: unknown): boolean {
+  return err instanceof YouTubeAPIError && (err.status === 404 || err.message.includes("videoChartNotFound"));
+}
 
 export function runPopular() {
   return runJob("popular", { skipIf: skipIfRunning("popular", 30 * 60_000) }, async (ctx) => {
@@ -113,8 +134,18 @@ export function runPopular() {
       { label: "all", pages: POPULAR_PAGES },
     ];
     if (ctx.now.getUTCHours() % POPULAR_CATEGORY_EVERY_HOURS === 0) {
-      for (const c of CATEGORIES) if (c.id !== "all") lists.push({ label: c.id, categoryId: c.id, pages: 1 });
+      for (const c of CATEGORIES) {
+        if (c.id === "all") continue;
+        if (await hasFlag(noChartFlag(c.id))) {
+          ctx.count("categoriesWithoutChart");
+          continue;
+        }
+        lists.push({ label: c.id, categoryId: c.id, pages: 1 });
+      }
     }
+
+    let baselineLeft = POPULAR_BASELINE_UNITS_PER_RUN;
+    let pagesLeft = lists.reduce((n, l) => n + l.pages, 0);
 
     for (const list of lists) {
       if (!ctx.hasTime()) break;
@@ -129,14 +160,21 @@ export function runPopular() {
             ...(list.categoryId ? { videoCategoryId: list.categoryId } : {}),
             ...(pageToken ? { pageToken } : {}),
           });
-          addStats(ctx, "", await ingestDiscovered(res.items ?? [], "popular", ctx.now));
+          pagesLeft--;
+          const stats = await ingestDiscovered(res.items ?? [], "popular", ctx.now, {
+            max: baselineLeft,
+            reserve: pagesLeft,
+          });
+          baselineLeft = Math.max(0, baselineLeft - stats.baselineUnits);
+          addStats(ctx, "", stats);
           ctx.count("pages");
           pageToken = res.nextPageToken;
           if (!pageToken) break;
         }
       } catch (err) {
-        // 인기 차트가 없는 카테고리는 404/400을 돌려준다: 그 카테고리만 건너뛴다
-        if (err instanceof YouTubeAPIError && !isOutOfQuota(err) && list.categoryId) {
+        // 인기 차트가 없는 카테고리: 기억해 두고 일주일 동안 건너뛴다
+        if (list.categoryId && !isOutOfQuota(err) && isChartNotFound(err)) {
+          await setFlag(noChartFlag(list.categoryId), NO_CHART_TTL_SECONDS);
           ctx.count("categoriesWithoutChart");
           continue;
         }
@@ -157,7 +195,7 @@ export function runTrack() {
   return runJob("track", { skipIf: skipIfRunning("track") }, async (ctx) => {
     const prisma = getPrisma();
     const due = await prisma.video.findMany({
-      where: { nextTrackAt: { lte: ctx.now } },
+      where: { nextTrackAt: { lte: trackDueBefore(ctx.now) } },
       orderBy: { nextTrackAt: "asc" },
       take: TRACK_MAX_PER_RUN,
       select: { id: true },

@@ -22,6 +22,18 @@ export const TRACK_TIERS: { maxAgeHours: number; intervalMinutes: number }[] = [
   { maxAgeHours: TRACK_MAX_AGE_DAYS * 24, intervalMinutes: 24 * 60 },
 ];
 
+/**
+ * 추적 틱(10분)이 이만큼 앞서 와도 그 영상을 잡는다.
+ * 없으면 직전 실행이 몇 초만 늦어도 다음 틱을 놓쳐 20분 간격이 30분이 된다.
+ * 틱과 어긋난 시각에 시작한 영상(발견·인기)도 평균 간격이 목표와 같아진다.
+ */
+export const TRACK_GRACE_MINUTES = 5;
+
+/** 이 시각 이전에 추적 예정인 영상을 이번 틱에서 갱신한다. */
+export function trackDueBefore(now: Date): Date {
+  return new Date(now.getTime() + TRACK_GRACE_MINUTES * 60_000);
+}
+
 function ageHours(publishedAt: Date, now: Date): number {
   return Math.max(0, (now.getTime() - publishedAt.getTime()) / HOUR_MS);
 }

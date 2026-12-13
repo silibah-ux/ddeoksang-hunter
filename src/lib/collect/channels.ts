@@ -114,19 +114,29 @@ export function baselineFor(
   return undefined;
 }
 
+export interface BaselineAllowance {
+  /** 이만큼은 남겨 둔다 (뒤에 이어질 검색·목록 호출용) */
+  reserve?: number;
+  /** 기준선에 쓸 최대 유닛 */
+  max?: number;
+}
+
 /**
  * 채널 기준선을 계산해 저장한다 (채널당 2유닛, Redis 캐시가 있으면 0).
- * `reserveUnits`만큼은 남겨 두고, 그 안에서 들어가는 만큼만 처리한다. 처리한 채널 수를 돌려준다.
+ * 남은 예산에서 `reserve`를 빼고 `max`를 넘지 않는 만큼만 처리한다. 처리한 채널 수를 돌려준다.
  */
 export async function refreshBaselines(
   channels: Pick<ChannelRow, "id" | "uploadsPlaylistId">[],
   now: number,
-  reserveUnits = 0
+  { reserve = 0, max = Infinity }: BaselineAllowance = {}
 ): Promise<number> {
-  const affordable = Math.floor(Math.max(0, meterRemaining() - reserveUnits) / BASELINE_QUOTA_PER_CHANNEL);
+  const units = Math.min(max, meterRemaining() - reserve);
+  const affordable = Number.isFinite(units)
+    ? Math.floor(Math.max(0, units) / BASELINE_QUOTA_PER_CHANNEL)
+    : channels.length;
   const targets = channels
     .filter((c) => c.uploadsPlaylistId)
-    .slice(0, Number.isFinite(affordable) ? affordable : channels.length)
+    .slice(0, affordable)
     .map((c) => ({ id: c.id, uploadsPlaylistId: c.uploadsPlaylistId! }));
   if (targets.length === 0) return 0;
 

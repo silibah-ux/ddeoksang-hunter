@@ -158,3 +158,27 @@ export async function getRemainingQuota(): Promise<number> {
   const used = await Promise.all(keyIds.map(getQuotaUsed));
   return used.reduce((sum, u) => sum + Math.max(0, DAILY_QUOTA_LIMIT - u), 0);
 }
+
+// --- Simple flags ------------------------------------------------------------
+
+/** Whether a flag set with setFlag is still alive (false if Redis is not configured). */
+export async function hasFlag(key: string): Promise<boolean> {
+  const r = getRedis();
+  if (!r) return false;
+  try {
+    return (await r.exists(key)) === 1;
+  } catch {
+    return false;
+  }
+}
+
+/** Set a flag that expires after ttlSeconds (no-op if Redis is not configured). */
+export async function setFlag(key: string, ttlSeconds: number): Promise<void> {
+  const r = getRedis();
+  if (!r) return;
+  try {
+    await r.set(key, 1, { ex: ttlSeconds });
+  } catch {
+    // non-fatal
+  }
+}
