@@ -28,11 +28,11 @@ export const BASELINE_QUOTA_PER_CHANNEL = 2;
 
 const CACHE_TTL_SECONDS = 3 * 86400;
 /** Uploads younger than this haven't collected their views yet and would drag the median down. */
-const MATURE_AGE_DAYS = 3;
+export const MATURE_AGE_DAYS = 3;
 /** Minimum samples to trust a same-format (Shorts vs long-form) median. */
-const MIN_FORMAT_SAMPLES = 5;
+export const MIN_FORMAT_SAMPLES = 5;
 /** Minimum samples to trust any median at all. */
-const MIN_ANY_SAMPLES = 3;
+export const MIN_ANY_SAMPLES = 3;
 
 export interface Baseline {
   views: number;

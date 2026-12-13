@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import {
   DAILY_QUOTA_LIMIT,
   getQuotaUsed,
@@ -35,6 +36,35 @@ function isQuotaErrorBody(body: string): boolean {
   }
 }
 
+/**
+ * A collection job's quota allowance. Calls made inside `withQuotaMeter` are
+ * counted here and refused once they would go over `limit`.
+ */
+export class BudgetExceededError extends QuotaExceededError {
+  constructor(message = "Collection job reached its quota budget") {
+    super(message);
+    this.name = "BudgetExceededError";
+  }
+}
+
+export interface QuotaMeter {
+  limit: number;
+  used: number;
+}
+
+const meterStorage = new AsyncLocalStorage<QuotaMeter>();
+
+/** Run `fn` with every YouTube call inside it counted against `meter`. */
+export function withQuotaMeter<T>(meter: QuotaMeter, fn: () => Promise<T>): Promise<T> {
+  return meterStorage.run(meter, fn);
+}
+
+/** Units left in the current job's budget (Infinity outside a job). */
+export function meterRemaining(): number {
+  const meter = meterStorage.getStore();
+  return meter ? Math.max(0, meter.limit - meter.used) : Infinity;
+}
+
 interface ApiKey {
   id: QuotaKeyId;
   value: string;
@@ -68,6 +98,12 @@ export async function youtubeGet<T>(
   params: Record<string, string>
 ): Promise<T> {
   const cost = quotaCost(endpoint);
+  const meter = meterStorage.getStore();
+  if (meter && meter.used + cost > meter.limit) {
+    throw new BudgetExceededError(
+      `Job budget ${meter.limit} reached (${meter.used} used, ${endpoint} costs ${cost})`
+    );
+  }
   const keys = await getUsableKeys(cost);
 
   if (keys.length === 0) {
@@ -81,6 +117,7 @@ export async function youtubeGet<T>(
     });
 
     if (response.ok) {
+      if (meter) meter.used += cost;
       await trackQuotaUsage(cost, key.id);
       return response.json();
     }
