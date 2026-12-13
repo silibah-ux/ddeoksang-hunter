@@ -12,7 +12,8 @@
     "db:down": "docker compose down",
     "db:reset": "docker compose down -v && docker compose up -d postgres && sleep 3 && prisma migrate deploy && npm run db:seed",
     "db:seed": "tsx prisma/seed.ts",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "test": "tsx --test 'src/**/*.test.ts'"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

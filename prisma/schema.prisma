@@ -17,6 +17,16 @@ model Channel {
   lastFetchedAt   DateTime @default(now())
   createdAt       DateTime @default(now())
 
+  // 채널 기준선: 최근 업로드 조회수 중앙값 (형식별). 추적할 때 API 없이 점수를 다시 계산하는 데 쓴다.
+  uploadsPlaylistId  String?
+  baselineShortViews Float?
+  baselineShortCount Int?
+  baselineLongViews  Float?
+  baselineLongCount  Int?
+  baselineAnyViews   Float?
+  baselineAnyCount   Int?
+  baselineUpdatedAt  DateTime?
+
   videos Video[]
 
   @@index([lastFetchedAt])
@@ -44,8 +54,62 @@ model Video {
   lastFetchedAt   DateTime @default(now())
   createdAt       DateTime @default(now())
 
+  // 사전 수집: 어디서 발견했는지, 언제 다시 추적할지
+  source        String    @default("search") // search | popular | request
+  discoveredAt  DateTime  @default(now())
+  lastTrackedAt DateTime?
+  nextTrackAt   DateTime? // null이면 추적 종료
+  viewsPerHour  Float? // 직전 추적 대비 시간당 조회수 증가
+
+  snapshots VideoSnapshot[]
+
   @@index([outlierScore(sort: Desc)])
   @@index([publishedAt(sort: Desc)])
   @@index([channelId])
   @@index([categoryId])
+  @@index([nextTrackAt])
+}
+
+/// 조회수 시계열. 공개 후 72시간까지는 시간별, 이후 30일까지는 일별 한 줄.
+model VideoSnapshot {
+  videoId      String
+  video        Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  granularity  String // hour | day
+  bucket       DateTime // hour: 정시(UTC), day: 0시(UTC)
+  viewCount    BigInt
+  likeCount    BigInt
+  commentCount BigInt
+  capturedAt   DateTime @default(now())
+
+  @@id([videoId, granularity, bucket])
+  @@index([bucket])
+}
+
+/// 발견 수집에 쓰는 검색 키워드. seed는 운영자가, request는 사용자 검색에서 생긴다.
+model Keyword {
+  id              Int       @id @default(autoincrement())
+  keyword         String
+  region          String    @default("KR")
+  category        String?
+  source          String    @default("seed") // seed | request
+  active          Boolean   @default(true)
+  requestCount    Int       @default(0)
+  lastRequestedAt DateTime?
+  lastSearchedAt  DateTime?
+  createdAt       DateTime  @default(now())
+
+  @@unique([keyword, region])
+}
+
+/// 수집 작업 실행 기록 (쿼터 사용량·실패 확인용)
+model CollectionRun {
+  id         Int       @id @default(autoincrement())
+  job        String // discover | popular | track | channels | cleanup
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+  unitsUsed  Int       @default(0)
+  stats      Json?
+  errors     Json?
+
+  @@index([job, startedAt])
 }
